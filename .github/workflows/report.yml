@@ -10,6 +10,8 @@ name: report
 on:
   push:
     branches: [main]
+    # a push that changes no code changes no report
+    paths-ignore: ['docs/**', '**/*.md', 'LICENSE', '.github/ISSUE_TEMPLATE/**', '.claude/**']
   workflow_dispatch:
 
 permissions:
