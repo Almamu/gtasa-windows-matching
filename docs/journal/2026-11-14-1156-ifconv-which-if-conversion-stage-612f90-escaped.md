@@ -10,7 +10,7 @@ game drafts' masked diffs (`tools/rank-drafts.py --show`) for setcc/sbb/cmov-lik
   gives the original's end. The -1-first form needs both off and then branches the wrong way. The rows put the select
   on the -1 return's line at depth 2, which a `return -1;` inside a block gives, so the end is most likely
   `if (!bTestForUsedOccupations) { ... return 7; } else { return -1; }` (symptom
-  [1156](../symptoms/2026-11-14-1156-a-select-with-the-first-arms-value-first-only-needs-stage-one-refused.md)).
+  [1156](../symptoms/README.md)).
   This also corrects gline's note that only a switch puts the compare on a statement column.
 - IfConvert_branch's checks are all structural or about the values, and cl's optimiser removes every cheap filler
   tried (dead stores, empty loops, unreferenced labels, repeated tests, unreachable returns) before the pass.

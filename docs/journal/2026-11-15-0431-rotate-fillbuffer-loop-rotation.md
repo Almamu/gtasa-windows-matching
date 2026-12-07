@@ -2,7 +2,7 @@
 
 **Done:** 5027d0 `CAEWMADecoder::FillBuffer` MATCHES (395 bytes off to 0). Patched the worktree's logging C2 to report
 `loop_rotate`'s exit and the header's and latch's tuples, then tried loop forms on small cases and on FillBuffer. Every
-natural spelling of a `total < size` loop is rotated (list in docs/symptoms/2026-11-15-0431-*); with rotation switched
+natural spelling of a `total < size` loop is rotated (list in the symptom of 2026-11-15-0431 (docs/symptoms/README.md) *); with rotation switched
 off the plain `while` gives the original's code exactly, so only the test's place differed. The form that matches tests
 `hr` first: `HRESULT hr = S_OK; while (SUCCEEDED(hr) && total < size)`. cl rotates that `hr` test and global
 optimisation threads both copies away, which leaves `total < size` as one test at the top. The source now has the body

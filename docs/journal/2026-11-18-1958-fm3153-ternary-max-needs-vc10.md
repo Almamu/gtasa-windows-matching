@@ -14,7 +14,7 @@
 - **Setup notes for this machine:** `python3` is the Microsoft Store stub (use `python`). `build.py` needs
   `/c/msys64/opt/bin` on PATH for `i686-w64-mingw32-ld`. With both, the build ends in `matches`.
 
-**Next:** for whoever has VC10 and the Steam exe, these are forms not recorded as tried in docs/ (docs/symptoms/2026-11-14-0927 tried only Maths.h variants) that keep the call `CMaths::Max(...)`:
+**Next:** for whoever has VC10 and the Steam exe, these are forms not recorded as tried in docs/ (the symptom of 2026-11-14-0927 (docs/symptoms/README.md)  tried only Maths.h variants) that keep the call `CMaths::Max(...)`:
 the Max's operands bound to locals first, the `Width / 8.0f` operand computed before the Magnitude, the two sides of
 `>` swapped (`Max(...) < Magnitude()`), and the subtraction bound to a `CVector` local before `.Magnitude()`. If
 none gives Steam's order, the function goes back to `equivalent`, as the issue says.

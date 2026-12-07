@@ -5,7 +5,7 @@
   jump tables, so there are no PC changes to the SDK here. The earlier "about 21 masked off" was jump-table noise.
 - `rxD3D9SubmitNode` (still a draft, 223 raw / 57 with registers and esp slots masked): the out-pointers are now
   one `lockedVertices` per path, the indexed one reused for the index-buffer lock, as the SDK object's frame shares
-  them (docs/symptoms/2026-11-16-1844-...). Same counts.
+  them (the symptom of 2026-11-16-1844 (docs/symptoms/README.md) ...). Same counts.
 - About 30 probes on the failure paths, the hr test, declaration order and scopes, the small path's loop and the
   entry loads are recorded in the draft's comment. Every failure form (constant arms, `goto`, `if (FAILED(hr))`
   blocks, the direct test) gives the same IL as the E_FAIL initialiser, so VC6 threads them identically.

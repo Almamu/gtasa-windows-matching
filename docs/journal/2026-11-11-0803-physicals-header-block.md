@@ -7,7 +7,7 @@ Camera.h and handlingMgr.h, which it had only for this block, and its functions 
 **Why:** the block's constants (863b4c) come right after Pad.cpp's `.rdata` and right before Physical.cpp's own
 `BILLS_EXTENSION_LIMIT` (863b58). In `.bss` the block (b7421c) follows Physical.cpp's function statics and comes before
 Placeable.cpp's plain `numMatrices`, and a file's plain globals come before its block
-([symptoms](../symptoms/2026-11-11-0730-plain-globals-come-before-a-files-header-block-in-bss.md)).
+([symptoms](../symptoms/README.md)).
 
 **Learned:** after deleting Placeable.cpp's rows and restoring the six asm files, `try-func.py --accept` from Physical.cpp
 wrote the `config/matched` and alias rows but no `config/labels` rows. The link then failed on `.CRT$XCU`'s references to

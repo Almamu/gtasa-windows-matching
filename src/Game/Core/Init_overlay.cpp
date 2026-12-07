@@ -3,7 +3,7 @@
 // with room for 48 more symbols ahead of it and none fewer (crX's cwprobe on main c6611453b; pay14 replaced blk2's
 // unbacked forward declarations here with the same count of libGTASA's DWARF-only declarations in Coronas.h,
 // CustomCarPlateMgr.h and glass.h; 29 more and 19 fewer with sa_modern#3812's RW includes; 5 more and 31 fewer on main 85dc4753c; 19 more
-// and 26 fewer when this was first written; docs/symptoms/2026-11-12-1349-*). The PC-only D3DDeviceRestoreCallback sits before InitialiseRenderWare, which
+// and 26 fewer when this was first written; the symptom of 2026-11-12-1349 (docs/symptoms/README.md) *). The PC-only D3DDeviceRestoreCallback sits before InitialiseRenderWare, which
 // installs it.
 
 // VehicleAnimGroupData.h and population.h first: the original's Init_overlay.obj starts with CVehicleAnimGroup's copies

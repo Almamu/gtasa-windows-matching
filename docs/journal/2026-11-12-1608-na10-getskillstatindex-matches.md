@@ -15,4 +15,4 @@ store isn't needed once the default goes.
 - `FireOneInstantHitRound` (73af00, 20 bytes): two scheduling spots, neither moved by the forms tried.
 - `CCam::Process_DW_PlaneCam2` (51cc30, 18 bytes): read, nothing new tried.
 
-**Learned:** docs/symptoms/2026-11-12-1608.
+**Learned:** the symptom of 2026-11-12-1608 (docs/symptoms/README.md) .

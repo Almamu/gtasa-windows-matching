@@ -12,7 +12,7 @@ passed.
 **Learned:** most of sa_modern#3751's count is a handful of functions defined in another file, each of which stretches its
 object's span over its neighbours. Most were put out of line so that ld would place a copy where the original has it,
 which is the wrong object for LINK
-([symptom](../symptoms/2026-11-22-0500-most-comdats-from-another-object-are-a-few-functions-defined-in-another-file.md)).
+([symptom](../symptoms/README.md)).
 
 **Left:**
 - CTaskComplexLeaveCarAndDie's three, which are 765 of the count on their own: inline as Android's, they keep their

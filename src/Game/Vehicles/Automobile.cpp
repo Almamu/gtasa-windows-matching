@@ -77,7 +77,7 @@
 // original's is Android's order of these definitions (Automobile.cpp:87-88, 500-513, 861-868, 2418, 2815-2819,
 // 3645-3648, 4328-4330, 4587-4588, 5655, 6863-6869, 7167-7168, 7246-7249, 7308-7312, 7751-7757, 8315), with PC's
 // mouse steering after CAR_STEER_SMOOTH_RATE, one block from when this file kept the exe's function order (libGTASA's
-// order since sa_modern#4266; docs/symptoms/2026-11-21-0118). Android's TweakFloats: PC keeps and reads them in its .rdata
+// order since sa_modern#4266; the symptom of 2026-11-21-0118 (docs/symptoms/README.md) ). Android's TweakFloats: PC keeps and reads them in its .rdata
 static const float BRAKE_TO_REVERSE_DURATION = 20.0f;
 static const float DAMAGED_DOOR_MAX_ANGLE = 0.15f;
 static const float MAX_RESTING_SPEED = 0.02f;
@@ -2921,7 +2921,7 @@ void CAutomobile::ProcessBuoyancy()
    (no parentheses: the plane skips the wheel tests) against a literal 1.0f, as is the roughness test's ratio. The
    hydraulic damping's first fYRotationDampForce quotient is in parentheses: without them the turn offset's sum copies
    its x right after its store, where the original copies it after the z's; with the next line's difference in
-   parentheses too, or instead, the Multiply3x3 pushes move (docs/symptoms/2026-11-11-1525-*) */
+   parentheses too, or instead, the Multiply3x3 pushes move (the symptom of 2026-11-11-1525 (docs/symptoms/README.md) *) */
 void CAutomobile::ProcessControl()
 {
     bool8 forceExplode = false;
@@ -3044,7 +3044,7 @@ void CAutomobile::ProcessControl()
 
         m_vecAverageMoveSpeed = (m_vecAverageMoveSpeed + m_vecMoveSpeed) / 2.0f;
         m_vecAverageTurnSpeed = (m_vecAverageTurnSpeed + m_vecTurnSpeed) / 2.0f;
-        // each MagnitudeSqr() bracketed, as libGTASA's columns show (docs/symptoms/2026-11-14-1327-*)
+        // each MagnitudeSqr() bracketed, as libGTASA's columns show (the symptom of 2026-11-14-1327 (docs/symptoms/README.md) *)
         if (((m_vecAverageMoveSpeed.MagnitudeSqr()) <= CMaths::Sqr(fMoveSpeedLimit * CTimer::GetTimeStep()) &&
              (m_vecAverageTurnSpeed.MagnitudeSqr()) <= CMaths::Sqr(fTurnSpeedLimit * CTimer::GetTimeStep()) &&
              GetDistanceTravelled() < fDistanceLimit &&
@@ -6773,7 +6773,7 @@ void CPed::DeadPedMakesTyresBloody()
      (pNode = list.GetHeadPtr(); pNode;)` after them). The prologue is the same either way; what moves is the bike
      loop's latch, which reloads `this` and then pBike (`mov edi, [esp+10h] / mov esi, [esp+14h]`). With the NULLs
      ahead of the head's read the allocator numbers pBike's second live range (id 39) below `this`'s (43 to 46) and
-     reloads pBike first; with the head read first that range is numbered 84 (docs/symptoms/2026-11-13-1338);
+     reloads pBike first; with the head read first that range is numbered 84 (the symptom of 2026-11-13-1338 (docs/symptoms/README.md) );
    - the wheel ratios are compared with a literal 1.0f, not Automobile.h's BILLS_EXTENSION_LIMIT, a static const with
      its own copy: the original reads the shared 1.0f eight times (ch17's count on sa_modern#273);
    - MIN(1.0f, x) for both forces, the original's `fld 1.0; fcomp st(1)` (Android: MIN(x, 1.0f));

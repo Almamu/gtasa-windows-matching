@@ -17,7 +17,7 @@ out. A diff of the calls (after `.`, `->`, `::`) in Android's .cpp against ours 
 **Left, with the reason:**
 - 4893b0 (script6.cpp, `[ecx+25h] = arg`) is `CCamera::SetIgnoreFadingForMusic`, which Android's
   `COMMAND_SET_MUSIC_DOES_FADE` calls. Adding it to Camera.h flips `CCam::Process_1stPerson` (517ea0, 21 bytes), which
-  has no pad, wherever in the class it goes ([symptom](../symptoms/2026-11-14-0519-one-more-camera-h-declaration-flips-process-1stperson.md)).
+  has no pad, wherever in the class it goes ([symptom](../symptoms/README.md)).
   Backed out.
 - 6f2c30 (cargen.cpp, `rot = ftol(arg * 256/2pi)`) is `CCarGenerator::SetRot` without Android's `while (Radians < 0)`
   loop. Android's `Setup` calls `SetRot(myRot * (PI / 180.0f))`; the float product of the two constants, PI/180 times

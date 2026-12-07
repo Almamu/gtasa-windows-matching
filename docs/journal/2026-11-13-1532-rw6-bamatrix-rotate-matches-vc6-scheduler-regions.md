@@ -9,7 +9,7 @@ Task: the RenderWare drafts whose x87 code is right and whose integer instructio
   give it; these are the most uniform of them.
 - VC6's scheduler works as cl 13's does (docs/symptoms 2026-11-13-0353 and -0442), measured without a log: regions of
   81 nodes from the block's start, a node being an instruction or a folded temporary
-  (docs/symptoms/2026-11-13-1532-vc6-schedules-in-regions-of-81-nodes-*).
+  (the symptom of 2026-11-13-1532 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 
 **Learned**
 - The count can be read off the binary by adding dummy statements at the top of the block until the integer

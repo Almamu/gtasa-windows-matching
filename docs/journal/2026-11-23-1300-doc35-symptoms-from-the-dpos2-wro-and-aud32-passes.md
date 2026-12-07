@@ -7,12 +7,12 @@ are cited as they are on main a1010e708, which I merged in after writing (sa_mod
 
 New files, both in calls:
 
-- [11-23-1237, a getter against a member read is settled by a main-file row at the member's load column](../symptoms/2026-11-23-1237-a-getter-against-a-member-read-is-settled-by-a-main-file-row-at-the-members-load-column-not-by-a-missing-inlined-record.md).
+- [11-23-1237, a getter against a member read is settled by a main-file row at the member's load column](../symptoms/README.md).
   This holds wro's update: PhonePickUpCB 59:56/62:57, CBoat::Render's switch 595:9 against the skimmer test's
   Entity.h:239:40 load with its record at 577, and the coast-guard test, whose 694:2/694:9 make it a one-case switch
   (aud33, sa_modern#3941; wro had read it as undetermined). It also
   covers CSE (a pure getter's missing record proves nothing, a store's does: ProcessEntityCollision 4055).
-- [11-23-1237, an icl miss or extra record is a helper call against a written-out body only where the texts differ](../symptoms/2026-11-23-1237-an-icl-miss-or-extra-record-is-a-helper-call-against-a-written-out-body-only-where-the-two-texts-differ-at-the-mapped-line-and-cl-13-gave-both-the-same-bytes-at-eleven-sites.md).
+- [11-23-1237, an icl miss or extra record is a helper call against a written-out body only where the texts differ](../symptoms/README.md).
   This holds wro's triage: 458 records read by hand, four functions landed (records 119/120/122, 2694, 838 and 1902),
   and the table of the 11 byte-neutral swaps.
 

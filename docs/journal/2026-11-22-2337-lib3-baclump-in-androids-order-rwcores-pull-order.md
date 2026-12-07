@@ -20,7 +20,7 @@ RpClumpClone's two reloads swap. No byte of the build changes; every gate passed
 - VC6 doesn't emit a static where it's defined: it holds it back until a function that needs it out of line is
   compiled and emits it after that one. So a RenderWare file in Android's order (statics first) gives the SDK object's
   order, and the statics' own order doesn't show in the object
-  ([symptom](../symptoms/2026-11-22-2336-vc6-emits-a-static-after-its-first-out-of-line-user-so-androids-order-gives-the-sdk-objects.md)).
+  ([symptom](../symptoms/README.md)).
 - It does move the symbol numbers, which RpClumpClone's reload order follows (bucket mod 64): `il-dump.py --grep`
   sweeps a static's place in seconds, and try-func confirms the candidates.
 

@@ -46,13 +46,13 @@ put some later inputs back in phase by chance.
 - *WeaponInfo.h's order.* The original's runs of CWeaponInfo copies follow libGTASA's DWARF declaration order:
   PlayerPed.cpp's GetWeaponAmmo, GetAccuracy, GetAnimLoopStart, GetAnimLoopEnd, GetMeleeCombo, and TaskAttack.cpp's
   GetAnimGroup, GetWeaponFireOffset, GetMoveSpeed, GetAnim2FireTime, GetReloadAnim. cl writes the copies out in the
-  class's order, not the uses' ([symptom](../symptoms/2026-11-23-0709-a-units-copies-of-one-headers-inlines-come-out-in-the-headers-declaration-order.md)).
+  class's order, not the uses' ([symptom](../symptoms/README.md)).
   The member functions are in the DWARF's order now: no byte, count or object order changed, and both runs come out
   as the original's.
 - *AEPCTrackLoader.cpp's IAT.* In address order, ReadTrackHeader was the unit's first `delete` of a CAEDataStream, so
   cl held it to the end. It turns out only the first function that deletes a class waits. The rest inline the
   scalar deleting destructor in place
-  ([symptom](../symptoms/2026-11-23-0709-only-a-units-first-delete-of-a-class-waits-for-its-scalar-deleting-destructor.md)).
+  ([symptom](../symptoms/README.md)).
   In Android's order (AEMP3TrackLoader.cpp: Initialise, LoadStreamPackTable, LoadTrackLookupTable, GetDataStream),
   with PC's ReadTrackHeader and isCurrentAudioStreamAvailable after it, GetDataStream is held instead. GetDataStream is
   the original's last function, and Initialise waits too. cl then emits all 8 in the original's order with the same

@@ -333,7 +333,7 @@ void CWorld::Remove(CEntity *pEntity)
 // The column loop's test is written `NextYTile > CurrentYTile`, as the first column's is, where Android has
 // `CurrentYTile < NextYTile`: cl then keeps the descending loop's entry test (cmp ebp, eax; jl), as the original does,
 // where the other spelling drops it, and LoopXTile and LoopYTile get the original's slots and registers
-// (docs/symptoms/2026-11-13-0437-an-if-written-the-other-way-round-keeps-the-else-loops-entry-test.md).
+// (docs/decompiling.md (symptom 2026-11-13-0437, listed in docs/symptoms/README.md)).
 // GetSector's first call stays a call to its out-of-line copy (407260) on both sides
 //
 // Walks the sectors under the line until one blocks it. A line within a row or a column of sectors is a plain loop;
@@ -608,12 +608,12 @@ bool CWorld::GetIsLineOfSightClear(const CVector &vecStart, const CVector &vecEn
 //   [esp+74h]; jge, and both arms go straight into their loop).
 // - Both column loops' `NextYTile > CurrentYTile` and both last columns' `LastYTile > CurrentYTile` are that way
 //   round, as the first columns' are in Android too, where Android has `CurrentYTile < NextYTile` and `CurrentYTile <
-//   LastYTile`: each keeps the descending loop's entry test (docs/symptoms/2026-11-13-0437-*), and any of the six
+//   LastYTile`: each keeps the descending loop's entry test (the symptom of 2026-11-13-0437 (docs/symptoms/README.md) *), and any of the six
 //   written the other way leaves over a hundred instructions different. GetIsLineOfSightClear's last columns are
 //   `CurrentYTile < LastYTile`, so the two functions differ there.
 // - LoopYTile is declared in each `for`, as Android has it. One LoopYTile per arm has 24 references and takes
 //   refEntityPtr's dead slot ahead of fRatio (21); declared per loop none has more than fRatio, which then takes that
-//   slot, with the tile loops in vecStart's (docs/symptoms/2026-11-13-1445-a-variable-declared-once-*).
+//   slot, with the tile loops in vecStart's (the symptom of 2026-11-13-1445 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 // - The numerator's second pair of brackets, as in GetIsLineOfSightClear (was FAKEMATCH sa_modern#1766): without it the
 //   denominator's load comes ahead of the fnstsw (2 instructions).
 //
@@ -3529,7 +3529,7 @@ void CWorld::TestForBuildingsOnTopOfEachOther()
 // (zero-extended, into `list`'s slot), and never reads them. libGTASA has no rows for World.cpp 4740-4749, between
 // posn2 and GetNextPtr, so code that clang compiled out was there, but its text is unknown. bDebug's reader stands in
 // for it: cl only folds the flag after dead-store elimination, and the live code feeding it uses each value twice, so
-// the copies are left as stores (docs/symptoms/2026-11-15-1112-*).
+// the copies are left as stores (the symptom of 2026-11-15-1112 (docs/symptoms/README.md) *).
 void CWorld::TestForBuildingsOnTopOfEachOther(CPtrList &list)
 {
     CPtrNode *pNode = list.GetHeadPtr();

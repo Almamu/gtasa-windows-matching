@@ -12,7 +12,7 @@ header, **precompiled_short.h**, precompiled_tlate.h's list without those six, p
 fitted to the copy runs, untagged, and nothing invented. It's a **draft** (sa_modern#4420), as the standing approval names a 4th
 header (pcl's 5th, sa_modern#4411, went the same way).
 
-**Why the unit-side forms couldn't do it.** Under the offset merge (docs/symptoms/2026-11-27-1142-*) a precompiled copy
+**Why the unit-side forms couldn't do it.** Under the offset merge (the symptom of 2026-11-27-1142 (docs/symptoms/README.md) *) a precompiled copy
 comes after every own record whose `ex` offset is below its `.pch` offset. script.obj's EnableStreaming (463520) sits
 after PedIntelligence.h's FindTaskPrimaryByType and nullsub_236, about 180 KB of the unit's own IL in, while its `.pch`
 offset is under 0x6800: ilw's floors (sa_modern#3750 7261871189) say no include order or body move gets there. But script.cpp

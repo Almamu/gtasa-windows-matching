@@ -19,7 +19,7 @@ nothing to place them with.
   `CTaskSimpleFight::GetRange`. `requirePistolWhip???` at `61c5e0` is `CTaskSimpleFight::ControlFight`.
 - PC's UseGun keeps `m_bBlockedLOS` as a byte (the gun control task converts it with `setne`), the gang drive-by's gun
   flash duration is a `uint16` global (`unk_8d2e90`, 250) that Android doesn't have.
-- Four new symptoms (`docs/symptoms/2026-11-07-2342-*`): a divide then a multiply by constants that folds, a member stored
+- Four new symptoms (`the symptom of 2026-11-07-2342 (docs/symptoms/README.md) *`): a divide then a multiply by constants that folds, a member stored
   and loaded back as a conversion's temporary, a chained assignment's store order, and the ignored cover coordinates.
 - What else worked: `!(a > b)` where the asm has `test ah, 41h; je` (decompiling.md's measured table has it), `nCommand =
   ...` before the other statements of a case, a `TASK_FINISHED` case in `CreateSubTask`/`CreateNextSubTask` where the

@@ -6,7 +6,7 @@
   after 6ec5d0). The two written-out bodies, their `SplitY` locals and the tags went; 6ed6d0 still matches.
 
 **Learned**
-- docs/symptoms/2026-11-12-0102: cl scores a call to a same-file function by its compiled cost if it was compiled
+- the symptom of 2026-11-12-0102 (docs/symptoms/README.md) : cl scores a call to a same-file function by its compiled cost if it was compiled
   already (706 here, with its Interpolates inlined), and as `cost78=0` if it's defined further down. Then it inlines
   the body and leaves that body's own inlines as calls, which is the original's shape.
 

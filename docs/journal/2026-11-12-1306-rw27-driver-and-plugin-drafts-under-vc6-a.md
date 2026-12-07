@@ -12,7 +12,7 @@ initialised-declaration form). No draft matched.
 - `_rwD3D9DecompressDXT1` (81e720): hasAlpha set after the divides gives the original's first 20 instructions.
 
 **Learned**
-- docs/symptoms/2026-11-12-1306-vc6-a-c0-only-float-test-is-the-other-arm-first.md
+- docs/decompiling.md (symptom 2026-11-12-1306, listed in docs/symptoms/README.md)
 - VC6 caches a file static in a register through a stretch of code and reloads it after calls and aliasing stores
   (`RwD3D9DynamicVertexBufferLock`, CurrentDynamicVertexBufferManager in ebp in the original, ecx here), and keeps
   a variable in memory in one stretch and in a register in another (`_rpD3D9SkinAtomicCreateVertexBuffer`'s

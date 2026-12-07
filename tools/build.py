@@ -119,7 +119,7 @@ UNOPTIMISED_OBJ = os.path.join(BUILD, "src-od")
 # build.py's own link is the only thing that compiles into the three above. Every other run, try-func.py's, il-dump.py's,
 # securom.py's, compiles into a folder of its process's own under this, removed when it ends: runs of one source at
 # once in a worktree would otherwise read each other's objects, and cache them under their own keys
-# (docs/symptoms/2026-11-15-0251-*)
+# (the symptom of 2026-11-15-0251 (docs/symptoms/README.md) *)
 TEMP = os.path.join(BUILD, "tmp")
 # a folder of TEMP that old, left by a run that was killed, is removed by the next one
 TEMP_AGE = 24 * 3600
@@ -285,7 +285,7 @@ if os.environ.get("GTASA_PCH_FILE"):
 # no name, through #pragma hdrstop. Through the name, cl compiles the class templates' members the header's inlines use
 # (CPool<CEntryExit>::GetSlot, for entryexits.h's GetEntryExit) into the .pch, and a unit's later callers stop waiting
 # for them; through the pragma each unit compiles them at its end with its own instances, as the original's objects show
-# (docs/symptoms/2026-11-23-0700-*)
+# (the symptom of 2026-11-23-0700 (docs/symptoms/README.md) *)
 PCH_UNIT = '#include "{name}"\n#pragma hdrstop\n'
 # what every compile that makes a precompiled header holds, in every process of the worktree (pch_lock)
 PCH_LOCK = "pch.lock"
@@ -629,7 +629,7 @@ def include_tree(source, extra=()):
 
 def inputs_digest(source, extra=()):
     """A digest of what a compile reads of src/ (include_tree). Without extra flags that name files, it's what it was
-    before those were looked for, so the cache's keys stay (docs/symptoms/2026-11-15-0251-*)."""
+    before those were looked for, so the cache's keys stay (the symptom of 2026-11-15-0251 (docs/symptoms/README.md) *)."""
     digest = hashlib.sha256()
     for path, text in include_tree(source, extra):
         if text is None:

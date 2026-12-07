@@ -91,7 +91,7 @@ work on it; the other rows under 10 instructions were in ch22's table.
 
 - `sub_45d060` (45d060, 5 bytes): unchanged in code. What decides its two loads is now measured: the first region's
   edge is the original's already, and the order follows the second region's length, i.e. where the block ended when
-  it was scheduled (docs/symptoms/2026-11-13-1533-two-loads-*). About 30 forms compiled; a real `if` after the `pos` copy
+  it was scheduled (the symptom of 2026-11-13-1533 (docs/decompiling.md; listed in docs/symptoms/README.md)*). About 30 forms compiled; a real `if` after the `pos` copy
   gives the original's order with the test left in the code, and nothing found ends the block there without a trace.
 - `CTimer::UpdateVariables` (5618d0, 34 bytes): unchanged. Sixteen more forms in its comment: an integer limit, the
   clamp written out twice and SetTimeStep through a `const float &` all still thread; a `(double)` cast in the test

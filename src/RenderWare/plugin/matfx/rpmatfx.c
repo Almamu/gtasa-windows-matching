@@ -740,7 +740,7 @@ static RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength
    under VC6. The texture tests' rows load the texture at the condition's first column (1097:21, 1117:26, 1164:21,
    1199:21), which rules out `NULL != texture` (r15c gives that load the right operand's column) but can't tell
    `if (texture)` from `texture != NULL`. RWRETURN's bracketed, cast returns add nothing to the size (510).
-   (idavc6) The exact replay of VC6's inliner (docs/symptoms/2026-11-14-1107-*) gives the same window, 515 to 527. A bare
+   (idavc6) The exact replay of VC6's inliner (the symptom of 2026-11-14-1107 (docs/symptoms/README.md) *) gives the same window, 515 to 527. A bare
    test has no node and `!= NULL` adds the comparison and the constant, 2 each, so the five tests take 510 to 520; but
    `== NULL` on the six RwStreamRead* results instead gives 522, and any 3 to 8 explicit comparisons fit. The budget
    proves 5 to 17 nodes more than Android's text with braces, not which spelling: Android's `if (texture)` is a

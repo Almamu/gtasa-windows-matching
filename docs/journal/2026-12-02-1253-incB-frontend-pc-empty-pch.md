@@ -5,7 +5,7 @@ after fx.h, and the unit moves to EMPTY_PCH_UNITS, the existing header that hold
 goes, and this was the tag's last site: rdx's sa_modern#4383 already took Radar.cpp's away.
 
 **Why it works:** cl 13 holds an inline whose precompiled callee starts past the inline's own place in the unit's IL
-(docs/symptoms/2026-11-25-1428-*).
+(the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *).
 - With Frontend.h read first under precompiled.h, GETTIMEINMILLISECONDS's body sits below
   CTimer::GetCurrentTimeInPauseMode's `.pch` offset (0xc02). So DrawContollerScreenExtraText (57d8d0) and
   CheckRedefineControlInput wait for it, and come out late.

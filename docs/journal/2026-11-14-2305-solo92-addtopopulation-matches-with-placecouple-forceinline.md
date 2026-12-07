@@ -18,7 +18,7 @@ sa_modern#245) went from 689 masked instructions to a match:
 - FAKEMATCH sa_modern#2529: the latch's `PedInGroup + 1 > NumPedsInGroup || NumPedsInGroup <= 1` and `pPlayer` indexed with
   `CWorld::PlayerInFocus` rather than `PlayerForGeneration`.
 
-**Learned:** docs/symptoms/2026-11-14-2304-* (three): the __forceinline copy, the test libGTASA drops, the `||` early
+**Learned:** the symptom of 2026-11-14-2304 (docs/symptoms/README.md) * (three): the __forceinline copy, the test libGTASA drops, the `||` early
 return that cl lays out at the end.
 
 **Decided:** `WaterLevel.h` is now included where the draft had it (mid-file), not with the others at the top, to leave

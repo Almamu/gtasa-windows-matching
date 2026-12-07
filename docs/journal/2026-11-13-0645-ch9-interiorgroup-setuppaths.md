@@ -5,7 +5,7 @@ and `node - 1` in each other's registers. Three reads of the asm: the side doors
 door's node is noted ahead of the door address being set (all four doors), and the squared distance of the last loop
 isn't `RwV3dDotProduct`'s bracketed sum.
 
-**Learned.** docs/symptoms/2026-11-13-0645-*: a store between a `test` and its `jcc` places a statement ahead of the
+**Learned.** the symptom of 2026-11-13-0645 (docs/symptoms/README.md) *: a store between a `test` and its `jcc` places a statement ahead of the
 `if`, and that order, not any declaration, was what the register allocation followed.
 
 **Decided.** The written-out sum is tagged FAKEMATCH sa_modern#2159, as Android has the macro and nothing says what the

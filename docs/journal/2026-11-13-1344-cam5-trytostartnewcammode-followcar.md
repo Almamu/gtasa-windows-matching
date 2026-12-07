@@ -18,16 +18,16 @@
   says VC10's build is far from Steam's for these (198 hunks for TryToStartNewCamMode, whose Steam function is 133
   instructions shorter than VC10's of our source; 250 for FollowCar_SA), which wasn't looked into further: with cl 13
   able to match, it isn't needed.
-- TryToStartNewCamMode: MOVIECAM16, 18 and 19's distance test as two `if`s (docs/symptoms/2026-11-13-1344-a-return-
+- TryToStartNewCamMode: MOVIECAM16, 18 and 19's distance test as two `if`s (the symptom of 2026-11-13-1344 (docs/decompiling.md; listed in docs/symptoms/README.md)
   false-joined-by-or-*), and the heli cameras' angles as `DEGTORAD(60.0f)`, `(190.0f)`, `(145.0f)` and `(28.0f)`
-  (docs/symptoms/2026-11-13-1344-a-float-one-bit-off-*).
-- FollowCar_SA: the beta swing's clamp is `MIN`, the macro (docs/symptoms/2026-11-13-1344-a-product-kept-on-the-x87-
+  (the symptom of 2026-11-13-1344 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
+- FollowCar_SA: the beta swing's clamp is `MIN`, the macro (the symptom of 2026-11-13-1344 (docs/decompiling.md; listed in docs/symptoms/README.md)
   stack-*). What's left is the x term of the FOV's first speed dot product, which follows the numbers C2 gives
   DotProduct's two reference temporaries ($1499 and $1540; the original's had the speed's the higher mod 8 and the
   lower overall). About a hundred forms tried, listed in its comment.
 - FollowPed_SA: the fade arms' copies of the join are the layout pass's `copy`, which ours misses by one (cost 21
   against a limit of 20), and that goes back to the constant 0's register
-  (docs/symptoms/2026-11-13-1344-the-layout-pass-copies-a-join-*). Not solved.
+  (the symptom of 2026-11-13-1344 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Not solved.
 
 **Decided.** The two `if`s are tagged FAKEMATCH (sa_modern#2246): Android has one test joined by `||`, the code is the same
 either way, and only the merge order says which the original had. `DEGTORAD` and `MIN` aren't tagged: the first is

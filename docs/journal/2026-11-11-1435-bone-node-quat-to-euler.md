@@ -8,7 +8,7 @@ matched.
 
 `BoneNode_c::EulerToQuat` (6171f0) is Android's form now too (quat written, then divided by the magnitude): 4 bytes off,
 where it was 56, with only `mov eax, [esp + 18h]` placed after an x87 instruction it precedes in the original, the
-kind of difference docs/symptoms/2026-11-11-1230-* found nothing for. It stays a draft, outside `#ifdef` as before;
+kind of difference the symptom of 2026-11-11-1230 (docs/symptoms/README.md) * found nothing for. It stays a draft, outside `#ifdef` as before;
 `Limit` still matches.
 
 Notes added to drafts tried again without a match: `CTaskComplexFollowPointRoute::GetNextWaypoint` (669420, a ternary for

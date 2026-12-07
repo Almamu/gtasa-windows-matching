@@ -21,7 +21,7 @@ and DrawBlips and FindWeaponLockOnTarget (solo94's). That left eight, claimed on
   NULL test in a scratch file), `ConvertBufferToObject` (40c6b0: line-diff with a prelude shows only the PC-only
   texture-dictionary code apart from Android's), `RenderStoredShadows` (70a960) and `RenderSkyPolys` (714650).
 
-**Learned:** two symptoms (docs/symptoms/2026-11-15-0226-*): one variable in three slots is three variables, so declare
+**Learned:** two symptoms (the symptom of 2026-11-15-0226 (docs/symptoms/README.md) *): one variable in three slots is three variables, so declare
 them per case; and an unrolled loop's pointer one element off is an element pointer local. ClearGeneric's remaining
 `return result` is `test edi, edi; jne` to the zbuffer case's TRUE exit in the original: `if (result) break; return
 FALSE;` gives that tail but breaks the cross-jump into the texture copy (59), and `if (result) return TRUE; return

@@ -6,7 +6,7 @@ has it. The build still matches and `try-func.py --all` has 0 failures.
 
 **Learned:** why the original calls `GetNearbyPeds`' copy at 4893e0 from 672700 and 6669d0 while every other user
 inlines it: with the nested accessor, a call inside a loop on a local's `this` isn't inlined (`go=0` at `early=-6`), and
-`cl` calls it once before the loop (`docs/symptoms/2026-11-07-2258-*`). Both callers have Android's
+`cl` calls it once before the loop (`the symptom of 2026-11-07-2258 (docs/symptoms/README.md) *`). Both callers have Android's
 `pPedAI->GetNearbyPeds()[i]` inside the loop. With this header and that form, sa_modern#1035's `ScanForStuff` compiles to the
 original's bytes and sa_modern#1027's `ControlSubTask` loop matches, checked by compiling their branches with it.
 

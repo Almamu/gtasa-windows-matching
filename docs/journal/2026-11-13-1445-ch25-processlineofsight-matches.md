@@ -12,7 +12,7 @@
   NextYTile`, `CurrentYTile < LastYTile`): none matches, each over a hundred instructions off. The numerator's second
   pair of brackets is needed too (2 instructions without it), FAKEMATCH sa_modern#1766 as in GetIsLineOfSightClear.
 
-**Learned** (docs/symptoms/2026-11-13-1445-*, two files)
+**Learned** (the symptom of 2026-11-13-1445 (docs/symptoms/README.md) *, two files)
 
 - ch23's `nEndX > nStartX` was a count artefact: the original's row has `cmp ebp, [mem]; jge` and no entry test in
   either arm, which is `a < b`. Undoing it alone removed every structural difference, the first column's "both

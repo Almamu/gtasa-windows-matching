@@ -5,7 +5,7 @@
 `CRadar::GetRadarTraceColour` (584770, sa_modern#184) with Android's `default: return nColourIndex;` and case 7's test for
 `bFriend` the other way round.
 
-**Learned.** docs/symptoms/2026-11-11-0435-a-merged-return-follows-the-ifs-polarity.md.
+**Learned.** docs/decompiling.md (symptom 2026-11-11-0435, listed in docs/symptoms/README.md).
 
 **Next.** `DrawBackground` (57b750) and `MainWndProc`'s WM_DEVICECHANGE returns also come down to shared tails, but
 with register differences besides.

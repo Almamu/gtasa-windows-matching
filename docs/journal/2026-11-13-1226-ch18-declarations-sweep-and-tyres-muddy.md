@@ -47,7 +47,7 @@
 
 **Learned.**
 
-- docs/symptoms/2026-11-13-1224-a-static-const-where-the-original-reads-the-shared-literal-...: a header's
+- the symptom of 2026-11-13-1224 (docs/decompiling.md; listed in docs/symptoms/README.md)...: a header's
   `static const float` compared where the original reads the pooled literal is a difference in the function's
   symbols, not only in one operand, and two such differences can each look worse alone.
 - The sweep's result is the same as zsrv's (sa_modern#2112): putting Android's declarations back mechanically matches nothing by

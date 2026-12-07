@@ -13,7 +13,7 @@ whose weights need the logging compiler).
 - Tried, not closed: sa_modern#983 (Android's FORCE_PED_OUT place with the PC-only cases at all 10 positions: 165 each), sa_modern#492
   (flag forms 310-339), sa_modern#454's PedGeometryAnalyser sites (4-8), sa_modern#1092 (31-205), sa_modern#1328 (10), sa_modern#1590 (2-44).
 
-**Learned:** docs/symptoms/2026-11-13-0008. `try-func.py <scratch.cpp>` with no address compiles any file to
+**Learned:** the symptom of 2026-11-13-0008 (docs/symptoms/README.md) . `try-func.py <scratch.cpp>` with no address compiles any file to
 `build/src/*.obj`, a way round the hanging logging compiler for quick measurements.
 
 **Next:** sa_modern#551/#908 (a named CMatrix in a block passes its slot to operator=) may be the class-typed case of the same

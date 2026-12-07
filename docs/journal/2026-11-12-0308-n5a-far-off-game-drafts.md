@@ -10,7 +10,7 @@
 - Closer: `CAEWMADecoder::FillBuffer` (5027d0) 159 -> 104 instructions.
 
 **Learned**
-- See docs/symptoms/2026-11-12-0308-*.
+- See the symptom of 2026-11-12-0308 (docs/symptoms/README.md) *.
 - Each of these drafts had one structural cause: a comparison against the stored pair instead of the copy plus the
   NULL stores' order (5f7800), the comparisons' sides (5820e0, after retrying Android's text), a retry folded into the
   outer loop (4e94c0), a parameter named differently (6ecf00), PC's poly count and split point (6eb810).

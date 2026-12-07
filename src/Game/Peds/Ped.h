@@ -18,7 +18,7 @@ class CAnimBlendAssociation;
 // after PedIK.h: Ped.obj has CAEPedAudioEntity's copies (5de8d0-5de980) after CPedIK's (5de840-5de8c0).
 // AEPedWeaponAudioEntity.h's (5de990, 5de9e0) come there too, but with it here as well, TaskGangs.obj's callers of
 // CPlaceable's inlines wait on the precompiled GetTranslate (12 own functions out of place,
-// docs/symptoms/2026-11-24-0211-*), so it stays at the top
+// the symptom of 2026-11-24-0211 (docs/symptoms/README.md) *), so it stays at the top
 #include "../Audio/AEPedAudioEntity.h"
 #include "PedType.h"
 

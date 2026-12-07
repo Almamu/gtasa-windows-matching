@@ -1056,7 +1056,7 @@ bool8 CWeapon::GenerateDamageEvent(CPed *pHitPed, CEntity *pEntity, eWeaponType 
 
 // (solo23, 2026-11-14) With exception handling, every call refers to an alias built from the last block that declares
 // a local whose address is taken, which keeps that block's escaping locals live from the first call to the last
-// (docs/symptoms/2026-11-14-0515-with-exception-handling-the-last-block-with-an-address-taken-local-decides-what-every-call-keeps-live.md).
+// (docs/decompiling.md (symptom 2026-11-14-0515, listed in docs/symptoms/README.md)).
 // VecTarget's inline constructor makes the else block that one, and VecTarget itself never escapes, so the second
 // vBulletPath shares its slot as in the original (0x6c frame). With Android's `CVector VecTarget;` it's the second
 // vBulletPath's block, which costs vBulletPath a slot of its own (0x7c).

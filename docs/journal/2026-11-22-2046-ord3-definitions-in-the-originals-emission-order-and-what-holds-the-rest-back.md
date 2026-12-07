@@ -11,7 +11,7 @@ every gate passed. The before and after counts of `link7.py --compare` are in th
 **Learned:** the "header inline" that holds most of the rest back is the precompiled header's. cl 13 compiles an inline
 of the precompiled header only after all of the unit's own functions, and any function that calls one, directly or
 through an inline of the unit's own headers, waits for it. An inline the unit reads outside the precompiled header is
-ready at once ([symptom](../symptoms/2026-11-22-2046-cl-13-compiles-the-precompiled-headers-inlines-at-the-end-of-the-unit-and-their-users-wait-for-them.md)).
+ready at once ([symptom](../symptoms/README.md)).
 So no definition order or include order of the unit can put such a function in place. Only the precompiled header's
 contents can, and the original's credits.cpp, built with `/Yu`, has Start ahead of Stop, which says
 `CTimer::GetTimeInMilliseconds` wasn't one of its precompiled inlines, while ours has Timer.h in it from the `.bss`

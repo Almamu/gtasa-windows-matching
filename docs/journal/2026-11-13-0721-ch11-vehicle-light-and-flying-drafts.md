@@ -13,9 +13,9 @@
 **Learned:**
 
 - A flag `||`ed into an argument in an arm where it's known false leaves no test, but stops cl sharing the rest of the
-  argument between two calls (docs/symptoms/2026-11-13-0721-a-not-worked-out-again-...).
+  argument between two calls (the symptom of 2026-11-13-0721 (docs/decompiling.md; listed in docs/symptoms/README.md)...).
 - A `?:` in a macro's argument is worked out per copy of an unrolled loop; the tell is the count of shifts, not the
-  order of the stores (docs/symptoms/2026-11-13-0721-a-select-in-an-unrolled-loops-...).
+  order of the stores (the symptom of 2026-11-13-0721 (docs/decompiling.md; listed in docs/symptoms/README.md)...).
 - DoVehicleLights' remaining difference has one cause, inside the two inlined `DoHeadLightEffect(1, ...)`: the
   original has an integer range for dotProd's bits (in ebx, loaded once for both RegisterCorona calls) and works
   lightFxId1 out at its call. The logging compiler shows no such range in ours and lightFxId1's whole range at

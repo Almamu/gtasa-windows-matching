@@ -6,7 +6,7 @@
   LookForChatPartners) and read `line-diff.py 6b9250` (with line-diff-fixup) hunk by hunk. Between the function's start
   and line 914 the only hunk that's not layout is `!bSkipPhysics &&` (the rows lack it, but dropping it changes the
   frame); the rest are spacing, line joins and PC-only text.
-- Measured the four tv numbers 6b9250's three diffs hang on (docs/symptoms/2026-11-14-1416-*) with the logging cl and
+- Measured the four tv numbers 6b9250's three diffs hang on (the symptom of 2026-11-14-1416 (docs/symptoms/README.md) *) with the logging cl and
   probe brackets, then tried each place where our text differs from Android's.
 - `CBike::ProcessControl` (6b9250) matches under form A with: zsrv's untagged bracket round MIN's second argument in the
   wheelie damping taken out (Android has none), the DWARF's wheelie-arm `float fSpeedMag = m_vecMoveSpeed.Magnitude();`

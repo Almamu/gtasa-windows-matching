@@ -1,0 +1,69 @@
+# 2026-11-26: doc55, round 4: the original's text from libGTASA's columns, eight issues closed, one reopened
+
+**Done (this pass).** Round 4's method and findings as symptom files, and the round's record below. Eight new files
+and updates to four:
+
+- **The method** ([11-26-0033 method](../symptoms/README.md)):
+  rebuild the original's spelling from libGTASA's line and column table, then compile it with cl 13. It covers colk's
+  colfit (usage, validation, how to rebuild it from acc.sh and lines.py, and the fact that it lives in the
+  coordinator's cache, `~/.cache/gtasa-pc/fm/colk/`, not in the repo), retabbing Android's text first, and what the
+  columns can't show: bracket counts, line-0 columns, inlined calls' columns, folded operands.
+- **The conventions** ([11-26-0033 conventions](../symptoms/README.md)):
+  one table of where r15c puts each construct's row, with the round's evidence and the earlier file for each.
+- **One finding per fix:** the flag set in both arms behind GenerateRoadBlocks' folded test, read from libGTASA's
+  line-0 stores (r4c, aud67,
+  [flag](../symptoms/README.md));
+  bracket positions but never counts (r4f, aud65,
+  [counts](../symptoms/README.md));
+  macros revealed by single rows (r4a, aud68,
+  [macros](../symptoms/README.md));
+  CStreaming's txd pair at a DWARF gap, with aud66's copy order
+  ([gap](../symptoms/README.md));
+  gtasa-windows-matching#17's text being Android's
+  ([rdata](../symptoms/README.md));
+  aud64's exhaustive check of sa_modern#4155's cast
+  ([cast](../symptoms/README.md));
+  r4e's first-pair grouping, which replaced two volatile tags with plain brackets
+  ([grouping](../symptoms/README.md)).
+  r4d's two findings were already in the folder (11-25-2255, 11-25-2256).
+- **Updated:** 11-25-2232 (CameraSync's brackets) has aud65's correction, since its counts aren't column-backed.
+  11-25-2234 (sa_modern#4155's cast) replaces its "y lines' `&`" sentence with aud64's reading: it is the same two-column shift
+  as the x lines. 11-25-1407 (only volatile gives a rank) notes r4e's plain bracket. 11-23-0709 (copies in declaration
+  order) adds aud66's use of it as evidence of class membership.
+
+**Round 4's record.** Round 4 (2026-11-25 evening) reconstructed the original's text for each tagged site from
+libGTASA's rows and columns, then tested it under cl 13. The original's own text gives the original's bytes by
+definition, so a tag that round 3 "proved blocked" for the forms it tried could still have a readable form: the
+original's. The repository's open issues went from 41 to 32, and the FAKEMATCH and cleanup issues among them from 34
+to 26 (checked with gh at 00:47Z).
+
+| PR | agent | issue | result |
+|---|---|---|---|
+| sa_modern#4155 | r4b | sa_modern#2730 closed | UpdateCarOnRails' cast is on the index, not the sum (`+` 49 columns before `&`); the 27-line dead block goes |
+| sa_modern#4156 | r4f | sa_modern#2291 closed, then reopened | CameraSync's builders use the SDK's macros and `-RwV3dDotProduct`; the nested bracket counts were VC6's (aud65) |
+| sa_modern#4157 | r4g | sa_modern#3258 closed; gtasa-windows-matching#17 stays | the txd pair are CStreaming members at libGTASA's DWARF gap; gtasa-windows-matching#17's text is Android's, and the PCH differs |
+| sa_modern#4158 | r4c | sa_modern#3175 closed; gtasa-windows-matching#2 reshaped | the flag set in both arms (libGTASA's line-0 stores); gtasa-windows-matching#2's operands fit the rows, but what they were is unknown |
+| sa_modern#4159 | r4a | sa_modern#2671 closed | three macros shown by single rows; the 39-float pad goes |
+| sa_modern#4160 | r4d | sa_modern#2356, sa_modern#2751 closed | `&&` operand lengths name requiredMotionGroup; `OurMat.tx +=` members (14 columns before GetTranslate's) |
+| sa_modern#4161 | aud65 | sa_modern#2291 reopened | columns pin bracket positions, not counts; tag back on the counts, comments only |
+| sa_modern#4162 | r4e | sa_modern#2715, sa_modern#2762 closed; sa_modern#2799 down to 8 | VC6 first-pair grouping in the statement that makes the temporary; no libGTASA D3D9 rows, so the evidence is VC6's |
+
+Audits without a PR: aud64 (sa_modern#4155 sound, with an exhaustive value check), aud66 (sa_modern#4157 sound, the copy order adds
+membership evidence), aud67 (sa_modern#4158 sound; gtasa-windows-matching#10's `true &&` is still class L steering), aud68 (sa_modern#4159 stands; the
+`do { } while (0)` and member brackets are readable, class UB). Unchanged, with new evidence posted on each issue:
+gtasa-windows-matching#12, gtasa-windows-matching#14, gtasa-windows-matching#6 (r4b); gtasa-windows-matching#11, sa_modern#3039, sa_modern#2167, gtasa-windows-matching#3, sa_modern#2726, gtasa-windows-matching#13 (r4f, no shared SDK counterpart in libGTASA);
+sa_modern#2101, gtasa-windows-matching#1, sa_modern#2735 (r4a); gtasa-windows-matching#4, gtasa-windows-matching#5 (r4d; gtasa-windows-matching#9 is PC-only); gtasa-windows-matching#10, sa_modern#2739, gtasa-windows-matching#7, gtasa-windows-matching#8 (r4c); sa_modern#2668, gtasa-windows-matching#15 (r4e).
+
+**Learned.** Columns give characters, so they back a spelling, an operand's length, a member against a local, a macro
+or a statement order, and never a bracket count. Fit a one-pair, whitespace-padded form before calling a count backed.
+Only the line 0 of a line-0 row counts, never its column. r15c's bytes don't tell texts apart (Android's text is
+`same instructions` on most functions), so only the rows do. Retab before scoring, and put case bodies two levels below
+their switch.
+
+**Decided.** The method file says what colfit can't see, so the next round tries a one-pair form and reads line-0 rows
+by their line alone before landing anything as column-backed. colfit stays in the cache. tools/ is outside this
+campaign's remit, so whether it belongs in the repo is the maintainer's call.
+
+**Next.** Run r4c's `l0.py` over the remaining class-T/V tags' functions. Apply the sa_modern#2730 lesson (fit the
+wrong-order expression's own columns) to gtasa-windows-matching#6 via ProcessSphereTriangle's columns. Run r4e's targeted search on the
+statements that make sa_modern#2799's three remaining temporaries. gtasa-windows-matching#17 waits on sa_modern#3750's per-unit precompiled-header question.

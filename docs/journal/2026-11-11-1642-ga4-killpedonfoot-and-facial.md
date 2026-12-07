@@ -10,8 +10,8 @@
 
 ## Learned
 
-- `docs/symptoms/2026-11-11-1642`: a repeated test cl folds away still raises the weight of a call after it.
-- `docs/symptoms/2026-11-11-1642`: the `else` for a shared return can need a turned test as well.
+- `the symptom of 2026-11-11-1642 (docs/symptoms/README.md) `: a repeated test cl folds away still raises the weight of a call after it.
+- `the symptom of 2026-11-11-1642 (docs/symptoms/README.md) `: the `else` for a shared return can need a turned test as well.
 
 ## Left
 

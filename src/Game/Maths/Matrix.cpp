@@ -642,7 +642,7 @@ void CMatrix::SetRotate(const CQuaternion &q)
 {
     // Android reads q's members in each product. The original copies q.z and q.w to stack slots with integer moves
     // before any arithmetic, which is how cl initialises float locals from memory: local copies of the members, as
-    // docs/symptoms/2026-11-12-1732's operand kinds expect where Android's text can't give the code
+    // the symptom of 2026-11-12-1732 (docs/symptoms/README.md) 's operand kinds expect where Android's text can't give the code
     // libGTASA's DWARF declares each local on a line of its own and names the products xx ... wz, which shadow the
     // members, so the stores go through GetRight(), GetForward() and GetUp(): an r15c splice of this form gives
     // libGTASA's rows and columns exactly (`this->xx = ...` puts every store at another column)

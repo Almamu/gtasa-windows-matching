@@ -8,7 +8,7 @@
   right before the return, which an escaped local never keeps.
 - What the late fold needs: the value must have two uses in live code that dies only with the flag (a test and an
   arm); with one use, cl forwards the copy to its source and nothing is stored
-  (docs/symptoms/2026-11-15-1112-*).
+  (the symptom of 2026-11-15-1112 (docs/symptoms/README.md) *).
 - 455000: matches without volatile with such a reader. FAKEMATCH sa_modern#2610 stays (invented text); comment updated.
 - 563950: matches, and so does all of World.cpp under /DNONMATCHING (566510 calls it as the original does). Still a
   draft for the same reason; the form is in its comment.

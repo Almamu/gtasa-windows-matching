@@ -4,7 +4,7 @@
 - rpskin.c's `SkinGeometryWrite` (7c6c30) matches with `if (!success) return NULL;` in each branch of its
   native/non-native `if`, out of `#ifdef NONMATCHING` (FAKEMATCH sa_modern#1902). Android tests `success` once after the
   `if`/`else`, which VC6 compiles to one test the branches share. The original has a test and an epilogue in each, as
-  in docs/symptoms/2026-11-12-0024-vc6-epilogues-follow-where-the-source-returns.md.
+  in docs/decompiling.md (symptom 2026-11-12-0024, listed in docs/symptoms/README.md).
 
 **Learned**
 - Taking a `static` out of `#ifdef NONMATCHING` when a matched function refers to it breaks the link until it's

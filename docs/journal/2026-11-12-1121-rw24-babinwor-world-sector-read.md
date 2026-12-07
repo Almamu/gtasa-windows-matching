@@ -6,7 +6,7 @@
   the RWMEMORYBLOCK macro. VC6 then pushes each size once ahead of its null test, as the original.
 
 **Learned**
-- docs/symptoms/2026-11-12-1121-vc6-pushes-a-size-both-arms-pass-ahead-of-the-test.md
+- docs/decompiling.md (symptom 2026-11-12-1121, listed in docs/symptoms/README.md)
 
 **Left**
 - `PlaneSectorStreamRead` (763310), also with `BinaryWorldMalloc` now: the left arms' store and test merged into one

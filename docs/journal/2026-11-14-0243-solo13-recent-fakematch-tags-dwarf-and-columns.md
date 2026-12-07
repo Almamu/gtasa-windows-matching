@@ -27,7 +27,7 @@ debug info shows.
 | sa_modern#2182, sa_modern#2216, sa_modern#2251, sa_modern#2116 | | Stay. No row or local separates the forms (the stores fold, the getters CSE). |
 
 **Learned.** A line-0 row on an ordinary instruction is two copies clang merged from different lines; one copy keeps its
-line (docs/symptoms/2026-11-14-0243-*). That answers the "two copies merged by cl's cross-jumper" tags directly when the
+line (the symptom of 2026-11-14-0243 (docs/symptoms/README.md) *). That answers the "two copies merged by cl's cross-jumper" tags directly when the
 mobile build merged them too. Most other tags in this set are counts (frame slots, C2 numbers, priorities) that the DWARF
 can only rule a candidate out for.
 

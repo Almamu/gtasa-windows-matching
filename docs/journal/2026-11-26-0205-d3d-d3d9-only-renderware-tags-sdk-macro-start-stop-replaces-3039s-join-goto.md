@@ -26,7 +26,7 @@ RwRasterGetParent). gtasa-windows-matching#11 was held by `l0s` and not touched.
 - **gtasa-windows-matching#13 (rwD3D9RasterCopyQuad's target walk, cl 13): unchanged.** The walks written with RwRasterGetParent (one or both
   walks, either test order, a first step through the macro) are the plain walk's 578 bytes: cl 13 folds the brackets.
 
-**Learned.** See docs/symptoms/2026-11-26-0159-*: a MACRO_START/MACRO_STOP statement macro changes which copy VC6's
+**Learned.** See the symptom of 2026-11-26-0159 (docs/symptoms/README.md) *: a MACRO_START/MACRO_STOP statement macro changes which copy VC6's
 cross-jumper keeps; an empty statement costs 0 inliner nodes, `(void)0` 2, `do { } while (0)` 7.
 
 **Next.** sa_modern#3039's skip path: the 28-byte written-out copy, an eax/edx choice on two loads. sa_modern#2167: whether the maintainer

@@ -88,11 +88,11 @@ Claimed on sa_modern#361 (7f12f0, 7f1590) and sa_modern#362 (7f1d00).
 
 **Learned**
 - A named float local's sum is one tree in the statement that adds them, and VC6 orders those by size before hash: a
-  macro's brackets put its sum first (docs/symptoms/2026-11-13-1458-vc6-named-float-sums-*).
+  macro's brackets put its sum first (the symptom of 2026-11-13-1458 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - Where integer instructions land among x87 ones follows the trees of the block's first statements: brackets there
-  move them, statement order doesn't (docs/symptoms/2026-11-13-1458-vc6-integer-moves-*).
+  move them, statement order doesn't (the symptom of 2026-11-13-1458 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - Every form of a small function fits in one compile: 4096 forms in ten seconds, compared by bytes with relocations
-  masked (docs/symptoms/2026-11-13-1458-thousands-of-forms-*). What such a search finds is a FAKEMATCH unless
+  masked (the symptom of 2026-11-13-1458 (docs/decompiling.md; listed in docs/symptoms/README.md)*). What such a search finds is a FAKEMATCH unless
   something else gives the reason.
 - From the original's orders and the documented rank model, MatrixMultiply's address temporaries would need numbers
   that are 3, 3, 1 mod 4 for a column's at, up and right reads in most statements (natural source: gaps of 4 and 5),

@@ -1,7 +1,7 @@
 # 2026-11-23: sa_modern#3750 (cam) Camera.cpp's order under the leaf Timer.h accessor
 
 **Job:** sa_modern#3916 (cpy) wrote Timer.h's NonClipped elapsed accessor as the member read, the original's form. That changed
-which of Camera.cpp's functions wait for a precompiled inline (docs/symptoms/2026-11-23-0222-a-precompiled-*), and the
+which of Camera.cpp's functions wait for a precompiled inline (the symptom of 2026-11-23-0222 (docs/decompiling.md; listed in docs/symptoms/README.md)*), and the
 file went from 68 to 82 functions out of place. Find the best order under the new timing.
 
 **Measured** (`link7.py --compare` on ecf8ab730 / this branch):
@@ -35,7 +35,7 @@ file went from 68 to 82 functions out of place. Find the best order under the ne
 - reorder.py's placement rule can block most of a search: a file whose data is defined among its functions can't be put
   in emission order until the data moves. The data's place among the functions doesn't matter to cl's output, only its
   order among itself
-  ([symptom](../symptoms/2026-11-23-0806-a-files-declarations-among-its-functions-block-its-reorder-and-can-be-gathered-ahead-of-them.md)).
+  ([symptom](../symptoms/README.md)).
 - For a count-fragile unit, "every function keeps its side of each fragile function" is a constraint that keeps the
   windows for free: the order changes, the set of symbols ahead of each fragile function doesn't. Without it, the best
   orders (27 predicted) move IsTimeToExitThisDWCineyCamMode below ProcessArrestCamOne or Process_DW_CamManCam above it,

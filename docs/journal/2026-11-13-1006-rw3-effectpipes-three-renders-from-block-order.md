@@ -6,7 +6,7 @@ Task: RenderWare's largest drafts, effectPipesD3D9.c first (five, 12.3 KB). Clai
 - `_rpMatFXD3D9VertexShaderAtomicEnvRender` (816310, 1904 bytes), `_rpMatFXD3D9AtomicMatFXEnvRender` (813a10, 2144) and
   `_rpMatFXD3D9AtomicMatFXBumpMapRender` (814460, 1408) match and are accepted. No FAKEMATCH.
 - What they needed was the source's statement order, read off the original's block order
-  (docs/symptoms/2026-11-13-1006-vc6-pulls-*):
+  (the symptom of 2026-11-13-1006 (docs/decompiling.md; listed in docs/symptoms/README.md)*):
   - the palette test a statement of its own after the textures are set, under `useBaseTexture &&`;
   - the three ways written `if (!usePixelShader && !useMultitexture) { draw } else if (usePixelShader) {...} else {...}`,
     and the blended pass after it under the same test again, with no `return`;

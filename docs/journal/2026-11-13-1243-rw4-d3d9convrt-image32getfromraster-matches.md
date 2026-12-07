@@ -5,7 +5,7 @@ Task: rw3's leftovers in d3d9convrt.c. Claimed on sa_modern#341.
 **Done**
 - `D3D9Image32GetFromRaster` (7ff450, 1136 bytes) matches and is accepted. No FAKEMATCH. Two changes: the 32-bit
   formats' chain reads the format through a raster extension local at each test
-  (docs/symptoms/2026-11-13-1243-vc6-an-offset-added-ahead-of-a-load-*), which also turns the scratch registers so that
+  (the symptom of 2026-11-13-1243 (docs/decompiling.md; listed in docs/symptoms/README.md)*), which also turns the scratch registers so that
   the two calls of `D3D9Image32GetFromD3D9Raster` merge; and the palette loop steps its source after the store, as
   rw3 found for the setters.
 

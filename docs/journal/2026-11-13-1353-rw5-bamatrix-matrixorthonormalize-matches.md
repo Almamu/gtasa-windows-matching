@@ -7,7 +7,7 @@ Task: the step-1 files rw4 didn't reach. Claimed on sa_modern#362 (7f1930 only) 
   the three reciprocal lengths and the three dot products are the members of the two vectors Android's text declares
   and never uses (`RwV3d vInner, vOuter;`). No FAKEMATCH tag: the original's 12 bytes at `[esp+34h]`, with the third
   member never stored and nothing in the dead argument's slot, are a vector
-  (docs/symptoms/2026-11-13-1353-vc6-floats-in-frame-slots-*). Which vector holds which isn't shown; either way round
+  (the symptom of 2026-11-13-1353 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Which vector holds which isn't shown; either way round
   and one vector for both give the same bytes.
 - A count for the drafts this task lists, with registers masked (instructions ours/original, sequence and multiset
   difference masked, sequence unmasked): InstWeights 752320 622/618 63 94 55; InstV3dMorph 753b60 755/754 46 91 126;

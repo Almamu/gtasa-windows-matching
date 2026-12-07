@@ -11,7 +11,7 @@ copied to helpers/v1tv/).
 | `CMenuManager::PrintMap` (575130) | Unchanged, 8 masked instructions. The CRect's last two products need 12 fewer C2 temporaries ahead of the loop (tv1550 -> 1538) or 24 more front-end symbols. One added bracket takes the tvs over a pool boundary (+33). |
 | `CCustomRoadsignMgr::CreateRoadsignAtomicA` (6feda0) | Unchanged, 16 bytes. 39-46 `float fDummy = 0.0f; fDummy++;` locals match (one more tv pool); 0-48 unused ints do nothing. |
 
-**Learned.** docs/symptoms/2026-11-14-0029-*: a float paren node made anywhere ahead of C2's numbering moves the tvs by
+**Learned.** the symptom of 2026-11-14-0029 (docs/symptoms/README.md) *: a float paren node made anywhere ahead of C2's numbering moves the tvs by
 one. Whether one tv or both move depends on where the bracket is: for loop strength reduction (Service) it's after the
 whole function, and for address temporaries it's roughly source order (ProcessControl). A rank tie keeps the source order.
 Removing a redundant float bracket (`(MAP_OFFSET_X - 140.0f) - ScreenPos.x`) moves them by -1 with identical code, so

@@ -46,7 +46,7 @@ symbols out of place (event.cpp's). A sweep takes 1 to 3 minutes and a dry run 5
   wait alike. So does an inline written `__forceinline`, one defined out of the class in the header, and one that the
   `/Yc` unit calls. `/YX` (automatic precompiled headers) gives credits.cpp Stop, Start, and its `.bss` in definition
   order, so it isn't the original's way either
-  ([symptom](../symptoms/2026-11-23-0053-the-order-and-the-bss-disagree-on-every-class-header-of-the-precompiled-header.md)).
+  ([symptom](../symptoms/README.md)).
 
 **Decided:** no header's change has both kinds of evidence behind it, so src/Game/precompiled.h stays as it is, and
 there's nothing to re-pay. The order's case against Timer.h is real, but so is Timer.cpp's `.bss`, and no list

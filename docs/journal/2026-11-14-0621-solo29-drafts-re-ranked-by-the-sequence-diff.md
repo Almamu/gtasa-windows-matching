@@ -61,7 +61,7 @@ against `[edi + 0c17155h]`, 68dc60's vtable store), so the real difference is sm
   first two from fMult's home, the third the constant); 16 combinations of initialiser and per-branch assignments
   (first or last) and four chain shapes measured. Only the home's store is left: one ahead of the test where the
   original has one in each of the first two branches. The second assignment isn't believed to be the original's, so
-  it stays a draft (docs/symptoms/2026-11-14-0621).
+  it stays a draft (the symptom of 2026-11-14-0621 (docs/symptoms/README.md) ).
 - **629920** `CTaskSimpleFight::ProcessPed`, 14 (about 5 real: the rest are relocation lines). The DWARF has two
   currentCombo references, in the block and attack arms, as Android's text does; written so, 138 (zero register
   lost, and currentCombo worked out per arm, not before the chainsaw test as the original does). Left as ch20 and

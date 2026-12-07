@@ -4,7 +4,7 @@
 (50eb70) is 37 bytes off, from 778, still a draft.
 
 **Learned.** The mouse arm that earlier passes couldn't place is the second half of two `if`/`else` statements joined by
-a `bUsingMouse` flag (docs/symptoms/2026-11-13-0834-an-else-arm-after-the-join-*). Read from the asm before any
+a `bUsingMouse` flag (the symptom of 2026-11-13-0834 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Read from the asm before any
 variant: both tests jump to the far arm, and the far arm computes its two locals ahead of the products. Three wrong
 turns on the way, each ruled out by one batch: the join's code in both arms (the tails don't merge, and the join's
 `fxch` says both offsets arrive on the x87 stack), a negated condition (cl gives the same code for `!(a && b)`), and a

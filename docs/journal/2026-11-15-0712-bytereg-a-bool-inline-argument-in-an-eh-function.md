@@ -7,7 +7,7 @@ the test's columns at line 1112 fit `if(`, and the one inlined SetCompressed lef
 arm's. The probe `pAnim->m_bIsCompressed = iFlags & 1` matched as well. The draft's long comment is cut down to what
 still explains the source.
 
-**Learned:** see docs/symptoms/2026-11-15-0704-*.
+**Learned:** see the symptom of 2026-11-15-0704 (docs/symptoms/README.md) *.
 - Scratch temporaries (call arguments' `lea`s, loads of memory operands) get their registers after colouring, round
   eax, ecx and edx in creation order. They aren't in the colour log.
 - A byte that is only tested (`test al, al` or `test al, 1`) takes al without taking a turn.

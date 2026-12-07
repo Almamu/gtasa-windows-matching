@@ -7,10 +7,10 @@ main at dcbe32250 (source lines, data rows, the agents' splice and probe outputs
 
 New files:
 
-- flow: [r15c keeps a one-`if` range test only in the original's order, two ifs fit either order](../symptoms/2026-11-21-1111-r15c-keeps-a-one-if-range-test-only-in-the-originals-operand-order-but-two-ifs-fit-either-order-so-the-rows-must-pick-one-if.md) (lds7);
-- tools: [splice each respelled site alone to find the one that moves a location list](../symptoms/2026-11-21-1111-splice-each-respelled-site-alone-to-find-the-one-that-moves-a-location-list-and-a-bracket-can-fit-the-same-columns-as-another-pointer.md) (lds7);
-- data: [a class template's static const in its header is a COMDAT per using unit, the first in link order kept](../symptoms/2026-11-21-1111-a-class-templates-static-const-defined-in-its-header-is-a-comdat-per-using-unit-and-the-exe-keeps-the-first-in-link-order.md) (datI);
-- locals: [an include added to the header a unit reads first pulls whole headers ahead of its key](../symptoms/2026-11-21-1111-an-include-added-to-the-header-a-unit-reads-first-pulls-whole-later-headers-ahead-of-its-key-so-androids-includes-can-pay-in-either-direction.md) (pay9).
+- flow: [r15c keeps a one-`if` range test only in the original's order, two ifs fit either order](../symptoms/README.md) (lds7);
+- tools: [splice each respelled site alone to find the one that moves a location list](../symptoms/README.md) (lds7);
+- data: [a class template's static const in its header is a COMDAT per using unit, the first in link order kept](../symptoms/README.md) (datI);
+- locals: [an include added to the header a unit reads first pulls whole headers ahead of its key](../symptoms/README.md) (pay9).
 
 Extended rather than duplicated:
 

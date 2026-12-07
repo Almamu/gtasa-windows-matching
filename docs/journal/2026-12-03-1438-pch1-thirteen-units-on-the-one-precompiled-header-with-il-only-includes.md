@@ -16,7 +16,7 @@
 | the other nine | AEUserRadioTrackManager.h |
 
 **Why it works:** each of these units' functions inlines precompiled inlines whose `.pch` offsets lie past the
-function's own IL offset, so cl 13 holds it to the end of the unit (docs/symptoms/2026-11-25-1428-*). The original has
+function's own IL offset, so cl 13 holds it to the end of the unit (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). The original has
 them in definition order, with the precompiled copies ahead of them: AnimBlendHierarchy.obj starts with
 CAnimBlendSequence's GetKeyFrame, GetCompressedKeyFrame and DecompressKeyframeTimeFloat (4cf1f0-4cf250, `.pch` about
 0x7000) where ours has about 0x200 of IL ahead of its first function. The original's unit parsed that much more IL of

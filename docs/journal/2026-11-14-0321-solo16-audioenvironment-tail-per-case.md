@@ -6,7 +6,7 @@ the original's DWARF (solo11's depth/inline scanners plus `locals.py`), ranked b
 
 **Learned:** the original's inlined calls put the translation and the dot products between the first case and the
 default case's local, so each case does the tail itself, and r15c merged the second copy away keeping the first's lines
-(docs/symptoms/2026-11-14-0321-*). The line gaps round the player test also gave its arm order.
+(the symptom of 2026-11-14-0321 (docs/symptoms/README.md) *). The line gaps round the player test also gave its arm order.
 
 **Decided:** kept Android's names and constants; the default case loses its braces, as pPlayer's block in the DWARF is the
 switch's.

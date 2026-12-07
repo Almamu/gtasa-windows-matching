@@ -25,7 +25,7 @@
 ## Evidence
 
 - cl 13 writes a plain inline's copy where its body is parsed
-  ([11-27-0958](../symptoms/2026-11-27-0958-cl-13-writes-an-inlines-copy-where-its-body-is-parsed-so-definition-order-decides-and-every-called-inline-gets-one.md)).
+  ([11-27-0958](../symptoms/README.md)).
 - In the original's Events.obj, every Events.h body comes ahead of the headers those two includes bring:
   - Events.h: CEvent::TakesPriorityOver to CEventSoundQuiet::GetTargetPosAtHeardTime, 4abc30-4abd10;
   - then EventHandler.h and EventGroup.h, 4abd20 and 4abd30;

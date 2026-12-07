@@ -4,7 +4,7 @@
 (403de0), which the unit's `<ios>` brings (see Building.cpp's comment). The census had this row as "a .pch-list change only".
 
 A precompiled inline's copy comes out where the unit's own IL passes the inline's offset in the `.pch`
-(docs/symptoms/2026-11-25-1428-*). Read by the unit, Pools.h (line 2) puts GetBuildingPool at U 33863, ahead of ___dummy
+(the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). Read by the unit, Pools.h (line 2) puts GetBuildingPool at U 33863, ahead of ___dummy
 (U 60136, after `<ios>`'s IL).
 
 Precompiled after the main list, Pools.h moves GetBuildingPool to P 53284, but that is still short of ___dummy (U 58325

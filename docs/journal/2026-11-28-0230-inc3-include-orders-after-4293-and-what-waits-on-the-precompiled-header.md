@@ -33,7 +33,7 @@ precompiled header.
 - TaskCarAccessories.h has 16 readers. Every one compiles with the header change alone, and in all but its own unit
   the copies, own bytes and `.bss` are unchanged (each compiled before and after with guided.py's measure).
 - **Ped.h's audio includes, one of the three.** cpo3 found that moving all three after PedIK.h holds 131 own functions
-  (docs/symptoms/2026-11-24-0211-*: the audio headers are the unit's own IL ahead of Placeable.h). Each alone, compiled
+  (the symptom of 2026-11-24-0211 (docs/symptoms/README.md) *: the audio headers are the unit's own IL ahead of Placeable.h). Each alone, compiled
   over every unit:
   - AEPedAudioEntity.h after PedIK.h: Ped -3 and nothing else changes. Taken.
   - AEPedWeaponAudioEntity.h after PedIK.h, alone: Ped -2, nothing else changes. Both together: Ped -5, but TaskGangs

@@ -8,11 +8,11 @@
 - 1rstPersonPedOnPC: `HeadDiff.Magnitude()`'s squares follow a symbol count, and Android's dead
   `TargetCoors = ThisCamsTarget;` is the symbol. The turn of eax/ecx/edx was the skin clump read through
   `GetRwObject()`: read as `m_pRwObject`, as Android's Camera.cpp has it for pHandyCopPointer, the function matched
-  (docs/symptoms/2026-11-13-1012-scratch-registers-one-turn-behind-*).
+  (the symptom of 2026-11-13-1012 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - FollowPedWithMouse: cam2's finding for Rocket holds here (two `if`/`else` statements on `bUsingMouse`, which Android
   declares at this function's top and never uses). The last 3 bytes were C2's numbers of fStickX and fStickY, which
   Android's unused `vecIdealSource` and `pPed` put either side of the first pool's end; with them every bracket an
-  earlier pass had added to the two arms came out (docs/symptoms/2026-11-13-1012-androids-unused-declarations-*).
+  earlier pass had added to the two arms came out (the symptom of 2026-11-13-1012 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - AimWeapon: the same two kinds of declaration (`vecIdealSource`, and Android's unused `fAspectR`, which PC assigns)
   give its frame and the order of `MOVED_Z * TWEAK_MELEE_TARGETZ`. What's left is one `fstp` scheduled after a `test`,
   which needs the two fAimAngle arms' stores not merged ahead of scheduling; its comment has the log's lines.

@@ -16,7 +16,7 @@ change (the copies are the same bytes); every gate passed.
 **Learned:**
 - A library row whose member has no other row beside it can be another member's copy of the same COMDAT, with the
   same bytes: that member then looks unpulled to `--compare`. The copy belongs to the member whose own code follows it
-  ([symptom](../symptoms/2026-11-22-2106-a-library-row-can-name-the-wrong-member-of-an-inline-copy-and-its-member-looks-unpulled.md)).
+  ([symptom](../symptoms/README.md)).
   None of D3DX's 60 members' code is missing: the original has 54.
 - lib9's "no member has those bytes" for 8dd0cc: every byte of it is a relocation, which leaves nothing to compare
   once they're masked; the relocations' targets give the member at once.

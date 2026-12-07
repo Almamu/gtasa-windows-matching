@@ -1,7 +1,7 @@
 # 2026-11-29: sa_modern#3751 (spr) Sprite.cpp on the empty `.pch`, with two FAKEMATCH moves (sa_modern#4358)
 
 **Asked (user, through the maintainer, 2026-11-29):** "R1a as FAKEMATCH". This is the variant measured in
-[the ruling entry](2026-11-29-0353-spr-sprite-addtrilistindices-the-unit-is-37156-bytes-of-il-short-and-the-empty-pch-with-two-fitted-moves-measured-for-a-ruling.md)
+[the ruling entry](2026-11-29-0353-spr-sprite-addtrilistindices-the-unit-is-37156-bytes-of-il-short-and-the-empty.md)
 (sa_modern#4357). Land Sprite.cpp on EMPTY_PCH_UNITS with its evidence, and tag its two moves under a
 new cleanup issue.
 

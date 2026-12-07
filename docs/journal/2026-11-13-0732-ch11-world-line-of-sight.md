@@ -11,7 +11,7 @@
 
 **Learned:** a bracket pseudo-instruction after a float result has the result's latency, and with a second one after
 it the next x87 push comes out as if it waited for the result, in a block of any length
-(docs/symptoms/2026-11-13-0732-a-second-bracket-after-a-float-result-...). A named float local's value and a `(float)`
+(the symptom of 2026-11-13-0732 (docs/decompiling.md; listed in docs/symptoms/README.md)...). A named float local's value and a `(float)`
 cast count as brackets for this.
 
 **Decided:** the double brackets, tagged, over a local with an invented name: three forms match and nothing in the

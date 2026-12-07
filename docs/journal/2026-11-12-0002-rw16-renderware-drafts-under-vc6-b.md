@@ -14,7 +14,7 @@
   Both are now 8 bytes off.
 
 **Learned**
-- docs/symptoms/2026-11-12-0002-a-16-bit-local-zero-extends-inside-the-loop.md: the in-loop `and eax, 0FFFFh` of the 9044
+- docs/decompiling.md (symptom 2026-11-12-0002, listed in docs/symptoms/README.md): the in-loop `and eax, 0FFFFh` of the 9044
   compiler is a 16-bit local, under VC6 at least.
 - VC6 orders the operands of a product of two loads its own way: `stride * count` and `count * stride` give the same
   bytes in native.c, and the original's is the other one. Products of x87 values are the same: `scale * m` and `m * scale`

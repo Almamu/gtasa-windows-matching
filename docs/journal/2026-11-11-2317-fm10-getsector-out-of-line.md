@@ -22,5 +22,5 @@
 
 - An inline whose out-of-line copy has been matched and aliased under its own name can be called by that name from
   callers that keep the call: no second declaration is needed
-  (docs/symptoms/2026-11-11-2317-a-made-up-out-of-line-twin-goes-once-the-inlines-copy-is-aliased.md).
+  (docs/decompiling.md (symptom 2026-11-11-2317, listed in docs/symptoms/README.md)).
 - Defining a callee ahead of its caller, in the order the exe has them, doesn't change cl's inline weight for it.

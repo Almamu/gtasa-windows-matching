@@ -12,9 +12,9 @@ end without padding and its `MIN_HORIZONTAL_ACCEL` initialiser passes the data c
   `DebugBugVisualiser`, `MapStats`, `ColPoint`...). That's why a block between two placed neighbours isn't always the file
   in between in `src/`: check Android's folder before eliminating.
 - A file's `.rdata` has the strings its initialised tables point to *before* the header constants, and its code's literals,
-  strings and vtables after them (docs/symptoms/2026-11-09-0502-a-files-data-table-strings-come-before-its-header-constants.md).
+  strings and vtables after them (docs/decompiling.md (symptom 2026-11-09-0502, listed in docs/symptoms/README.md)).
 - The data check fails a header constant that is followed by padding in our object
-  (docs/symptoms/2026-11-09-0502-a-header-constant-followed-by-padding-fails-the-data-check.md). handlingMgr.h emits
+  (docs/decompiling.md (symptom 2026-11-09-0502, listed in docs/symptoms/README.md)). handlingMgr.h emits
   `50.0f` before `3.6f`, while every original block has `3.6f` first.
 
 **Decided:**

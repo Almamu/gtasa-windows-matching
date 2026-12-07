@@ -53,7 +53,7 @@
 UInt32 CStats::DebugStatValue;
 // The functions are defined in Android's order (its DWARF's decl_lines), the original's, with BuildStatLine after
 // ConstructStatLine, which inlines it. ConstructStatLine's registers follow several of its string literals' symbol
-// numbers mod 64 (docs/symptoms/2026-11-12-1349-*): in this order it matches with no pad. Its room moves with the
+// numbers mod 64 (the symptom of 2026-11-12-1349 (docs/symptoms/README.md) *): in this order it matches with no pad. Its room moves with the
 // headers this file reads (0..0 after sa_modern#3693's headers; -1..+0 by crU's cwprobe on main 85dc4753c after sa_modern#3777; -2..+0
 // by crX's cwprobe on main 65ee6d95f after cheat.h's +5, blk2, where 2 more keep and 1 or 3 more break it; -5..+3 after
 // wid's FileLoader.h and font.h payments), so any symbol ahead of it needs a payment: measure it with cwprobe. Its

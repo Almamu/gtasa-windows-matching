@@ -14,13 +14,13 @@
   `PluginDefault*` callbacks are plain statics again, as in Android and the SDK.
 
 **Learned**
-- docs/symptoms/2026-11-12-0208-vc6-a-cleanup-loop-that-decrements-first-is-a-pre-decrement-test.md
-- docs/symptoms/2026-11-12-0209-vc6-an-inlined-copy-can-decide-a-store-order-the-standalone-doesnt.md
+- docs/decompiling.md (symptom 2026-11-12-0208, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-0209, listed in docs/symptoms/README.md)
 
 **Left**
 - `TextureDefaultRead` (7f40f0): Android's form, with `TextureDefaultNormalRead` an inlined static, now has the
   original's frame, but the original calls `RwTextureSetMaskName` for `""` where VC6 inlines both (VC6's per-caller
-  inlining limit, as in docs/symptoms/2026-11-12-0119-*), keeps its zero in esi and the image only in memory.
+  inlining limit, as in the symptom of 2026-11-12-0119 (docs/symptoms/README.md) *), keeps its zero in esi and the image only in memory.
 - `_rwStringStreamFindAndRead` (80a510): Android's readers give the original's size, but the frame is a slot short
   (the original gives the bad version's error structure its own slot) and the error block is placed last.
 - `_rwFreeListAllocReal` (801c30) and `_rxChaseDependencies` (80f0d0): registers throughout; the drafts' comments say

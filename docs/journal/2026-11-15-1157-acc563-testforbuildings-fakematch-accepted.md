@@ -1,7 +1,7 @@
 # 2026-11-15: TestForBuildingsOnTopOfEachOther matches with sa_modern#2626's late-folded reader, as FAKEMATCH sa_modern#2631 (acc563)
 
 **Done:** 563950 `CWorld::TestForBuildingsOnTopOfEachOther(CPtrList &)` is accepted with the reader sa_modern#2626 found
-(docs/symptoms/2026-11-15-1112-*), placed where libGTASA's rows stop (World.cpp 4740-4749, the inner loop between
+(the symptom of 2026-11-15-1112 (docs/symptoms/README.md) *), placed where libGTASA's rows stop (World.cpp 4740-4749, the inner loop between
 posn2 and GetNextPtr), and tagged FAKEMATCH sa_modern#2631 because the original's text there is unknown, the same way sa_modern#2610
 took 455000. With it, every World.cpp function matches.
 

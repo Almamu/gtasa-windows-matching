@@ -14,7 +14,7 @@ usage: count-windows.py                      every count-fragile function, shift
 
 A shift of +N is N - 1 `extern int` declarations force-included ahead of the unit (`try-func.py --flags /FI...`: the
 `#include` itself is one more symbol), which moves every symbol of the unit by N. A shift of -N is 64 - N of them, as
-the windows have period 64 (docs/symptoms/2026-11-19-1136-*). Each function prints one character per shift, `#` where
+the windows have period 64 (the symptom of 2026-11-19-1136 (docs/symptoms/README.md) *). Each function prints one character per shift, `#` where
 try-func says it matches and `.` where it differs, then how far its window goes either side of 0, so a change that costs
 a unit k symbols ahead of its key symbols fits if every function of the unit matches at -k.
 
@@ -24,7 +24,7 @@ it, so for a unit whose function follows symbols on both sides of the edit (Came
 top-of-file shift is an approximation: check the result with try-func.
 
 --reads walks each unit's `#include "..."` lines (relative to the including file, then src/, case-insensitive), as only
-the units that read a header can be moved by it (docs/symptoms/2026-11-19-1828-*).
+the units that read a header can be moved by it (the symptom of 2026-11-19-1828 (docs/symptoms/README.md) *).
 
 --check fails if a function doesn't match at 0, or reaches fewer shifts either way than tools/count-windows.csv
 (address, down, up) gives it, which is main's room within the same shifts: a pull request may widen a window but not

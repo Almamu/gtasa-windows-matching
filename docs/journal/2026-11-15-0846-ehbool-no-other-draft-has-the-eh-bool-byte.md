@@ -1,7 +1,7 @@
 # 2026-11-15: ehbool, no other game draft has sa_modern#2600's EH bool byte
 
 **Done:** looked for more cases of sa_modern#2600's rule
-([symptom](../symptoms/2026-11-15-0704-an-inlines-bool-argument-in-an-eh-function-is-a-byte-range-that-takes-al.md)). In a
+([symptom](../symptoms/README.md)). In a
 function with EH, an inline's `bool` parameter given an argument that reads memory keeps a `$T`, which takes al where the
 original takes the next register round.
 - **Screen:** of the 75 game drafts on 80594bae5, 17 have an `fs:` access in the original's code, and 4d47f0 has matched

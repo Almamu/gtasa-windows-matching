@@ -18,7 +18,7 @@
 
 - What cl knows about a value on a path, and threads jumps with, is kept for a named local, not for an expression
   it finds twice: three tests of `format & MASK` share one register and none is threaded
-  (docs/symptoms/2026-11-13-1403-a-test-cl-threads-*). The form had been tried and written off as "worse (57-163
+  (the symptom of 2026-11-13-1403 (docs/decompiling.md; listed in docs/symptoms/README.md)*). The form had been tried and written off as "worse (57-163
   bytes)": the threading was gone and a tail merge had appeared in its place, one statement order away.
 - That lever doesn't reach a select: `GetSlot(i)`'s NULL arm is threaded to the loop's end whether the result is
   tested through a local or not (5ef710).

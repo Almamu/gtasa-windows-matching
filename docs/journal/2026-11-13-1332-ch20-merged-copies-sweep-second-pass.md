@@ -31,7 +31,7 @@ Follows 2026-11-13-1304 (sa_modern#2245, four matches). Nothing matches in this 
 - Nothing else from the 217 variants: the other drafts stay as they were, get worse, or move by a few dozen bytes
   of a large difference (`CFont::ProcessCurrentString` 766 to 700, `_rwD3D9NativeTextureRead` 1280 to 1177).
 
-**Learned** (docs/symptoms/2026-11-13-1331-*)
+**Learned** (the symptom of 2026-11-13-1331 (docs/symptoms/README.md) *)
 
 - The `pick` scores count other ranges' wishes: a range that isn't coloured yet adds each of its `prefer:` weights to
   that register's score for the ranges live with it. That's what `esi=1` on a parameter's pick is in a function with

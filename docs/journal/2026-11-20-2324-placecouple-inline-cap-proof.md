@@ -2,7 +2,7 @@
 
 **Done.** The maintainer asked whether anything other than `__forceinline` gets cl 13.00.9466 to inline
 `CPopulation::PlaceCouple` into `AddToPopulation`. Nothing does. The proof is from C2.DLL's code and the logging
-compiler, written up in docs/symptoms/2026-11-20-2324-cl13s-inline-cap-is-an-immediate-450-in-c2-*. Docs only: the
+compiler, written up in the symptom of 2026-11-20-2324 (docs/decompiling.md; listed in docs/symptoms/README.md)*. Docs only: the
 keyword and its FAKEMATCH tag stay.
 
 - **Where the cap is.** `inl_score_site` (`10771671`) runs `cmp esi, 1C2h; jg refuse` at `10771718`. That's 450 as an

@@ -16,10 +16,10 @@
 - Left, with notes on top of their comments: 6cf1a0, 6dbce0, 6de880, 6af420, 6a8c00, 425b30.
 
 **Learned**
-- docs/symptoms/2026-11-12-2235-a-value-left-deep-on-the-x87-stack-is-a-named-local.md
-- docs/symptoms/2026-11-12-2235-an-early-return-after-a-call-orders-its-this-push.md
-- docs/symptoms/2026-11-12-2235-a-visible-callee-body-repacks-its-callers-stack.md
-- docs/symptoms/2026-11-12-2235-2019s-magnitude-matches-two-more-drafts.md
+- docs/decompiling.md (symptom 2026-11-12-2235, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-2235, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-2235, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-2235, listed in docs/symptoms/README.md)
 - A sandboxed `ps`/`pgrep` can't see the unsandboxed tool runs, and `pgrep -f <pattern>` matches its own shell: wait on a
   run's output file instead.
 

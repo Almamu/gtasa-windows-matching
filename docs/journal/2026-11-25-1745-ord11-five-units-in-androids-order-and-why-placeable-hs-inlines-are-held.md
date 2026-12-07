@@ -38,7 +38,7 @@ TransformIntoWorldSpace) are held, and whether an allowed header change frees th
   bodies the unit parses itself, so they sit near the start of its `ex`. GetPosition is at 0x13ec in Automobile.cpp and
   Camera.cpp, 0x16b2 in tag.cpp and 0x2a38 in Radar.cpp, and past 0x4c3f only in units that parse more headers
   before Placeable.h (0x4c57, 24 bytes past, in World.cpp, script.cpp, CopPed.cpp and EmergencyPed.cpp). Under pch5's
-  rule (docs/symptoms/2026-11-25-1428-*), GetPosition is held in 208 of the 285 units that parse it. The own functions
+  rule (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), GetPosition is held in 208 of the 285 units that parse it. The own functions
   that inline it wait for it, so they go to the held tail.
 - **The original holds them too.** In those 208 units, 395 own functions wait for GetPosition directly, and 383 are
   where the original has them. With GetPosition's `.pch` references taken away in the model (as if it reached

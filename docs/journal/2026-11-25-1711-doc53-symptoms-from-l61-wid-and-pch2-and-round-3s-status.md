@@ -2,7 +2,7 @@
 
 **Done.** A docs pass over the round-3 results merged since doc52 (sa_modern#4142): l61 (sa_modern#4143) with aud61's audit, wid
 (sa_modern#4144) with aud61's audit, pch2's per-unit list, sum3's status on gtasa-windows-matching#16, and unr2's unroller result for sa_modern#2732 (PR to
-come). Three new files (`docs/symptoms/2026-11-25-1706-*` and `-1722-*`) and touch-ups to five:
+come). Three new files (`the symptom of 2026-11-25-1706 (docs/symptoms/README.md) *` and `-1722-*`) and touch-ups to five:
 
 - wid (tools): a unit whose keys sit in two groups has a two-dimensional count map. Stats' 55a780 has
   StatsDisplayList.h's eight lists, then 48 literals, and a literal-only shift of -21 opens ±3 or ±4 where the uniform
@@ -43,7 +43,7 @@ come). Three new files (`docs/symptoms/2026-11-25-1706-*` and `-1722-*`) and tou
 
 **Not written.** tpr's rule, re-check a written-out inline whenever its unit's definition order changes, landed with
 tpr's own sa_modern#4145 (merged while this was written), in the waiting-inline file's "Since undone" paragraph
-([11-25-0139](../symptoms/2026-11-25-0139-a-caller-held-by-a-waiting-in-class-inline-comes-out-in-place-when-the-inlines-body-is-written-out-at-the-call.md)).
+([11-25-0139](../symptoms/README.md)).
 After sa_modern#4140's reorder, CreateSubTask's libGTASA form gives the same bytes and the same `link7.py --compare` output (130
 of 11735), so it isn't repeated here.
 

@@ -486,7 +486,7 @@ float CTimeCycle::GetAmbientBlue_BeforeBrightness()
 // cl only emits the inline copy of CClock::GetGameClockSeconds (55f460) for this function (2026-11-11-1551).
 // The underwater colours' sky and ambient members are multiplied by DarknessMult, a constant 1.0f that Android's text
 // declares and never uses: cl folds each product away and keeps the assignment, a member copied onto itself in memory,
-// which is what the original has there (docs/symptoms/2026-11-13-0504-a-member-copied-onto-itself-is-a-product-with-a-constant-one.md)
+// which is what the original has there (docs/decompiling.md (symptom 2026-11-13-0504, listed in docs/symptoms/README.md))
 void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
 {
     float TimeInt, TimeInt2, WInt, WInt2;

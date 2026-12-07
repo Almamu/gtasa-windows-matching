@@ -36,7 +36,7 @@
     m_fOpenAngle`'s columns), but that as an if/else is 6 bytes off, so its initialiser stays.
 
 **Learned**
-- docs/symptoms/2026-11-14-1227: a local the DWARF lacks can be a compound assignment on a variable it has, or a
+- the symptom of 2026-11-14-1227 (docs/symptoms/README.md) : a local the DWARF lacks can be a compound assignment on a variable it has, or a
   member read back; the `shift` hunk's character count says which.
 
 **Next**

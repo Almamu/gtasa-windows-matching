@@ -45,7 +45,7 @@ reaches it some other way): 3 to 2 of its 88 functions out of place, its `.bss` 
 objects out of order before and after.
 
 **Learned:** the symptom
-([2026-11-23-0530](../symptoms/2026-11-23-0530-androids-includes-dont-bring-held-back-functions-forward-what-comes-ahead-of-the-units-own-headers-does.md)).
+([2026-11-23-0530](../symptoms/README.md)).
 A held function waits on IL that comes ahead of the unit's own header inlines it calls, not on the unit's IL as a whole;
 added includes come after those headers and give nothing. Our include orders are already Android's, so neither its
 lists nor the DWARF say what the original parsed ahead of them. And: compare a trial's `.bss` order, not only its count

@@ -706,7 +706,7 @@ static RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinL
  * the top of EVERY pass, after the zero for bestSize (ecx). So in the original something stops VC6 hoisting that
  * expression. `currentAttempt = 3; if (preprocess) currentAttempt = 0;` keeps it in the loop and gives the SDK's zero
  * in ecx with `cmp eax, ecx` (176 off, but 91 masked: not if-converted); if/else forms 301 (96). */
-/* (vc6licm, 2026-11-15) Why VC6 hoists the ?: (the rule is in docs/symptoms/2026-11-15-0420-*). VC6's
+/* (vc6licm, 2026-11-15) Why VC6 hoists the ?: (the rule is in the symptom of 2026-11-15-0420 (docs/symptoms/README.md) *). VC6's
  * invariant hoisting has no cost or select test. The ?: is the loop body's first statement, so its block dominates
  * the loop's only exit, and preprocess is a parameter whose address is never taken and which is never assigned, so
  * nothing in the loop can change it. Hoisting is stopped by an if/else, which is if-converted to the same

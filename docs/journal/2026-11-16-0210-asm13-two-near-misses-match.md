@@ -23,7 +23,7 @@ asm10's dead block with a byte reader is the coloured form), `FindWeaponLockOnTa
 from pool's lifetime), `PreprocessHierarchy` (4c8e60; `whatif` finds a two-change list order, no liveness lever).
 `sub_45d060` and `Process_DW_BirdyCam` (51b850) were read and released with nothing tried that isn't recorded.
 
-**Learned.** docs/symptoms/2026-11-16-0210-*: a bracket in one copy stops a sunk cross-jump at the bracketed
+**Learned.** the symptom of 2026-11-16-0210 (docs/symptoms/README.md) *: a bracket in one copy stops a sunk cross-jump at the bracketed
 instruction; and declaring address-taken locals earlier makes them live with an earlier block's temporaries, which
 moves where the packer puts those.
 

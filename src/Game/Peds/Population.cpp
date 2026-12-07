@@ -74,7 +74,7 @@
 // The file's .bss (c0e998-c0fd00): the plain globals defined last to first, from m_LoadedBoats to m_PedGroups, then
 // the flags and counts with an initialiser in the order they're defined (m_bDontCreateRandomGangMembers to
 // CurrentWorldZone, c0fcb2-c0fcc0), the way cl lays out globals with an initialiser after the others
-// (docs/symptoms/2026-11-20-1342-*), then the header constants and the three CVectors. These are Android's, with the
+// (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *), then the header constants and the three CVectors. These are Android's, with the
 // groups' arrays first. Android has no initialisers on them; the `= 0`s stand for what the PC binary shows and neither
 // binary can spell out. Android's bZoneChangeHasHappened has no place in it.
 UInt16 CPopulation::m_PedGroups[NUM_PED_GROUPS][MAX_PEDS_IN_PED_GROUP];
@@ -2196,7 +2196,7 @@ void CPopulation::PlaceMallPedsAsStationaryGroup(const CVector &vCentrePos, cons
 // __forceinline, and still emits this out-of-line copy that nothing calls, as the original has (613d60)
 // __forceinline is the original's: cl 13 refuses any callee above a hard-coded cost of 450 before scoring it (C2's
 // cmp esi, 1C2h at 10771718), and only __forceinline's site flag skips that check, so the exe's inlined copy proves
-// the keyword (docs/symptoms/2026-11-20-2324-*; maintainer, 2026-11-20, sa_modern#2536)
+// the keyword (the symptom of 2026-11-20-2324 (docs/symptoms/README.md) *; maintainer, 2026-11-20, sa_modern#2536)
 __forceinline
 void CPopulation::PlaceCouple(const ePedType malePedType, const Int32 iMaleOccupation, const ePedType femalePedType,
                               const Int32 iFemaleOccupation, const CVector vManPos)

@@ -20,7 +20,7 @@ drafts get the forms the asm shows and a verdict on each generated variant.
   normalised), so they're lower than ch23's for the same code.
 - `CTrain::ProcessControl` (6f86a0) wasn't reached.
 
-**Learned** (docs/symptoms/2026-11-13-1505-*, two files)
+**Learned** (the symptom of 2026-11-13-1505 (docs/symptoms/README.md) *, two files)
 
 - A zero register the original still uses at a test and an argument ahead of a pointer's first real assignment
   means the pointer's NULL comes last, in an `else`: an initialiser ends the constant's live range at the copy.

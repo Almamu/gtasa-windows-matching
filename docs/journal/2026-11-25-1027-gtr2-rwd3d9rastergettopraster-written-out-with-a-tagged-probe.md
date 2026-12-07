@@ -43,4 +43,4 @@ that comes from this change.
 ## Next
 
 - gtasa-windows-matching#13 stays open for the probe: whatever source the original had (no SDK macro, no helper) is still unknown.
-  docs/symptoms/2026-11-25-1027 has the technique.
+  the symptom of 2026-11-25-1027 (docs/symptoms/README.md)  has the technique.

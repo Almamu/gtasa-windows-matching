@@ -10,7 +10,7 @@
 **Learned.**
 
 - None of the drafts' header declarations belongs outside `NONMATCHING` for it: eight of their nine blocks are each
-  needed, as they only add up to the count ([symptom](../symptoms/2026-11-11-0301-a-called-constructors-symbol-number-sets-a-reload-order.md)).
+  needed, as they only add up to the count ([symptom](../symptoms/README.md)).
 - A `/FI` forced include counts one more than the same lines in the file; `struct` forward declarations do count.
 - Compiling one file with `CL.EXE` directly and comparing one COMDAT section, 8 at a time, makes a 64-value sweep a
   couple of minutes.

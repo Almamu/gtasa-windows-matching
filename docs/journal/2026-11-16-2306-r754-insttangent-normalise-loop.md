@@ -4,7 +4,7 @@
 - 754e20 is now 80 instructions off its SDK object with registers and esp slots masked (86 before). The SDK object
   (rpworld.lib's d3d9vertexdeclaration.obj) is byte-identical to the exe. The normalise loop now matches it
   instruction for instruction because it goes through a pointer local, `RwV3d *tangent = &tangents[i];`. That is the
-  same shape as [2026-11-12-0341](../symptoms/2026-11-12-0341-vc6-reaches-a-structures-arrays-through-locals-the-source-had.md).
+  same shape as [2026-11-12-0341](../symptoms/README.md).
   Any pointer form gives the same bytes: a walking pointer, a function-scope pointer, or
   `_rwV3dNormalizeMacro(recip, tangent, tangent)`. Indexing `tangents[i]` directly gave the two shapes r26b reported:
   it multiplies x*x before y*y, and it loads x before scaling it by recip.

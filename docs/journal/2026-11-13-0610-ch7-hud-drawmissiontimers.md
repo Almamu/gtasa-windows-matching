@@ -15,7 +15,7 @@ from the asm (Android draws its timers with a widget), so there was no text to c
   diff moves with declarations later in the file (97 lines on main, 115 with this pull request's two locals and one
   reference in `DrawMissionTimers`), so part of what it has left is count-fragile.
 
-**Learned** (docs/symptoms/2026-11-13-0610-*): a down-count kept apart from a loop's index says the index is 16 bits.
+**Learned** (the symptom of 2026-11-13-0610 (docs/symptoms/README.md) *): a down-count kept apart from a loop's index says the index is 16 bits.
 
 **Decided:** no FAKEMATCH tag for the text local or the entry reference: there's no Android text for this function,
 `DrawScriptText` fetches its text the same way, and the binary's call order is the evidence.

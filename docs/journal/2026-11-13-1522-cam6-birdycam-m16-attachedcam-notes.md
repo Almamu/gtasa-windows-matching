@@ -6,7 +6,7 @@ left (#26) were measured again with what those two taught. None matches; `CCam::
 
 **Learned.**
 
-- BirdyCam: `nNumLamp1`'s zero belongs at its loop, after the two searches (docs/symptoms/2026-11-13-1522-*). The four
+- BirdyCam: `nNumLamp1`'s zero belongs at its loop, after the two searches (the symptom of 2026-11-13-1522 (docs/symptoms/README.md) *). The four
   arrays in Android's order give the same code as the draft's. What's left is the frame: ppResults1 and ppResults2 are
   two 512-byte slots with the same sort key, and the original has them the other way round; scanPos2's z product sits
   in targetForward's own slot. Android's member stores for the source's lerp are further off (0x34 bytes shorter).

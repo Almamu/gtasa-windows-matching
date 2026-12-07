@@ -8,7 +8,7 @@ the header constants (c0fcc0).
     `m_nNumCarsInGroup`, the counts, `m_CountDownToPedsAtStart`, `m_bIsHospital`, the gang car group and the three
     loaded groups.
   - Then the seven with an initialiser of zero, in Android's order, from `m_bDontCreateRandomGangMembers` (c0fcb2) to
-    `CurrentWorldZone` (c0fcbc). This follows [2026-11-20-1342](../symptoms/2026-11-20-1342-under-the-precompiled-header-zero-initialised-globals-follow-the-plain-ones-in-definition-order.md).
+    `CurrentWorldZone` (c0fcbc). This follows [2026-11-20-1342](../symptoms/README.md).
   - Then the three `Regeneration` CVectors. They're dynamically initialised, so they come after the header
     constants (c0fcd8-c0fcfc). Nothing on PC reads them.
 - **c0ec20-c0ec21**, which the asm had as a label of its own, is the end of `m_LoadedGangCars`: eleven

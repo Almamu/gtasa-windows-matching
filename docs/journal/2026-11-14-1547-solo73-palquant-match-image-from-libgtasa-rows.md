@@ -15,7 +15,7 @@
 
 **Learned**
 - libGTASA's rows tell a compound assignment from a written-out one in RenderWare code too, and the line numbers
-  show whether a stretch of code was a macro (docs/symptoms/2026-11-14-1547-*).
+  show whether a stretch of code was a macro (the symptom of 2026-11-14-1547 (docs/symptoms/README.md) *).
 
 **Next**
 - The other RenderWare drafts whose units libGTASA has (bameshop's TriStripStripTris, bacamera's planes) can be checked

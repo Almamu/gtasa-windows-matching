@@ -15,7 +15,7 @@ bytes that differ in each function's body with md1's run of the same command bef
 Neither change can be put down to `/J`: 6e6ef0 matched alone without it, and Events.cpp changed on main between the two
 runs (sa_modern#2075 and sa_modern#2082 added inline copies to it), and it's zyqvolt's (#36), so it wasn't looked at further. So `/J`
 moved no draft, closer or further, as far as byte counts show. That fits what it does: it only changes code where a plain `char` is widened
-(`movsx` against `movzx`) or compared, and only XUTILITY's 10 symbols (docs/symptoms/2026-11-12-2326) are added, in files
+(`movsx` against `movzx`) or compared, and only XUTILITY's 10 symbols (the symptom of 2026-11-12-2326 (docs/symptoms/README.md) ) are added, in files
 that read a C++ library header.
 
 No draft's source has a char-signedness workaround left. The `(UInt8)`, `(uint8)` and `(RwUInt8)` casts in draft files

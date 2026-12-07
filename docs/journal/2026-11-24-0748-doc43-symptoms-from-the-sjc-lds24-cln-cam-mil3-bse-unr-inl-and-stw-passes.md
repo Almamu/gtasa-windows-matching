@@ -18,15 +18,15 @@ as reasons to tag.
 
 New files (all `2026-11-24-0731-`):
 
-- [chained assignments and assignments in a test](../symptoms/2026-11-24-0731-a-stores-row-is-at-its-equals-so-stores-at-the-first-and-second-equals-of-one-line-are-a-chained-assignment-and-a-test-at-a-double-paren-with-its-store-on-that-line-is-an-assignment-inside-the-test.md)
+- [chained assignments and assignments in a test](../symptoms/README.md)
   (order): sjc's store, test and increment rows, and statement-width column steps as layout.
-- [pads count locals](../symptoms/2026-11-24-0731-cl-13-pads-of-unused-locals-count-locals-not-positions-so-n-used-locals-naming-values-the-code-already-computes-pay-them-anywhere-in-the-function.md)
+- [pads count locals](../symptoms/README.md)
   (locals): unr's used locals in place of a pad (Planes' ten), and aud43's open-PR check.
-- [a float constant through a local](../symptoms/2026-11-24-0731-a-float-constant-passed-through-a-named-local-is-a-value-argument-to-cl-13s-inliner-so-it-can-keep-a-call-out-of-line-where-an-always-true-test-did.md)
+- [a float constant through a local](../symptoms/README.md)
   (calls): stw's sa_modern#1208 payment and the steering tags one argument can't pay.
-- [inline-home costs](../symptoms/2026-11-24-0731-an-inline-defined-after-its-class-costs-3-where-an-in-class-body-costs-2-and-an-include-move-pays-a-header-change-only-where-the-fragile-units-key-is-a-header-symbol.md)
+- [inline-home costs](../symptoms/README.md)
   (tools): cam's +3 against +2 and the split-key include move, inl's include payment and sa_modern#4061's blocked inlines.
-- [header inlines and `.bss`](../symptoms/2026-11-24-0731-header-inlines-that-touch-a-files-statics-first-put-them-last-of-its-plain-globals-so-zero-initialise-the-ones-the-original-has-after-them-and-a-matching-exe-doesnt-prove-the-order.md)
+- [header inlines and `.bss`](../symptoms/README.md)
   (data): inl's zero initialisers for GenericGameStorage.cpp, and unr's swapped same-size arrays under a matching exe.
 
 Extended:

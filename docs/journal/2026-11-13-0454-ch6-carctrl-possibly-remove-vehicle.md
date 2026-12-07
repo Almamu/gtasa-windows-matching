@@ -9,7 +9,7 @@
 - What turns both round is a `return;` after the last removal, at the function's end, where Android's text has none.
   The five removals before it all have one.
 
-**Learned** (docs/symptoms/2026-11-13-0452-*): the `tail` merge takes the jumps to the exit label in that label's list
+**Learned** (the symptom of 2026-11-13-0452 (docs/symptoms/README.md) *): the `tail` merge takes the jumps to the exit label in that label's list
 order, and a `return` in the function's last block reverses the order for every pair.
 
 **Decided:** the last `return;` isn't tagged: it's what the other five removals of the function say, and the binary's

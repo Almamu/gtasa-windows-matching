@@ -2,7 +2,7 @@
 
 **Done:** 5d8980 `IsEnvirinmentMappingSupprted` is accepted with the form sa_modern#2636 recorded in its draft comment: the last
 arm is `RwBool r = (bool8)(ShadeCaps >> 9); bool bDebug = false; if (bDebug) r = FALSE; return r & 1;`. The dead
-second def puts the `& 1` behind a join at the demanded-bits pass (docs/symptoms/2026-11-15-1257-*), so the original's
+second def puts the `& 1` behind a join at the demanded-bits pass (the symptom of 2026-11-15-1257 (docs/symptoms/README.md) *), so the original's
 `movzx eax, al` stays. The function is PC only (no libGTASA rows), so nothing backs that text: FAKEMATCH sa_modern#2637, taken
 the same way as sa_modern#2631 and sa_modern#2610.
 

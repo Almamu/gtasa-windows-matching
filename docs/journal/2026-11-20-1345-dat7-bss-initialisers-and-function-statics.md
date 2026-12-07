@@ -14,7 +14,7 @@ found but not yet placed.
 | TexturePool.cpp | c87c60-c87fe8 | the two `ToEmpty` counters made their functions' statics |
 | Automobile.cpp | c1bfd0-c1c21c | reordered, Android's `fTestRotateAngle`, two made statics, Camera.h first |
 
-**Learned** ([2026-11-20-1342](../symptoms/2026-11-20-1342-under-the-precompiled-header-zero-initialised-globals-follow-the-plain-ones-in-definition-order.md)):
+**Learned** ([2026-11-20-1342](../symptoms/README.md)):
 under `/Yu`, a global with an initialiser of zero is still in `.bss`, but it comes after the plain globals, in
 definition order, ahead of the header constants. pathfind.cpp's and CutsceneMgr_overlay.cpp's originals have such a
 run, in Android's order, where the plain ones are reversed. The `= 0`s stand for what the PC binary shows. Android's

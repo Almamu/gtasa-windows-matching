@@ -10,7 +10,7 @@ with `try-func.py`, and swept the count where the tag is a count of unused local
 anything: PC's first clamp calls `GetEffectsMasterScalingFactor` and `GetMusicMasterScalingFactor` twice, which an
 inline function can't do (libGTASA calls them once, so mobile's text really is `CMaths::Min`). At the second, cl leaves
 `CMaths::Min` out of line (weighted 86 against inlT 74), and with it inlined (`/d2inlT90`) the bytes are the macro's.
-docs/symptoms/2026-11-14-1522-* has it.
+the symptom of 2026-11-14-1522 (docs/symptoms/README.md) * has it.
 
 **Unchanged by the switches.** Each is as many bytes off as its issue says, or needs the same count:
 

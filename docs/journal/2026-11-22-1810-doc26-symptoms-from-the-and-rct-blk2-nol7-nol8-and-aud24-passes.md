@@ -9,12 +9,12 @@ comments, and libGTASA's DWARF with `llvm-dwarfdump --name`: `bLoadNewBank`'s tw
 
 New files:
 
-- tools: [a kept form libGTASA's rows or DWARF contradict gets a FAKEMATCH tag unless PC's original plausibly differs](../symptoms/2026-11-22-1800-a-kept-form-that-libgtasas-rows-or-dwarf-contradict-gets-a-fakematch-tag-unless-pcs-original-plausibly-differs.md)
+- tools: [a kept form libGTASA's rows or DWARF contradict gets a FAKEMATCH tag unless PC's original plausibly differs](../symptoms/README.md)
   (rct's rule, its ME/RV notes, aud24's re-trials and GetFadingDirection rewording, and the RV-vs-FAKEMATCH boundary
   question on sa_modern#3818, left open);
-- locals: [PC's bytes rule a DWARF local out only when cl 13 would keep it at every place its scope allows](../symptoms/2026-11-22-1800-pcs-bytes-rule-a-dwarf-local-out-only-when-cl-13-would-keep-it-at-every-place-its-scope-allows.md)
+- locals: [PC's bytes rule a DWARF local out only when cl 13 would keep it at every place its scope allows](../symptoms/README.md)
   (nol7's six CRGBA RV notes against nol8's bDoLightEffect tag and rct's m_fSpread);
-- locals: [a free function's forward declaration leaves nothing in libGTASA](../symptoms/2026-11-22-1800-a-free-functions-forward-declaration-leaves-nothing-in-libgtasa-so-only-a-call-ahead-of-its-definition-shows-one-existed.md)
+- locals: [a free function's forward declaration leaves nothing in libGTASA](../symptoms/README.md)
   (aud24's sa_modern#3824 tag on blk2's five Init_overlay declarations).
 
 Extended rather than duplicated:

@@ -1798,7 +1798,7 @@ void CUpsideDownCarCheck::UpdateTimers()
 
 // The original loads all three members of each CVector FindNodeCoorsForScript returns before storing them, as cl does
 // once it can read the three-argument CCamera::IsSphereVisible that AttemptToWarpVehicle passes NewCoords to: a
-// Camera.h inline, as in Android's header (docs/symptoms/2026-11-12-1651)
+// Camera.h inline, as in Android's header (the symptom of 2026-11-12-1651 (docs/symptoms/README.md) )
 void CStuckCarCheck::Process()
 {
     UInt32 TimeStep;

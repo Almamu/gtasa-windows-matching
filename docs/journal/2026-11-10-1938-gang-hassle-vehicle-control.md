@@ -7,7 +7,7 @@ file's other Android anim constants; nothing else in the file moved.
 
 **Learned:** PC's only differences from Android's are written ones: `MakeAbortable(...)` tested for true without
 `== true`, the hassling ped's move state `< PEDMOVE_RUN`, the `Say` switch and the push direction switch as `if` chains,
-and the car push's anim time set after each lookup ([the symptom](../symptoms/2026-11-10-1938-a-value-set-with-each-fallback-stays-on-the-x87-stack.md)).
+and the car push's anim time set after each lookup ([the symptom](../symptoms/README.md)).
 The function is in `config/rewritten.csv` as patched at `663e8d`, but the restored instruction there is cl's own
 `mov ecx, [edi + 47Ch]`, so it matches byte for byte and accepts.
 

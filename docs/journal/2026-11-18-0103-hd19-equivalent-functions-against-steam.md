@@ -7,7 +7,7 @@
   through a file-local ternary helper, tagged `FAKEMATCH (sa_modern#3153)`. Android's text (`CMaths::Max`, an if/else in Maths.h
   as libGTASA's line table has it) leaves VC10 2 bytes off Steam: the subtraction's x and y loads before `Magnitude()`'s
   sum come the other way round (+c7). Only Steam backs the ternary, so it stays tagged; the likeliest reading is still
-  the re-release's header (docs/symptoms/2026-11-14-0927). cl 13 stays equivalent. Recorded with `try-func.py --dual`,
+  the re-release's header (the symptom of 2026-11-14-0927 (docs/symptoms/README.md) ). cl 13 stays equivalent. Recorded with `try-func.py --dual`,
   which regenerated config/dual-patch.csv and config/gta_sa_patched.sha256 (195 dual functions, 7764d0fe...).
 - **Same logic, stays equivalent:** `CPathFind::LoadSceneForPathNodes` (44de00, Steam's 451780). Steam inlines
   `MarkRegionsForCoors` into it, and VC10 doesn't from our source (0x8d bytes against 0x1ad). VC10 gives Steam's

@@ -6,6 +6,6 @@ FAKEMATCH sa_modern#1348.
 
 **Learned:** Android's `CStore::ForAllItemsUsed(&T::Shutdown)` calls each model's `Shutdown` through that thunk, and
 `C2dEffect::Shutdown` (not virtual) is inlined. Putting Android's members in Store.h swaps two registers in
-EventHandler.cpp (symptoms/2026-11-09-2146), so ShutDown uses a file-local template and a public `m_nextItem`.
+EventHandler.cpp (the symptom of 2026-11-09-2146 (docs/symptoms/README.md) ), so ShutDown uses a file-local template and a public `m_nextItem`.
 
 **Next:** sa_modern#1348; `CModelInfo::Initialise` and the stores' constructors and destructors are still in asm.

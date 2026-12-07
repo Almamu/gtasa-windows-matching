@@ -7,7 +7,7 @@ which blocks it keeps in a loop's span. hd9's per-pass order hooks were extended
 `10740698` and `1077eeb1`, the irreducible check `1077ee39`, and the edge-block inserter `10778a1c`.
 
 **Learned:**
-- **Membership** (docs/symptoms/2026-11-17-2202-*). A header H has a predecessor that it dominates (`+90h` bit
+- **Membership** (the symptom of 2026-11-17-2202 (docs/symptoms/README.md) *). A header H has a predecessor that it dominates (`+90h` bit
   vectors) and that's numbered at or after it. The latch is H's highest-numbered predecessor. The members are the
   blocks that reach the latch backwards without passing H's layout predecessor (the preheader made for entries that
   jump to H). Dominance isn't checked. An irreducible loop takes the blocks between H's and the latch's numbers that

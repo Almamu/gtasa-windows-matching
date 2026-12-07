@@ -8,10 +8,10 @@ counted). A sequence diff of the two instruction streams with targets and addres
 (scratch `sd.py`: 174 of ours against 185 of the original's at the start) gave the real hunks, and each was a
 statement:
 - Android's order in the zoom arms, and Process_Rocket's two-statement input form (174 to 132);
-- `case 0:;` ahead of `default:` (142 to 46; docs/symptoms/2026-11-13-1241-a-jump-table-*);
+- `case 0:;` ahead of `default:` (142 to 46; the symptom of 2026-11-13-1241 (docs/decompiling.md; listed in docs/symptoms/README.md)*);
 - the bike branch's assignments, read off the store order and where the stores sit against the call;
 - the rate assigned again before the down limit, the heading's step kept in the rate's variable, and its if/else
-  (107 to 15; docs/symptoms/2026-11-13-1241-two-values-in-one-slot-*);
+  (107 to 15; the symptom of 2026-11-13-1241 (docs/decompiling.md; listed in docs/symptoms/README.md)*);
 - Rocket's written-out products in the pad arm for the draft's five named ones (the length).
 
 **Left.** The two blends and the bump's product chain, all ordered by C2's numbers: fRate and fAngTime have to be

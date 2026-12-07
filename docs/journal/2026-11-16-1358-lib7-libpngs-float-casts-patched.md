@@ -29,7 +29,7 @@
   `RwFastRealToUInt32` puts `(RwReal)` around its argument. With it, all 9 match.
   With the parameter's conversion only, dropping the casts outside the call (`(png_fixed_point)`, `(png_uint_32)`) in
   the four functions changed none of their bytes, so the casts were kept
-  ([symptom](../symptoms/2026-11-16-1307-renderware-s-libpng-converts-floats-with-int32fromreal.md)).
+  ([symptom](../symptoms/README.md)).
 - Without the pow pragma, `png_build_gamma_table` and `png_init_read_transformations` come out 112 and 160 bytes short.
   rwplcore.h has the same `#pragma function` for `pow` and others. The game's libpng got it from RenderWare's header,
   not from a flag.

@@ -14,10 +14,10 @@ worked since 2026-11-11.
 - `_rxD3D9VertexShaderAtomicAllInOneNode` (7582f0) from 887 bytes to 821 with the same mesh header re-read.
 
 **Learned**
-- docs/symptoms/2026-11-12-0426-vc6-a-flag-compared-with-true-keeps-true-in-a-register.md
-- docs/symptoms/2026-11-12-0426-a-draft-whose-code-matches-can-still-differ-in-its-strings.md
-- docs/symptoms/2026-11-12-0426-vc6-a-search-result-tested-again-puts-the-shared-tail-after-the-found-arm.md
-- docs/symptoms/2026-11-12-0426-vc6-a-field-the-original-loads-at-an-arms-start-is-read-into-a-local-there.md
+- docs/decompiling.md (symptom 2026-11-12-0426, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-0426, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-0426, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-0426, listed in docs/symptoms/README.md)
 
 **Left**
 - `_rpD3D9GetVertexShader`: VC6 keeps the descriptor in edi and the search's low bound in esi, the original the other

@@ -3,7 +3,7 @@
 #include "../Peds/PedIntelligence.h"
 // Pad.h ahead of Frontend.h, against Android's order: with Frontend.h first, GETTIMEINMILLISECONDS's body (Frontend.h)
 // sits below the precompiled CTimer::GetCurrentTimeInPauseMode in the file's own IL, so it waits to the end of the unit
-// (docs/symptoms/2026-11-25-1428-*), and so do DrawContollerScreenExtraText and DisplayHelperText, which inline it. The
+// (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), and so do DrawContollerScreenExtraText and DisplayHelperText, which inline it. The
 // original has both in place (57d8d0, 57e240). Pad.h, which the file uses (CPad), is read there for its IL: its CPad
 // bodies ahead of Frontend.h are enough (sa_modern#3751 fea). Which header gave the original's unit that IL isn't known
 #include "../Core/Pad.h"

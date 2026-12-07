@@ -1367,12 +1367,12 @@ void CPickups::DoMineEffects(CEntity *pEntity)
 // the PrintString call (+0x128) and its pGxtString-first arm one at the load (+0x62), which libGTASA lacks. Jump
 // threading turns that test into the original's branches, which puts the store arm between the insert arm and the
 // Amount arm at order regs, so the late layout pass pulls the shared gGxtString copy and the font calls up behind the
-// Amount arm as the original has them (docs/symptoms/2026-11-15-0711-*). With the store dropped the arm is a bare
+// Amount arm as the original has them (the symptom of 2026-11-15-0711 (docs/symptoms/README.md) *). With the store dropped the arm is a bare
 // `continue` and nothing is pulled. The increments are swapped for the latch's `add esi, 24h` order.
 // (deadst, 2026-11-15) Not an escape: `&WeaponType` in `if (0)` or under a false flag keeps the store but gives the
 // local a slot of its own (`sub esp, 14h`, 4 bytes off). A late-folded reader whose LIVE code uses the value twice
 // matches with no volatile: `bool bDebug = false;` and, after the load, `if (WeaponType) s = aMessages[WeaponType].Amount;
-// else s = NumMessages; if (bDebug) printf("%d", s);` (docs/symptoms/2026-11-15-1112-*). A reader that uses it once
+// else s = NumMessages; if (bDebug) printf("%d", s);` (the symptom of 2026-11-15-1112 (docs/symptoms/README.md) *). A reader that uses it once
 // (`if (bDebug) printf("%d", WeaponType)`, before or after the loop, or a `?:` in the dead block) leaves nothing.
 // That reader is the one used below.
 void CPickups::RenderPickUpText()

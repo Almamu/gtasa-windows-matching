@@ -11,10 +11,10 @@ had one optimiser call at a time replaced with nops: only the call at 10735760 (
   back to the byte. Fewer than 4 case ranges under /O2 give a compare chain. The chain is a series of subtractions when
   a gap from the previous case (counting from 0) is 1 or 2, or a value outside a signed char has a gap inside one.
   Otherwise it's plain compares. Checked on eleven tiny cases
-  ([symptom 1103](../symptoms/2026-11-14-1103-cl13-lowers-a-small-switch-as-a-sub-chain-only-when-a-delta-is-1-or-2.md)).
+  ([symptom 1103](../symptoms/README.md)).
 - Two stages if-convert a select between constants: the select node after the optimiser, and the jump optimiser's
   `over` rule after register allocation. Their conditions are in
-  [symptom 1104](../symptoms/2026-11-14-1104-two-stages-if-convert-a-constant-select-and-the-original-escaped-both.md).
+  [symptom 1104](../symptoms/README.md).
   With both turned off, `if (!bTestForUsedOccupations) return 7; return -1;` gives 612f90's original end byte for byte.
 
 **Decided:** 612f90 keeps its switch, 3 bytes off, with a comment saying why no switch can do better. Its line-diff is

@@ -22,7 +22,7 @@ Android's source (or from this binary, for the PC-only ones):
   In `CalcCurvePoint` the stores come at the end of that arm, and only there did the frame come out the original's size.
 - `CalcCorrectedDist` works out `*pInterPol` before `CorrectedDist`, with `Total / TWOPI` as one factor.
 - A condition that tests one value again after a failed `&&` is an `if`/`else` assigning the comparisons
-  ([symptom](../symptoms/2026-11-11-0053-a-value-tested-again-after-a-failed-and-is-an-if-else.md)).
+  ([symptom](../symptoms/README.md)).
 - In `ModifySpeed` parentheses round `DirXb * 0.01f` keep cl from multiplying by the `Int8` first, as with other
   [parenthesised products](../decompiling.md#floats-floats). What's left is the
   scheduling of one integer load.

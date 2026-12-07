@@ -5,7 +5,7 @@ precompiled copies (math.h's, CMaths', CVector's, CTimer's, CFileMgr's, CAnimMan
 ones, CRenderer's, CCutsceneMgr's) came out in precompiled.h's order, ahead of or after the copies of the headers
 streaming.cpp parses itself, and the stub at 406cd0 sat after the CBaseModelInfo copies. A precompiled inline's copy
 comes out where the unit's own IL passes the inline's offset in the `.pch`
-(docs/symptoms/2026-11-25-1428-*), so the order of the precompiled headers, and the IL of the ones with no copy in
+(the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), so the order of the precompiled headers, and the IL of the ones with no copy in
 the run between them, decide where each precompiled copy falls among the unit's.
 
 - `src/Game/precompiled_streaming.h`, a tenth precompiled header, used by streaming.cpp alone

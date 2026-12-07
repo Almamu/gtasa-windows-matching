@@ -20,7 +20,7 @@ the original calls its out-of-line copy).
   argument's address rather than the member's.
 - `sub_61C630` is `CTaskSimpleFight::GetRange` (Android's `GetAttackRange` body), which `CTaskComplexKillPedOnFootMelee::
   CalculateSearchPositionAndRanges` inlines. It's defined here but left to whoever takes `CTaskSimpleFight`.
-- Three new symptoms (`docs/symptoms/2026-11-07-1833-*`): `CreateSubTask` inlined at constant call sites, a float local
+- Three new symptoms (`the symptom of 2026-11-07-1833 (docs/symptoms/README.md) *`): `CreateSubTask` inlined at constant call sites, a float local
   computed at its single use, and `MAX`'s operand order.
 - The usual fixes did the rest: no `== true` on bool calls, Android's `else` arm written first, `if`/`else` for a `?:`
   that picks the call, per-case `return`s in `CreateSubTask`, `p = ...; break;` with one exit, the seek-entity

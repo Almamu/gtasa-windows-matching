@@ -9,7 +9,7 @@
 
 - FromSubtract for a `-` turned the difference's load order round here, and not in IsApproachable (5ea220), whose
   difference is in a dot product
-  (docs/symptoms/2026-11-11-1511-fromsubtract-for-operator-minus-turns-a-difference-s-load-order.md).
+  (docs/decompiling.md (symptom 2026-11-11-1511, listed in docs/symptoms/README.md)).
 
 ## Left
 

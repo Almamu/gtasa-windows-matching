@@ -3,7 +3,7 @@
 **Asked:** why savegame_overlay.cpp's CRadar::Load and CEntryExitManager::Load come out in the first pass after
 nam's sa_modern#3884, where the original holds them to the second (5d53c0, 5d55c0), and a fix with evidence.
 
-**Found** ([symptom](../symptoms/2026-11-23-0700-a-pool-member-a-precompiled-inline-uses-is-instantiated-in-the-pch-and-its-callers-stop-waiting-where-the-originals-wait.md)):
+**Found** ([symptom](../symptoms/README.md)):
 - Both call CPool<CEntryExit>::GetSlot, which entryexits.h's `GetEntryExit`, an inline of the precompiled header,
   calls too. With `GetEntryExit` only declared, savegame_overlay.cpp has 0 of 77 out of place: the `.pch` had the
   instance, so the unit's later callers stopped waiting for it. Moving entryexits.h last in the list, GetSlot in-class,

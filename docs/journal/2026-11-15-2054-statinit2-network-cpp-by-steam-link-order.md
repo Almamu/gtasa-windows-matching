@@ -6,7 +6,7 @@ and lightning.cpp do. In the original, everything about the block (`.text$yc` sl
 vtables and strings, `.bss` at bb421c after `sm_network_up`) puts it in the object after NetworkPC.cpp, so netload.cpp
 or network.cpp. The Steam exe links in case-insensitive order and has the same block, still behind the GUID, between
 NetMessages.cpp's block and NetworkPC.cpp's vtables, where only network.cpp sorts
-(docs/symptoms/2026-11-15-2054-*). If the block were NetworkPC.cpp's own, cl 13 would have put it after the vtables
+(the symptom of 2026-11-15-2054 (docs/symptoms/README.md) *). If the block were NetworkPC.cpp's own, cl 13 would have put it after the vtables
 and VC10 before them, which no other file does. functions.csv files the six under Game/Network/NetworkPC.cpp. They
 belong under Game/Network/network.cpp.
 

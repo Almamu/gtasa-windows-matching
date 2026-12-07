@@ -20,15 +20,15 @@ sequence and by library, RenderWare's objects as the members they are. ld's link
 - The SDK's rpworld.lib is d3dx9.lib's 205 members, byte for byte, plus the 22 world objects, and its rwcore.lib has
   d3d9.lib's 7 import objects: that's why D3DX's code is between RenderWare's in the original and the
   `Direct3DCreate9` delay thunk is among rwcore's members
-  ([symptom](../symptoms/2026-11-22-1210-the-rw-sdks-rpworld-lib-has-d3dx9-lib-in-it-and-rwcore-lib-d3d9-lib.md)).
+  ([symptom](../symptoms/README.md)).
 - LINK pulls by the names still unresolved, not by member order: rwcore.lib in three orders pulls the same. Each
   library is searched once a pass, default libraries after the command line's, a default library asked for mid-pass
   in that pass, and one path given twice once
-  ([symptom](../symptoms/2026-11-22-1209-link-70-pulls-library-members-in-symbol-order-not-member-order.md)). So the
+  ([symptom](../symptoms/README.md)). So the
   original's `d3d9dxttex.obj`, after the system libraries' thunks and before DELAYIMP, says a library with it was on
   the command line again there: link7.py gives rwcore.lib a second time from another folder.
 - The C runtime flag can't be seen in the bytes: nothing zlib and libpng call differs under `_MT`
-  ([symptom](../symptoms/2026-11-22-1211-zlib-and-libpng-take-renderwares-flags-and-mt-doesnt-change-their-bytes.md)).
+  ([symptom](../symptoms/README.md)).
 
 **Decided:** the SDK's member order, though it doesn't change the pull order, as it's the evidence there is for the
 archives; RenderWare's `/MT` for zlib and libpng, as they're rtpng's members.

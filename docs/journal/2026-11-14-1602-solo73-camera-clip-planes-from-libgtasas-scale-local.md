@@ -15,7 +15,7 @@
 
 **Learned**
 - A bracket that helps a RenderWare draft can be a float local the original had, which clang dropped, so the DWARF
-  lists it `[abstract only]`, and the load's column gives the statement (docs/symptoms/2026-11-14-1602-*).
+  lists it `[abstract only]`, and the load's column gives the statement (the symptom of 2026-11-14-1602 (docs/symptoms/README.md) *).
 
 **Next**
 - Search the other RenderWare drafts that have probe brackets for `[abstract only]` float locals in libGTASA's DWARF.

@@ -3,9 +3,9 @@
 // headers whose inlines' statics the original's .bss leaves among a file's own definitions (pchbss), with ColStore.h,
 // whose case is the same, and without GenericGameStorage.h (its windows.h breaks MemoryMgr.h's MoveMemory), Camera.h,
 // handlingMgr.h and what includes them (their dynamically initialised constants are in every unit that includes them)
-// (docs/symptoms/2026-11-20-0421-*, 2026-11-20-0735-*). C files get none of it.
+// (the symptom of 2026-11-20-0421 (docs/symptoms/README.md) *, 2026-11-20-0735-*). C files get none of it.
 // The order is the function order's: a precompiled inline reaches a unit's back end only once the unit's own IL has
-// caught up with the inline bodies ahead of it here (docs/symptoms/2026-11-23-0222-*). matrix.h (and through it
+// caught up with the inline bodies ahead of it here (the symptom of 2026-11-23-0222 (docs/symptoms/README.md) *). matrix.h (and through it
 // rwplcore.h's math.h, Vector.h and Maths.h) comes before TxdStore.h and its RenderWare headers, not with specialfx.h
 // (docs/journal/2026-11-24-*-ord2-*): its users then wait as little as the original's do.
 // color.h comes right after matrix.h, Renderer.h before CutsceneMgr.h and shopping.h after entryexits.h, as the
@@ -29,7 +29,7 @@
 // have, for ChooseGangPedModel's CStreaming::HasModelLoaded and OctTree.h's copies (FAKEMATCH gtasa-windows-matching#22).
 // The audio headers aren't in it (weather.h declares CAEWeatherAudioEntity instead of including its header): in all 10
 // objects with AESoundManager.h's copies, the original has them ahead of every own record, so each unit parsed them
-// itself (docs/symptoms/2026-11-27-1923-*, sa_modern#3751 uil, aeh). AEWeatherAudioEntity.h's 32 symbols, which the units
+// itself (the symptom of 2026-11-27-1923 (docs/symptoms/README.md) *, sa_modern#3751 uil, aeh). AEWeatherAudioEntity.h's 32 symbols, which the units
 // that read the other audio headers lose, are paid by Pool.h's bodies at libGTASA's DWARF places (+29),
 // loadingscreen.h's bLoadingScene (+1) and CutsceneMgr.h's IntroTextIsActiveHack left out (-2). That leaves the units
 // 4 below their old numbers, where all 19 count-fragile functions match, and PlayLoadedDialogue (4e6f60), whose keys

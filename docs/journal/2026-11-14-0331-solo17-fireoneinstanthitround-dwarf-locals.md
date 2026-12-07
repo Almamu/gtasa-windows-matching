@@ -8,7 +8,7 @@ itself. It matches as it was, with no tag.
 
 **Learned:** the last 20 bytes (vecTarget's y stored before its z is loaded, and InflictDamage's `push ecx` after its
 vector's z store) came from the block vBulletPath is in, not from which variable the copy goes to: with Android's extra
-braces round the path's code they differ, without them they match (docs/symptoms/2026-11-14-0331-*). The DWARF's lexical
+braces round the path's code they differ, without them they match (the symptom of 2026-11-14-0331 (docs/symptoms/README.md) *). The DWARF's lexical
 blocks are worth checking against Android's braces wherever an escaping local is involved.
 
 **Decided:** Android's source wraps vBulletPath's code in a block the original's DWARF doesn't have; noted in the pull

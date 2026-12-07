@@ -7,7 +7,7 @@
 - CMenuSystem::NumMenusInUse (558dc0, menusystem.h);
 - CStuntJumpManager::GetNumStuntJumps (558dd0, stuntjump.h).
 
-tag.h and stuntjump.h are precompiled. A precompiled inline's copy comes out where the unit's own IL passes the inline's offset in the `.pch` (docs/symptoms/2026-11-25-1428-*). With menusystem.h precompiled between those two headers, its copy lands between theirs.
+tag.h and stuntjump.h are precompiled. A precompiled inline's copy comes out where the unit's own IL passes the inline's offset in the `.pch` (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). With menusystem.h precompiled between those two headers, its copy lands between theirs.
 
 menusystem.h doesn't reach Camera.h or handlingMgr.h, so precompiling it is allowed (rule E1): the unit keeps its `_$E` initialisers.
 

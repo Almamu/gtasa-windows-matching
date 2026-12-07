@@ -9,6 +9,6 @@ The jump tables were mapped to fields with a script over the asm: each `rs` code
 **Learned.** The `push ebx; mov bl, [m_bMapPadOneToPadTwo]; test bl, bl; pop ebx` in HandleKeyDown, which looks like
 something patched in, is cl's own output from a plain `if (CPad::m_bMapPadOneToPadTwo)`. HandleKeyUp's pairs that share
 a body only matched as separate `if`s that each return
-(docs/symptoms/2026-11-11-0403-two-ifs-with-the-same-body-and-a-return-are-the-merged-or.md).
+(docs/decompiling.md (symptom 2026-11-11-0403, listed in docs/symptoms/README.md)).
 
 **Next.** The rest of the PC input and menu code still in asm is drafts.

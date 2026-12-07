@@ -68,7 +68,7 @@ float RELINK_TRAILER_DIFF_LIMIT_Z = 1.0f;
 // pFrame (191 in libGTASA's DWARF) starts at m_aCarNodes[20] and then walks the parents, and pParentFrame (192) is
 // its copy. As pFrame is set more than once, the copy is kept as a range of its own that starts in the if's block, so
 // the spill store of pParentFrame goes there, after the parent's read, as in the original; initialised from the member,
-// pParentFrame was folded into the test's value and stored in the test's block (docs/symptoms/2026-11-15-0847-*).
+// pParentFrame was folded into the test's value and stored in the test's block (the symptom of 2026-11-15-0847 (docs/symptoms/README.md) *).
 // The Abs's sum in parentheses puts `pop edi` and `mov ecx, 4` where the original has them (38 bytes without).
 void CTrailer::SetupSuspensionLines()
 {

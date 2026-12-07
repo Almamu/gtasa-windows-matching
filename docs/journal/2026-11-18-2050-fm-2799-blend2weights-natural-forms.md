@@ -7,7 +7,7 @@
 &matrixWeightsMap[i]` as the general blend and Android read them, the function's integer code is the object's and the
 one-bone point sums are exact. The 123 bytes still off are float order only, from the one-bone normal on. That's
 where sa_modern#2762's macros need volatile reads too. The table of forms is in
-[symptoms/2026-11-18-2050](../symptoms/2026-11-18-2050-vc6-2weights-through-the-general-blends-macros-is-integer-exact-and-off-only-in-float-order.md).
+[the symptom of 2026-11-18-2050 (docs/symptoms/README.md) ](../symptoms/README.md).
 
 **Decided:** notes only (Refs sa_modern#2799). Moving the general blend's macros into this function would swap one invented
 text for another (sa_modern#2762's), so it's only worth doing once those macros have a natural form.

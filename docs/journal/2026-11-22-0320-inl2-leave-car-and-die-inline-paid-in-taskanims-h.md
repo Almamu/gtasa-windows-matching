@@ -27,7 +27,7 @@ checked with llvm-dwarfdump; our comment says "not in the DWARF"). Writing the e
 qualifies it, costs 4 ahead of PedGroup.cpp's key, which takes it from 3 to 7 mod 64 (0-5 keep), so 5f8180 flipped and
 it stays a define here. Also: `link7.py --nonmatching --check` recompiles from src/, so don't edit src/ while the gates
 run: an edit made then failed it with Camera.cpp's 51a740 bytes
-([symptom](../symptoms/2026-11-22-0320-a-header-move-is-paid-by-androids-classes-in-a-header-the-same-units-read-after-every-key.md)).
+([symptom](../symptoms/README.md)).
 
 **Next:** the next strays of `link7.py --compare` (sa_modern#3751): what's left is mostly Pad.cpp's
 UserTrackSkipButtonJustPressed, the bank loaders and CPools::Save/Load, which Android's files don't back moving.

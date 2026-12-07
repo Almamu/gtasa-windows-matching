@@ -32,7 +32,7 @@ with Steam's 467280 and ran hd3/hd5's generator through VC10.
   road block) come right after the node loop's `inc edi; jmp` latch and before the paired search, as in the compact
   exe, and VC10 puts them before the epilogue, as cl 13 does. Two compilers from different decades agree with each
   other on both texts, so the difference is in the source. A compiler variant of the 2005 build would have had to be
-  repeated in Steam's 2014 build (docs/symptoms/2026-11-17-2036-*).
+  repeated in Steam's 2014 build (the symptom of 2026-11-17-2036 (docs/symptoms/README.md) *).
 - VC10 isn't following text order either: the paired search moved behind the script road block by `goto` still lays the
   chain last in both compilers. hd3/hd5's generator through VC10 (63 one-knob, 1138 random 1-4-knob variants, about
   1.5 s each) put the store 6 or 7 blocks from the end every time, the invented `wtail` edges included.

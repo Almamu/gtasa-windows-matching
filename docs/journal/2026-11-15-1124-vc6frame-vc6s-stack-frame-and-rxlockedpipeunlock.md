@@ -22,7 +22,7 @@ and the reverse at 120 bytes (not sorted); a local in a dead argument's slot. Al
 **RwError temporaries:** RWERROR's block-local RwError is address-taken, so it's live with its block only and the
 caller's blocks share one slot. An inlined helper's RwErrors conflict with each other when the call's value is used in
 an expression; they keep their own scopes when the value goes straight into a local (seven tiny cases;
-docs/symptoms/2026-11-15-1124-*).
+the symptom of 2026-11-15-1124 (docs/symptoms/README.md) *).
 
 **Applied:**
 - 805f40 RxLockedPipeUnlock: MATCHED (0 against rwcore.lib's object, then try-func). `pipeline =

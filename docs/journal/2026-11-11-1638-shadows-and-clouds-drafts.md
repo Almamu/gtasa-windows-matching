@@ -6,7 +6,7 @@ Matched:
 
 - `CShadows::StoreStaticShadow` (`70ba00`): parentheses round the fade's right side,
   `ShadowStrength = (1.0f - (Dist - MaxDist * 0.75f) * (4.0f / MaxDist));`, turn cl's `fstp st(1)` into the
-  original's `fxch st(1); fstp st(0)` (docs/symptoms/2026-11-11-1629-*). `StoreShadowForVehicle` still matches.
+  original's `fxch st(1); fstp st(0)` (the symptom of 2026-11-11-1629 (docs/symptoms/README.md) *). `StoreShadowForVehicle` still matches.
 - `CClouds::RenderHorizon` (`5d8870`): the light's direction read through a `RwMatrix *` local
   (`CVector dir = pMatrix->at;`) gives the original's registers in the copy; the draft's comment had only noticed the
   prologue.

@@ -946,7 +946,7 @@ Int8 CRunningScript::ProcessCommands1100To1199(Int32 CurrCommand)
         // header's line. The test's `<` is at 4734:25, too early for an init in a `for` header, and its compare at :80,
         // past the index test, as an `&&` puts it (a lone test or a `break` gives the keyword's column). As a `for`
         // with an increment cl would weigh operator- below at 200 (a call); the `while` gives 64 and inlines it, as
-        // the original does (docs/symptoms/2026-11-14-1150-*)
+        // the original does (the symptom of 2026-11-14-1150 (docs/symptoms/README.md) *)
         PickupIndex = 0;
         while (PickupIndex < NUMPICKUPS && !bPickupFound)
         {

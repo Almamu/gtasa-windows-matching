@@ -8,7 +8,7 @@ with the members it uses, `CCamera` its cutscene ones (`m_bcutsceneFinished`, `m
 **Learned.** Three differences from Android's source came from the asm: the angle for `Up` is one expression (Android
 stores it back in `RollValue`, whose address is taken, so it goes through memory here), the vector paths' last-point markers
 are `(n - 1) * 10 + 1`, and the time step needs a local to keep its two multiplications. The `else if` has to stay, or the
-tails don't merge. See `docs/symptoms/2026-11-07-0041-*`.
+tails don't merge. See `the symptom of 2026-11-07-0041 (docs/symptoms/README.md) *`.
 
 **Decided.** `sub_5B2AA0` (a bit getter) and `sub_5B2AB0` (a constructor that only constructs a `CBoundingBox`) stay in asm:
 nothing calls them and Android's file has nothing like them, so they're probably `ColAccel.cpp`'s used inlines.

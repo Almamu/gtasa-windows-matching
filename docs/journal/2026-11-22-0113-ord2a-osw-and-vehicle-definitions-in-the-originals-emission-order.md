@@ -8,7 +8,7 @@ request.
 **Learned:** ord's order search was slow on Vehicle.cpp's 172 functions because it tried every function at every
 place; trying each only next to its callers, callees and address neighbours, seeded from the hold-back model's best
 start, gets the same kind of result in seconds
-([symptom](../symptoms/2026-11-22-0113-the-order-search-takes-seconds-when-seeded-and-limited-to-a-functions-neighbours.md)).
+([symptom](../symptoms/README.md)).
 osw.cpp's reorder hadn't compiled because the splitter took `extern "C" char **GetVideoModeStringArray_()` for an
 `extern "C"` block and left it in place while its callee moved below it: the original needn't have had a forward
 declaration, and none was added.

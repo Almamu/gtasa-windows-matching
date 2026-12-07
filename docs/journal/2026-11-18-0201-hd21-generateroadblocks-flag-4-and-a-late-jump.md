@@ -11,7 +11,7 @@ in scratch (`scratchpad/hd21/c2/hook.py`). The hooks:
 I read the writers of the three flag-4 inputs in a linear disassembly of C2.DLL, and ran 27 toy constructs through the
 logging C2.
 
-**Learned** (docs/symptoms/2026-11-18-0201-*):
+**Learned** (the symptom of 2026-11-18-0201 (docs/symptoms/README.md) *):
 - **Flag 4 needs a try.** The function's `+84h` bit 40000h is the symbol's `+64h` bit 200h, which only `try`/`catch`
   sets. The symbol's `+20h` bit 1000h is set only by SEH. The block `+0A8h` counter only counts try-region ops. A try
   that's optimised away loses the bit before the first loop pass, and it leaves null unwind-map entries. A kept try gives

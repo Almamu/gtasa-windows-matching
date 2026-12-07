@@ -194,7 +194,7 @@ public:
 
 // a link's direction from its byte. In libGTASA's rows the FindLinkPointer, the byte's load and the multiply by 0.01f
 // are all at one column, a macro's, and its own parentheses are the ones cl needs round the product
-// (docs/symptoms/2026-11-14-1418)
+// (the symptom of 2026-11-14-1418 (docs/symptoms/README.md) )
 // real name unknown: named as Android's pathfind.h names it (itself invented, sa_modern#2577), 11 characters as the columns give
 // with the member as the argument in carctrl.cpp, Route.cpp and trafficlights.cpp alike (was UNK_MACRO_422760)
 #define DIRB_TO_FLT(d) ((d) * 0.01f)

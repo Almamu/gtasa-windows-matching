@@ -221,7 +221,7 @@ CAudioFileQT::~CAudioFileQT()
 
 // QuickTime is PC only, so the original's layout is the evidence for this order: its `??_G` (4e7c50) comes out at the
 // end of cl 13's first pass, ahead of loadQuickTime (4e7c70) and Initialise (4e7cb0), so both were held, and a
-// function is held when it calls one defined after it (docs/symptoms/2026-11-28-0533-cpx-*). Defined here, ahead of
+// function is held when it calls one defined after it (the symptom of 2026-11-28-0533 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Defined here, ahead of
 // StartQuickTime and GetMovieMedia, they are; the prototypes are what that order needs
 OSErr StartQuickTime();
 OSErr GetMovieMedia(char *pPath, Movie *outMovie, Media *outMedia);

@@ -23,7 +23,7 @@ Held by others: 5dd220 loadGrassModelSet (gc7). 40c6b0 ConvertBufferToObject alr
 
 ## Learned
 
-- docs/symptoms/2026-11-11-2038: each `for` written as a `while` ahead of a call multiplies its weight again (52, 63,
+- the symptom of 2026-11-11-2038 (docs/symptoms/README.md) : each `for` written as a `while` ahead of a call multiplies its weight again (52, 63,
   93, 148 for none to three), and the loop round the call doesn't count.
 - SetFxEnvTexture: `== true` alone calls Delete but lays the `fxTexture` arms out the other way; with the test inverted
   as well it matches.

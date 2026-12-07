@@ -4,7 +4,7 @@
 // No Entity.h or AnimBlendAssociation.h: this header names CEntity and CAnimBlendAssociation by pointer only. With
 // Entity.h here, TaskCollisionResponse.cpp (which parses this header first, as the original did) would parse
 // Placeable.h's GetPosition ahead of the precompiled GetTranslate it calls (the offset gap,
-// docs/symptoms/2026-11-26-1812-*), and every own function that reads a position would be held, which the
+// the symptom of 2026-11-26-1812 (docs/symptoms/README.md) *), and every own function that reads a position would be held, which the
 // original's copies (HurtPedWithCar::ProcessPed at 653f90, WalkRoundCar's at 6541b0 on) show it wasn't. Android's
 // header includes Entity.h for its mobile-only Serialize() bodies: their GetType/GetIsTypePed calls (libGTASA's
 // TaskCollisionResponse.h:90, 133, 548, 708 and 803) are the only CEntity inlines from this header, and PC's CTask

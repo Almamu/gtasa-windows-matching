@@ -11,7 +11,7 @@ both test results, and a second hook on sr_new_induction_temp (10794af4) prints 
 latch order is read from the logging compiler's `sched node` lines, which list each region's instructions before
 scheduling. The hook leaves the objects byte-identical. Kit and notes: `/home/owner/.cache/gtasa-pc/ida/latch/`.
 
-**Rule.** In docs/symptoms/2026-11-15-2130-cl-13-latch-step-order-and-walking-pointer-merges.md. The steps follow the
+**Rule.** In docs/decompiling.md (symptom 2026-11-15-2130, listed in docs/symptoms/README.md). The steps follow the
 stride temporaries' numbers, high to low, and the numbers follow each stride's last address computation in the body,
 so the stride whose last address comes latest steps last. A named pointer local counts where it's defined. Merging
 needs the same stride temporary (plus types, operation, block, and not both flagged); the one with more uses survives.

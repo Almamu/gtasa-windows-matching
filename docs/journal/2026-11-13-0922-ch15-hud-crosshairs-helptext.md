@@ -15,7 +15,7 @@
 **Learned**
 
 - An inline getter's result is a live range, and one more range in a block lifts the block's weight and every priority
-  in it (docs/symptoms/2026-11-13-0922-an-inline-getters-*).
+  in it (the symptom of 2026-11-13-0922 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - A sum's order between one of C2's temporaries and a local goes by the local's pool, and a store in both arms counts
   twice in the frame (2026-11-13-0922-a-sum-of-*).
 - A named byte local can be what keeps a zero register alive for a whole function (2026-11-13-0922-a-named-byte-*).

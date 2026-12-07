@@ -20,7 +20,7 @@
 - `a || b` ahead of a `return FALSE` shares the later returns' epilogue; two ifs give the first its own and sink the
   pushes (symptom 2026-11-13-0345).
 - `WinMain`'s frame was 0x10 bigger for `rect` at function scope: in its own block it shares the slot of
-  `GetMouseSetUp`'s result (as docs/symptoms/2026-11-09-0710).
+  `GetMouseSetUp`'s result (as the symptom of 2026-11-09-0710 (docs/symptoms/README.md) ).
 - `WinMain` tests the Alt and Tab helpers' results with `test al, al`, and they sit right after protCheck.cpp's last
   function and ahead of osw.cpp's first copy (`CLoadingScreen::IsActive`, 744db0), with no other caller: they're
   Pad.h's inlines, as Android's `GetAltJustDown`/`GetTabJustDown` are, emitted by osw.cpp.

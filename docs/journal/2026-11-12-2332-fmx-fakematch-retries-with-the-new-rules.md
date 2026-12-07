@@ -13,7 +13,7 @@ sa_modern#2084) and the count-fragile units.
 - Not fixed, released with notes: sa_modern#1684, sa_modern#765.
 
 **Learned:** constructor arguments count right to left for sa_modern#2054's reference order
-(docs/symptoms/2026-11-12-2332). For sa_modern#765, the six ExtraSunny compares written out un-negated match where the inline's
+(the symptom of 2026-11-12-2332 (docs/symptoms/README.md) ). For sa_modern#765, the six ExtraSunny compares written out un-negated match where the inline's
 call doesn't: it's the inline's bool return that turns the block layout round. The logging compiler hung in Wine
 (wineboot defunct) in this worktree.
 

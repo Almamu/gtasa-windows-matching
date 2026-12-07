@@ -60,7 +60,7 @@ Checked again on its own, not taken from lnk5:
 
 | helper | issue | outcome |
 |-|-|-|
-| `IsGeometryFlagSet` | sa_modern#3470 | gone: `(geometryFlags & rpGEOMETRYTEXTURED2) ? true : false` in place, the bool conversion's known `shr; test dl, 1` ([11-13-1456](../symptoms/2026-11-13-1456-a-flag-test-as-a-bool-gives-a-bitfields-byte-read.md)); closes the issue |
+| `IsGeometryFlagSet` | sa_modern#3470 | gone: `(geometryFlags & rpGEOMETRYTEXTURED2) ? true : false` in place, the bool conversion's known `shr; test dl, 1` ([11-13-1456](../symptoms/README.md)); closes the issue |
 | GetLeftArrow's twin | sa_modern#811 | gone with GetLeftArrow: both arrows read through GetPad(0), as ControllerConfig.cpp reads keys, and the original called no inline for either; closes the issue |
 | `KeyFramesInBlock` | sa_modern#3258 | left: `GetAnimSequence(0)->IsFlagSet(...)` matches but the DWARF has no GetAnimSequence at 338; `IsFlagSet(...) ? true : false` and the mask's `?:` match but are text nothing backs |
 | `H` | sa_modern#2834 | left: `0.5f * (...)` and a `(float)` cast of the sum both 733 bytes off |

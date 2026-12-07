@@ -21,7 +21,7 @@
 **Learned.** The original's `push eax; jmp; push 0` is two copies of the copy-and-write that cl cross-jumps from the
 call on. Any form with two complete copies matches, and any form with one fails, so the bytes can't choose a spelling.
 The one `return` after an `if`/`else` matches too, but libGTASA's line table puts the return inside the `if`, so that
-one is out. See symptoms/2026-11-18-2130-a-push-of-a-pointer-or-zero-before-one-call-is-two-call-sites.md.
+one is out. See the symptom of 2026-11-18-2130 (docs/decompiling.md; listed in docs/symptoms/README.md).
 
 **Decided.** I left the code as it is. Each matching form is as much a guess as the current one, and the tag already
 says that. I didn't narrow it, because the guess is the same size whichever form is used.

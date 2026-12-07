@@ -251,7 +251,7 @@ void CEntryExitManager::SetEnabledByName(const char *p_cName, bool enabled)
     SetEntryExitFlag(p_cName, EEFLAG_ENABLED, enabled);
 }
 
-// Equivalent: the original has this one read of the flags as [base + index] the other way round, in the SIB byte only (docs/symptoms/2026-11-06-2348-pool-flag-reads-have-two-register-orders.md)
+// Equivalent: the original has this one read of the flags as [base + index] the other way round, in the SIB byte only (docs/decompiling.md (symptom 2026-11-06-2348, listed in docs/symptoms/README.md))
 void CEntryExitManager::SetEntryExitFlag(const char *pName, uint32 flag, bool bSet)
 {
     int32 iSize = mp_poolEntryExits->GetSize();

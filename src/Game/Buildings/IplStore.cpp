@@ -52,7 +52,7 @@
 // Android's definitions, with ppEntityIndexArray ahead of numEntityIndexArrays: the original's .bss (8e3ef8-8e3fdc) is
 // the plain ones reversed, entityAreaCode to ms_pPool, then m_onlyBB (8e3fb4), the header constants and gIplPosn.
 // m_onlyBB's `= false` stands for that: under /Yu, a zero-initialised global comes after the plain ones
-// (docs/symptoms/2026-11-20-1342-*). Android's has no initialiser (K, gtasa-windows-matching#16).
+// (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *). Android's has no initialiser (K, gtasa-windows-matching#16).
 CPool<IplDef, IplDef> *CIplStore::ms_pPool;
 bool CIplStore::m_onlyBB = false;
 CQuadTreeNode *CIplStore::ms_pQuadTree;

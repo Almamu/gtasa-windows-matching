@@ -7,7 +7,7 @@ of WeaponInfo.h and PedGroup.h, and no longer reads AEUserRadioTrackManager.h, w
 **Why there:** the original's run has the precompiled `CVector::Magnitude2DSqr` (61c0f0), then WeaponInfo.h's copies
 (61c110-61c180), then ColModel.h's `CBoundingBox::SetBoundOffset` (61c1a0). On origin/main ec965ef8b
 `Magnitude2DSqr` is at `.pch` 0x2e9a, so WeaponInfo.h has to come after that much of the unit's own IL and ahead of
-anything that reaches ColModel.h (docs/symptoms/2026-11-25-1428-*).
+anything that reaches ColModel.h (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *).
 
 **Measured** (one-unit compiles with the build's flags, scratch `fm/pchA/kit/one.py` and `sweep1.py`; "kept" = the
 copies LINK keeps from TaskAttack.obj, the original's evidence): each of the unit's 58 include lines moved into the

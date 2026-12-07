@@ -38,4 +38,4 @@ bytes at +2ca7, and `16.0f * 16.0f` written as `LongLinkLength * LongLinkLength`
   macros already).
 - The scratch kit (logging copies with substitutions, try-func with substitutions, const-pad sweeps) is in
   ~/.cache/gtasa-maintainer/fmb/.
-Symptom: [2026-11-24-0558](../symptoms/2026-11-24-0558-a-named-const-local-pays-a-pad-of-unused-locals-where-it-folds.md).
+Symptom: [2026-11-24-0558](../symptoms/README.md).

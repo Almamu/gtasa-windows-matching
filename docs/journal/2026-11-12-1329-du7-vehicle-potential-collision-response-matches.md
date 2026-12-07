@@ -4,7 +4,7 @@
 with cl 13 and is accepted. The scared-speed centre width is `sEdgeClipDist`, a `static const float` of 0.175 (the
 original has its own copy at 85bab4, apart from the 0.175 literal at 85a5c8), and the centre test wraps the rest as
 `if (fCentreWidth > 0.0f)`. Both together give the min-avoid branch's out-of-line layout, the kept test and the epilogue
-(`docs/symptoms/2026-11-12-1329-a-second-copy-of-a-float-literal-is-a-named-constant.md`). VC10 is still 4 bytes off
+(`docs/decompiling.md (symptom 2026-11-12-1329, listed in docs/symptoms/README.md)`). VC10 is still 4 bytes off
 Steam's 4ca0b0, in bCanPedSeeCar's dot product, which no longer matters as cl 13 matches.
 
 Also tried and left, each under 15 tries:

@@ -22,17 +22,17 @@ hasn't, the 4 bytes at 859c5c, AEUserRadioTrackManager.cpp's GUID order, and the
 - *replay.cpp's 4 bytes:* nothing in the original points at 859c5c-859c60 and no item of replay.obj accounts for
   them; ld's row for `"GtaSA29"` was 12 bytes. The literal is `"GtaSA29\0"` in both users (9 bytes, aligned 4: any of
   9 to 12 gives the image), the row and alias renamed
-  ([symptom](../symptoms/2026-11-23-0537-zeros-after-a-string-literal-that-nothing-points-at-are-the-literals-own.md)).
+  ([symptom](../symptoms/README.md)).
 - *osw.cpp's GetWindowRect:* cl writes each function's new externals right after it, last used first, so an object
   asks for its imports in the order its functions come out
-  ([symptom](../symptoms/2026-11-23-0537-cl-lists-a-functions-new-externals-after-it-last-used-first-so-the-iat-follows-function-order.md)).
+  ([symptom](../symptoms/README.md)).
   psGrabScreen (7452b0) was defined after psSelectDevice; defined after psTimer, with the d3d9.h declarations it
   uses, osw.cpp asks for GetWindowRect between MessageBoxA and ShowCursor, the original's order: 5 slots fixed.
 - *CMaths::Clamp:* cl 13 writes out every inline function a unit calls, inlined or not (scratch units: in-class, free,
   static, `__forceinline`, template instances, local classes, an inline called only from another inline, the
   precompiled header's), and the original has the copies its units called. It has no Clamp anywhere, so none of its
   units called it
-  ([symptom](../symptoms/2026-11-23-0537-cl-writes-out-every-inline-a-unit-calls-so-one-the-original-has-no-copy-of-was-never-called.md)).
+  ([symptom](../symptoms/README.md)).
   Camera.cpp's is the file's own `CLAMP` (Android's Camera.cpp macro), and carctrl.cpp's boat steering is two tests,
   lower bound first, tagged FAKEMATCH (sa_modern#3901): Android's `MAX(AngleDiff, -0.5f); MIN(AngleDiff, 0.5f);` compares the
   other way round (other bytes).

@@ -595,7 +595,7 @@ void LimitFrustumVector(CVector &vec, const CVector &origin, float minZ)
 // 1 to 5 stores to distinct globals after m_pFirstPersonVehicle leave the pushes after the seventh store (the original:
 // the second). In a scratch copy of this function the pushes' place in the last block moved with statements well before
 // the first call (the `*= 0.2f` lines, the copies of points 5, 6, 9 and 10), and not with 0 to 15 declarations ahead of
-// the callback, so it isn't a symbol number (docs/symptoms/2026-11-12-1637)
+// the callback, so it isn't a symbol number (the symptom of 2026-11-12-1637 (docs/symptoms/README.md) )
 // (rgn, 2026-11-13) The pushes' place is a scheduler region (symptom 2026-11-13-0353): the block from oldCameraPosn to
 // the end is one block of 82+82+82+23 sched nodes, and the pushes can't issue before the last region, which starts at
 // the second block's frustumTri[3].y here. The original's last region starts at frustumTri[0].y, so the block needs

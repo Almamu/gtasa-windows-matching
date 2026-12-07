@@ -17,9 +17,9 @@
 
 **Learned**
 - RenderWare's float to int conversions are the SDK's macros, `int32fromreal`'s in-line `fistp`, not casts
-  (docs/symptoms/2026-11-11-2342-renderware-float-to-int-is-int32fromreal.md).
+  (docs/decompiling.md (symptom 2026-11-11-2342, listed in docs/symptoms/README.md)).
 - PC's `RwImageCopy` tests `ImageStraightCopy`'s result, which only shows where the helper is called rather than inlined
-  (docs/symptoms/2026-11-11-2342-vc6-inlines-the-image-copy-helpers-by-itself.md).
+  (docs/decompiling.md (symptom 2026-11-11-2342, listed in docs/symptoms/README.md)).
 
 **Left**
 - `RwImageAllocatePixels` (8027a0): VC6 lays out the depth test's palette arm in line, the original after the returns

@@ -4,7 +4,7 @@
 
 - 6946a0 `CEntitySeekPosCalculatorXYOffset::ComputeEntitySeekPos` (TaskSeekEntity.cpp, sa_modern#267) matches with seven dead,
   initialised locals (FAKEMATCH sa_modern#1790). The count goes modulo 8 here: 7, 15 and 23 match, 1 to 6, 8, 9 and 11 don't,
-  where docs/symptoms/2026-11-09-1505's 71afc0 went modulo 4. A `const CVector &` for the position counts as one.
+  where the symptom of 2026-11-09-1505 (docs/symptoms/README.md) 's 71afc0 went modulo 4. A `const CVector &` for the position counts as one.
 
 ## Tried, left
 

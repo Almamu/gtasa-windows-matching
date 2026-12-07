@@ -1,7 +1,7 @@
 #include "carai.h"
 // here, not with the other ../Core headers: UpdateCarAI (41da30) pairs its Sqrt distances' GetPosition() copies by
 // FindPlayerCoors's symbol number, and under the real precompiled header it keeps its bytes with that number between
-// 967 and 3862 above the empty header's (docs/symptoms/2026-11-20-0833-*). Android's carai.cpp lists its includes
+// 967 and 3862 above the empty header's (the symptom of 2026-11-20-0833 (docs/symptoms/README.md) *). Android's carai.cpp lists its includes
 // sorted by path, so its order says nothing of the original's
 #include "../Core/player.h"
 #include "carctrl.h"
@@ -659,7 +659,7 @@ void CCarAI::MakeWayForCarWithSiren(CVehicle *pVehicleWithSiren)
 // 41f137, 41f788) the order depends on how many symbols the unit has ahead of player.h's declaration: this text keeps
 // its bytes with 967 to 3862 more than the empty precompiled header gave, except 1594 to 1660. Under the empty header
 // it took sa_modern#2674's five KeepIt probes; under the real one it has 2254 more with player.h right after carai.h, and none
-// of them (docs/symptoms/2026-11-20-0833-*). Earlier notes, from the empty header:
+// of them (the symptom of 2026-11-20-0833 (docs/symptoms/README.md) *). Earlier notes, from the empty header:
 // (top9, 2026-11-14) The x term's two `(sub ...)` trees are ranked by their GetPosition() return temporaries' C2
 // numbers mod 4 (the top two bits of the commute rank), so the higher rank goes first unless the pair wraps.
 // (ddiff, 2026-11-13) Android declares the same locals (it only leaves StuckDur and DesiredMultiplier uninitialised,

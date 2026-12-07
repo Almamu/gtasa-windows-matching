@@ -36,7 +36,7 @@ The rules, from C2's own code:
             onto its total. A refusal here, or in 1075d196, keeps every charge already made
 
 A size is the front end's count of the nodes in the function's trees, before any optimisation
-(docs/symptoms/2026-11-14-1107), measured part by part:
+(the symptom of 2026-11-14-1107 (docs/symptoms/README.md) ), measured part by part:
 
   a void function with no parameters, { }        11, + 1 for each parameter (the return type changes nothing)
   a declaration                                  0, or as an assignment with an initialiser (int l = 1; is 4)

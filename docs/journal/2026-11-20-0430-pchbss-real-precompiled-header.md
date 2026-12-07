@@ -6,7 +6,7 @@
   from src/, and the headers they reach are in the cache keys. An experiment's header gets a name of its own in
   build/pch, so it can't clash with the empty one. Without the variable, the keys and the objects are what they were.
 - `bss-order.py` precompiles build.py's header text (it wrote its own empty one), with the include folders.
-- docs/symptoms/2026-11-20-0421-* and docs/decompiling.md#a-real-precompiled-header have the results.
+- the symptom of 2026-11-20-0421 (docs/symptoms/README.md) * and docs/decompiling.md#a-real-precompiled-header have the results.
 
 **Learned** (on a2538e82d):
 - The experiment, (a) a header included normally under the empty precompiled header and (b) the same header inside the

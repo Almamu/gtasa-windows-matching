@@ -19,8 +19,8 @@
   is at the top of its comment.
 
 **Learned**
-- docs/symptoms/2026-11-12-1913-arms-after-the-epilogue-are-a-second-test.md
-- docs/symptoms/2026-11-12-1943-one-or-test-keeps-a-shared-return-true.md
+- docs/decompiling.md (symptom 2026-11-12-1913, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-1943, listed in docs/symptoms/README.md)
 - nd 0 in abs-gaps.txt doesn't mean branch-only: 5ea220 (nd 0) is a swapped pair of stack operands, which nd.py's
   stack normalisation hides. Classify with stack offsets kept.
 - Most "same instructions, different order" drafts are scheduling inside a block, not layout: compare multisets of basic

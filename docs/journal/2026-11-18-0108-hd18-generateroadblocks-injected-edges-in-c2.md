@@ -10,7 +10,7 @@ variables. Then I enumerated where the edge from the else path goes and when it 
 - a probe from the Width arm's end to the store;
 - hd14's p9 under the same scoring.
 
-**Learned** (docs/symptoms/2026-11-18-0108-*):
+**Learned** (the symptom of 2026-11-18-0108 (docs/symptoms/README.md) *):
 - C1's IL, from the `order il` dump, puts the outer `&&` as two jccs to the else head. The else arm comes after the then
   part, and the node loop is test-at-top with an increment block and a jump back. The probe `if (v) goto X;` is
   load, compare, `jcc(==0) next; jmp X` (ops 28f and 290). By 107355ee it is a single `jne X`.

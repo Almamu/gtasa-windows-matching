@@ -198,7 +198,7 @@ void CTaskComplexFleePoint::ComputeTargetPoint(const CPed *pPed)
     const float fSinTheta = CMaths::Sin(fTheta);
     const float fDist = CGeneral::GetRandomNumberInRange(ms_fMinDist, ms_fMaxDist);
     // The offset's components are stored one at a time: Android's CVector(x, y, 0.0f) temporary computes y first
-    // (cl evaluates a constructor's arguments right to left, docs/symptoms/2026-11-12-2332), where the original
+    // (cl evaluates a constructor's arguments right to left, the symptom of 2026-11-12-2332 (docs/symptoms/README.md) ), where the original
     // computes x first. cl folds the z sum's + 0.0f, so z is copied
     CVector wprime;
     wprime.x = fDist * (fCosTheta * w.x + fSinTheta * w.y);
@@ -430,7 +430,7 @@ CTask *CTaskComplexSmartFleePoint::CreateFirstSubTask(CPed *pPed)
 // its load is hoisted above the task type's test; the original has pReturnTask in edi, the wander block's pPed in ebx
 // and the other branch's in edi. Registers are allocated before cross-jumping, so the second copy is one more block
 // that refers to pReturnTask (24 against 20), and cross-jumping merges the copies into the one load at 65c26c
-// (docs/symptoms/2026-11-13-1204-a-register-priority-*). The bytes don't decide where the reference is: the if
+// (the symptom of 2026-11-13-1204 (docs/decompiling.md; listed in docs/symptoms/README.md)*). The bytes don't decide where the reference is: the if
 // inverted matches too, and a probe store of pReturnTask in most other blocks of the wander branch gives the same
 // picks.
 CTask *CTaskComplexSmartFleePoint::ControlSubTask(CPed *pPed)

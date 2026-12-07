@@ -10,7 +10,7 @@
 
 // Android's definitions in Android's order. The original's .bss (bc4090-bc40bc) is the plain ones reversed,
 // m_colBounds to m_iCachingColSize, then m_iCacheState to m_iNumColBounds in definition order. Their `= 0`s stand
-// for that: under /Yu, a zero-initialised global comes after the plain ones (docs/symptoms/2026-11-20-1342-*).
+// for that: under /Yu, a zero-initialised global comes after the plain ones (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *).
 // Android's have no initialisers (K, gtasa-windows-matching#16).
 CColAccel::CacheState CColAccel::m_iCacheState = STATE_NONE;
 char *CColAccel::mp_cCacheName = "MODELS\\CINFO.BIN";

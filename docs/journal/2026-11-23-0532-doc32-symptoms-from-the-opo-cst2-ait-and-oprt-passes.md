@@ -7,7 +7,7 @@ own files.
 
 New file:
 
-- order: [cl 13 and VC6 sort a simple commutative pair themselves](../symptoms/2026-11-23-0524-cl-13-and-vc6-sort-a-simple-commutative-pair-themselves-so-libgtasas-operator-columns-choose-its-written-order-and-the-swap-needs-no-tag.md).
+- order: [cl 13 and VC6 sort a simple commutative pair themselves](../symptoms/README.md).
   It covers opo's 118 same-byte swaps, the two-swap row decided by the instruction at each column (DoBoatSplashes
   Vehicle.cpp:5397, AffectColourWithLighting Shadows.cpp:4788/4791) and clang's `2.0f * x` as a `vadd`
   (WeaponEffects.cpp:541:29). It adds oprt's VC6 result, the free term order of CRope::Update's three-term sum, and

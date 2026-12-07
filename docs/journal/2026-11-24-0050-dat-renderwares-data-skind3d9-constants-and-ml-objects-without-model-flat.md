@@ -18,6 +18,6 @@ RenderWare's `.rdata` with the command line's data-only objects) is gone; sectio
 (30.06% / 30.04%), as asm/'s 85a32c comes first and what's past it is in place only by chance.
 
 **Learned:** an ML 7 object with `.model flat` has empty `.text` and `.data` sections aligned to 16, and LINK aligns
-to them though they're empty ([symptom](../symptoms/2026-11-24-0050-ml-7s-model-flat-gives-an-object-an-empty-text-and-data-aligned-to-16.md)).
+to them though they're empty ([symptom](../symptoms/README.md)).
 
 **Gates:** all passed (build.py `matches`, original 23343eaae1b8ec10, patched equal, try-func --all 0 failed, --nonmatching --link-only built, check-relocation 0 unexplained, link7.py --nonmatching --check exit 0, gen-ide.py --check, check-build-tools.py 0 problems).

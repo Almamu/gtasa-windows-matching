@@ -28,4 +28,4 @@ original's and the body went from 123 differing hunks to 82. It stays a draft fo
 in edi (a register choice: Interpolation holds edi in ours). 6513a0 keeps state 4 in ebx in the original, also a register
 choice. 604500, 63e990 and 68dc60 differ for reasons that aren't EH (frame, layout, rotation).
 
-Symptom: docs/symptoms/2026-11-15-2035-eh-state-numbers-stores-and-funclet-order.md.
+Symptom: docs/decompiling.md (symptom 2026-11-15-2035, listed in docs/symptoms/README.md).

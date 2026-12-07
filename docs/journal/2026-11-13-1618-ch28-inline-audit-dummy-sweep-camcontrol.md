@@ -2,7 +2,7 @@
 
 **Done.**
 
-- **The inline audit** (cam6's ClipBeta mechanism, docs/symptoms/2026-11-13-1511-*), over the whole game: a script
+- **The inline audit** (cam6's ClipBeta mechanism, the symptom of 2026-11-13-1511 (docs/symptoms/README.md) *), over the whole game: a script
   parsed every function definition in ../gtasa-android/src and in src/Game (qualified name, parameter count, in a
   header or a .cpp, `inline` or an in-class body) and listed the ones whose linkage differs. Each difference in a file
   with drafts or FAKEMATCH tags, and the cheap ones without, was measured with the other linkage on our .cpp
@@ -47,9 +47,9 @@
 - **CamControl (527fa0)**, claimed on #26 with M16 and AttachedCam: 87 hunks of 123 instructions in a sequence diff
   with stack offsets masked, to 84 of 119. The function's start is now the original's: `unk_b6ec34` (PC-only, set by
   the cinema cameras) is a file static, so its store at the top doesn't stop cl reusing `&Cams[ActiveCam]` and
-  sinks below the locals' stores as in the original (docs/symptoms/2026-11-07-0756-*); and
+  sinks below the locals' stores as in the original (the symptom of 2026-11-07-0756 (docs/symptoms/README.md) *); and
   `CCullZones::CamCloseInForPlayer` returns `bool8`, which gives the call's `test al, al; setne al`
-  (docs/symptoms/2026-11-10-2306-*). The matched row's symbol changes with the return type (`SAEXZ`), and the
+  (the symptom of 2026-11-10-2306 (docs/symptoms/README.md) *). The matched row's symbol changes with the return type (`SAEXZ`), and the
   static gets a `__local_` alias.
 
 **Learned.**

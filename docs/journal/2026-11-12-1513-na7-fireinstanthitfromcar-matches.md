@@ -12,5 +12,5 @@ this branch until the maintainer re-tunes it. Nothing else flips (`try-func.py -
 **Decided:** no FAKEMATCH. The `if` reads no less natural than the `?:`, and the binary is the evidence for it. It
 differs from Android's source, so the PR says so.
 
-**Learned:** docs/symptoms/2026-11-12-1513. The form of an inline (`?:` against `if`/`return`) decides the operand
+**Learned:** the symptom of 2026-11-12-1513 (docs/symptoms/README.md) . The form of an inline (`?:` against `if`/`return`) decides the operand
 order of a float sum that uses it, where reordering the sum itself can't.

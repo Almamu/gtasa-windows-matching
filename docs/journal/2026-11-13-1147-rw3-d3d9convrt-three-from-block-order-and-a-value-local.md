@@ -7,7 +7,7 @@ and left (allocation, not flow), and d3d9convrt.c taken. Claimed on sa_modern#34
 - `D3D9RasterPalletizedSetFromImage` (800c80, 1808 bytes), `D3D9Raster24_32LinearSetFromImage` (801390, 1504) and
   `_rwD3D9RGBToPixel` (7fee20, 592) match and are accepted. No FAKEMATCH.
 - The first two from the original's block order (the arms in its order, and for 801390 the alpha test after them,
-  docs/symptoms/2026-11-13-1147-vc6-an-arm-threaded-*); the third from the pixel worked out in a signed local and
+  the symptom of 2026-11-13-1147 (docs/decompiling.md; listed in docs/symptoms/README.md)*); the third from the pixel worked out in a signed local and
   stored once after the switch (-vc6-a-value-stored-once-after-a-switch-*).
 - A count for every RenderWare draft of how it differs: instructions on each side, the sequence difference with
   registers masked, and the difference as a multiset with registers masked. A draft whose multiset difference is small

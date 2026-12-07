@@ -2914,7 +2914,7 @@ bool CPhysical::ApplyCollision(CPhysical *pPhysical, CColPoint &colPoint, float 
 // normal is tested as `z * -1.0f < 0.7f`. Android declares TurnMassA and TurnMassB and never uses them; here each holds
 // the cross product's term of its mass, which is what gives the ped-ped branch's dot product the original's operand
 // order (one more valued local each) and keeps the last branch's second CrossProduct call inside its scheduling
-// region (docs/symptoms/2026-11-13-0407-a-declared-local).
+// region (the symptom of 2026-11-13-0407 (docs/decompiling.md; listed in docs/symptoms/README.md)).
 // ProcessCollisionSectorList only matches with this compiled above it.
 bool CPhysical::ApplySoftCollision(CPhysical *pPhysical, CColPoint &colPoint, float &fImpulseMagnitudeA,
                                    float &fImpulseMagnitudeB)

@@ -26,7 +26,7 @@
   candidates don't have, going where placed code defines that name or to compiled code of that name; a reference to it
   from placed code or from its member's data (setlocal.obj's `__lc_category` table puts `___init_collate` at 830594);
   or its place, next to code of its member in the member's order
-  ([symptom](../symptoms/2026-11-16-1459-library-sections-with-the-same-masked-bytes-are-told-apart-by-what-they-refer-to.md)).
+  ([symptom](../symptoms/README.md)).
 - IDA's names aren't the library's: `_getenv` is on `__getenv_lk` (824046), `__unlockexit` on 833195, `_ungetc` on
   `__ungetc_lk` (83375d), `__wctype` on `__ctype`. Where the script would give one of those names to the asm's address
   while the library defines it elsewhere, the library's own references would go to the asm's: those sections wait

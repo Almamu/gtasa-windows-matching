@@ -14,8 +14,8 @@ and took the ones whose call counts differed from the SDK object's.
   the same bytes, so the `__forceinline` was only cl 13's.
 
 **Learned**
-- docs/symptoms/2026-11-12-1227-vc6-a-constant-argument-pushed-ahead-of-a-calls-arguments-is-a-nested-call.md
-- docs/symptoms/2026-11-12-1227-vc6-not-less-than-is-test-ah-5-greater-or-equal-is-and-eax-100h.md
+- docs/decompiling.md (symptom 2026-11-12-1227, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-1227, listed in docs/symptoms/README.md)
 
 **Left**
 - `RpClumpClone` (749f70): still 4 bytes (the two reloads where the atomic loop's exits join). Android's `break` in

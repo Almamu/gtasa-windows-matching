@@ -5,7 +5,7 @@ Task: the drafts rw3's triage puts down to order. Claimed on sa_modern#355.
 **Done**
 - `RtBMPImageRead` (7cdf60, 1648 bytes) matches and is accepted. No FAKEMATCH.
 - Two changes, both read off the original with registers masked
-  (docs/symptoms/2026-11-13-1235-vc6-an-add-in-each-arm-*): `position += size` in each palette arm, after its read; and
+  (the symptom of 2026-11-13-1235 (docs/decompiling.md; listed in docs/symptoms/README.md)*): `position += size` in each palette arm, after its read; and
   the run length escape's second byte tested with an if chain, not a switch.
 
 **Learned**

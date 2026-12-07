@@ -8,7 +8,7 @@ ModelIndices.cpp to MapStats.cpp.
 863b38 after Main.cpp's `.rdata`, store at b72cac between Main.cpp's b72ca8 and Pad.cpp's `CPad::Pads` at b72cb0;
 ModelIndices.cpp's own data is the MI_ globals in `.data`). Two things lean to MapStats.cpp, neither a proof:
 every other lone block between two files is Android's code-less file there
-(docs/symptoms/2026-11-11-0911-*), and MapStats.cpp is code-less while ModelIndices.cpp has a body; and Android's
+(the symptom of 2026-11-11-0911 (docs/symptoms/README.md) *), and MapStats.cpp is code-less while ModelIndices.cpp has a body; and Android's
 ModelIndices.cpp includes only ModelIndices.h, which reaches dma.h and not Camera.h (the include-reach test that put
 84ea60 in accident.cpp). Nothing in the data rules out ModelIndices.cpp; if a PC header list ever shows Camera.h in it,
 the line moves there with no other change.

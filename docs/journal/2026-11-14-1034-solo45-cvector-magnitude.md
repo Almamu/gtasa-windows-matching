@@ -5,7 +5,7 @@
   inlines each one calls, and every Vector.h row's line and column across the whole line table. Magnitude is in the
   class (line 28) and calls MagnitudeSqr and Sqrt. MagnitudeSqr is declared at 30 and defined after the class at 176.
   DotProduct is a friend defined in the class at 33, on one line with its sum bracketed (checked with r15c clang).
-- Measured eight headers with `try-func.py --all` and VC10 (table in docs/symptoms/2026-11-14-1034-*). The DWARF's
+- Measured eight headers with `try-func.py --all` and VC10 (table in the symptom of 2026-11-14-1034 (docs/symptoms/README.md) *). The DWARF's
   layout with an unbracketed `Sqrt(MagnitudeSqr())` and a bracketed return, the only form both VC10 and cl 13 accept
   for Magnitude's callers, takes 4619c0's VC10 side from 1095 differing lines to 25. But it breaks 7 matched functions
   on cl 13, as ties. The out-of-class MagnitudeSqr also adds one symbol, which flips 52fe10 and 6240b0 (no pads) and

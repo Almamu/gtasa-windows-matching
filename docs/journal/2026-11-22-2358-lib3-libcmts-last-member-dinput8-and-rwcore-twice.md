@@ -26,10 +26,10 @@
 
 **Learned:**
 - A library member whose code section has no public name (only static data) has no line in LINK's map and looks
-  unpulled ([symptom](../symptoms/2026-11-22-2351-a-library-member-whose-code-is-only-static-data-has-no-line-in-links-map-and-looks-unpulled.md)).
+  unpulled ([symptom](../symptoms/README.md)).
 - LIBCMT's order says which object called `_stricmp` directly: the only one between `_ctype` and `memmove` that calls it
   outside faststricmp, as Android's text has it
-  ([symptom](../symptoms/2026-11-22-2106-libcmts-pull-order-says-which-crt-names-the-game-spelled-the-old-way-and-that-libcpmt-came-first.md)).
+  ([symptom](../symptoms/README.md)).
 
 **Next:** with sa_modern#3857, every library member LINK pulls should come in the original's order. What's left of sa_modern#3752 is that
 rwcore's second search can't say which library it was.

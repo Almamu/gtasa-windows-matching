@@ -6,7 +6,7 @@ anything the `/Yc` unit does (event.cpp above its `#pragma hdrstop`, `#pragma` o
 it, and any arrangement of precompiled.h and event.cpp that frees the 17 without breaking the rest.
 
 **Answer:** the wait is a comparison of two file offsets, and the `/Yc` unit can't move either. Nothing in the build
-changes. ([symptom](../symptoms/2026-11-25-1428-a-precompiled-inline-holds-its-caller-when-its-offset-in-the-creators-il-is-past-the-callers-offset-in-the-units.md))
+changes. ([symptom](../symptoms/README.md))
 
 **Baseline:** a6a3dcc0c (22e7d666d for the measurements), `matches`.
 
@@ -22,7 +22,7 @@ changes. ([symptom](../symptoms/2026-11-25-1428-a-precompiled-inline-holds-its-c
 - **The rule.** The caller is held when the precompiled inline's record starts past the caller's own record in the unit's
   `ex`. With get1 at 0x43f, a caller at 0x438 is held and one at 0x492 isn't. Under `/O2` a held caller goes to the end
   of the unit, not to where the inline becomes ready. That point is only what `/Od` shows, as the inline's own copy, and
-  pch3's "after 13 functions" was that (docs/symptoms/2026-11-23-0222-*). The order is the same whatever the names'
+  pch3's "after 13 functions" was that (the symptom of 2026-11-23-0222 (docs/symptoms/README.md) *). The order is the same whatever the names'
   lengths or the `.pch` header's paths.
 - **On the game** (`gather.py`, `waits.py`, `model.py`): each own function's `ex` offset and the `.pch` offsets of the
   precompiled inlines it reaches (directly and through their own inlines in the `.pch`). The ones it marks are exactly

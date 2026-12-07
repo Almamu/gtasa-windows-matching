@@ -19,7 +19,7 @@
   `CTaskSimpleFightingControl::MakeAbortable` (61dd00) and `CTaskSimpleStealthKill::ProcessPed` (62e540), whose notes
   stand. `FightStrike` (6240b0) is claimed by another agent.
 
-**Learned** (docs/symptoms/2026-11-13-0551-*): cases that test the same thing and jump to one shared else were written
+**Learned** (the symptom of 2026-11-13-0551 (docs/symptoms/README.md) *): cases that test the same thing and jump to one shared else were written
 falling through, and that's also what puts their constant in a register; a probe store tells a zero register that's one
 reference short from one that needs another structure.
 

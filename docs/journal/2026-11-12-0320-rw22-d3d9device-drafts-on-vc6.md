@@ -19,9 +19,9 @@
   `SetWindowPos` calls pass `rect.bottom` as y, as the original does (SWP_NOMOVE ignores it).
 
 **Learned**
-- docs/symptoms/2026-11-12-0320-vc6-a-dword-compare-loop-is-an-inlined-helper-not-memcmp.md
-- docs/symptoms/2026-11-12-0320-vc6-one-copy-of-a-tail-two-arms-share-is-a-flag-tested-after-them.md
-- docs/symptoms/2026-11-12-0320-vc6-a-clamped-value-in-a-local-and-the-first-local-frees-its-arguments-slot.md
+- docs/decompiling.md (symptom 2026-11-12-0320, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-0320, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-0320, listed in docs/symptoms/README.md)
 
 **Left**
 - `RwD3D9ChangeVideoMode`: the original clears edi before testing the first Reset (`xor edi, edi` / `cmp eax, edi`),

@@ -481,7 +481,7 @@ void CMenuManager::DrawBackground()
     {
         // one case per background, in the enum's order: the five identical rectangles come out with the screen width in
         // ecx, eax, edx, edx and ecx, as cl's scratch registers rotate from one block to the next, so only 2 and 7, 4
-        // and 6, and the ends of 3 and 8 are the same code (docs/symptoms/2026-11-13-0350-identical-case-bodies-*)
+        // and 6, and the ends of 3 and 8 are the same code (the symptom of 2026-11-13-0350 (docs/decompiling.md; listed in docs/symptoms/README.md)*)
         switch (backgroundToDraw)
         {
         case SPRITEI_MENU_BACKGROUND2:
@@ -2965,7 +2965,7 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
             // space held shows the legend's groups (m_field45) as a menu of their own, to switch on and off. The five
             // texts are set one by one, both times: as loops they compile to the same code, but the first
             // CalculateMapLimits above then adds MAP_OFFSET_X and NEW_MAP_SCALE the other way round
-            // (docs/symptoms/2026-11-13-0356-*)
+            // (the symptom of 2026-11-13-0356 (docs/symptoms/README.md) *)
             char BlipText[NUM_MAP_LEGEND_GROUPS][10];
             if (CPad::GetPad(CurrentPadInUse)->NewKeyState.kAscii[' '] &&
                 CPad::GetPad(CurrentPadInUse)->OldKeyState.kAscii[' '] && m_field30 == MENU_NONE)
@@ -3125,7 +3125,7 @@ void CMenuManager::ProcessFileActions()
                     // Accepted as the original's: class U, maintainer 2026-11-20 on gtasa-windows-matching#16 (was FAKEMATCH sa_modern#2113).
                     // found_pack is already true here. The second copy of the constant gives
                     // found_pack ebx ahead of SaveSucessFull, and the load case's two `true`s bl
-                    // (docs/symptoms/2026-11-13-0337-*). Not an S1 copy (m1s1): found_pack assigned on every path
+                    // (the symptom of 2026-11-13-0337 (docs/symptoms/README.md) *). Not an S1 copy (m1s1): found_pack assigned on every path
                     // with no initial value is 298 bytes off, and splitting either `found_pack ||` test, with or
                     // without this store, leaves copies cl doesn't merge (0x1fd/0x1f1 against 0x1f0). The DWARF's
                     // action_done, DeleteSuccessFull and SaveSucessFull-first order don't take it away either

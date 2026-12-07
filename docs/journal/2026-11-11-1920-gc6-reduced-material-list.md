@@ -8,7 +8,7 @@ stayed, empty, as the original has it. The append returns 0 (4c8b30's `xor eax, 
 callback then only differed in its returns: an early return for the unique-materials test, where Android has an `if`
 round the loop, gives the original's one epilogue. The callback is static again, as in Android.
 
-**Learned:** docs/symptoms/2026-11-11-1920-an-if-whose-body-is-the-same-return-keeps-its-tests-an-empty-body-doesnt.md.
+**Learned:** docs/decompiling.md (symptom 2026-11-11-1920, listed in docs/symptoms/README.md).
 
 **Tried, left:** `CreateInstance` (4c9680, the same two swapped stack slots after else-NULL, a ternary, the negated test,
 an outer declaration before and after pClump, separate declarations, and Android's if/else in both orders, which gets

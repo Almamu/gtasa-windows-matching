@@ -4,7 +4,7 @@ Task: the drafts rw3's triage puts down to order. Claimed on sa_modern#341.
 
 **Done**
 - `_rxD3D9VertexShaderAtomicAllInOneNode` (7582f0, 1248 bytes) matches and is accepted. No FAKEMATCH.
-- Three changes (docs/symptoms/2026-11-13-1227-vc6-a-16-bit-member-saved-*): the morphing arm's saved lock flags in a
+- Three changes (the symptom of 2026-11-13-1227 (docs/decompiling.md; listed in docs/symptoms/README.md)*): the morphing arm's saved lock flags in a
   32-bit local, which the original's `and edi, 0FFFFh` shows; the two descriptors declared with the function's locals,
   as the matched sector node has them; and the morphing coefficient's byte declared ahead of the fog range's.
 

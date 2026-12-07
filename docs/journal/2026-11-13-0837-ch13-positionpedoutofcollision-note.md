@@ -6,7 +6,7 @@ log; code unchanged (305 bytes, 44 aligned lines on today's main), its comment g
 **Learned:** the function has five `operator-` sites. Four score `early=11`, under `inlS + 5`, and inline whatever
 their block; only the car node's (its first argument is `GetCoors()`'s returned vector) scores `early=14` and is
 decided by the weight, 29 against 74. So the original's out-of-line call is a matter of that one block's frequency:
-0.24 in the draft, 0.072 or less in the original by the weight formula (docs/symptoms/2026-11-13-0801-the-inline-weight-...). One more level round the comparison gives 47
+0.24 in the draft, 0.072 or less in the original by the weight formula (the symptom of 2026-11-13-0801 (docs/decompiling.md; listed in docs/symptoms/README.md)...). One more level round the comparison gives 47
 (three forms, all the same), and the asm has no test there. The function's one `for` leaks its loop onto everything
 after it; written as a loop that doesn't, 791 aligned lines change, so that isn't it either.
 

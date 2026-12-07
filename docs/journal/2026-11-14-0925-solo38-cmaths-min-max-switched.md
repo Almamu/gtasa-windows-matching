@@ -22,7 +22,7 @@ CMaths::Min/Max with the DWARF's inlined calls and fixed HandlePlayerBreath, Dra
 CHeli::ProcessFlyingCarStuff, CWeaponEffects::Render and CBike::ProcessControl's spellings; UpdateRadioVolumes is
 tagged (sa_modern#2433).
 
-**Learned:** docs/symptoms/2026-11-14-0925-*, -0926-* and -0927-*. The DWARF's inlined-call lines and the rows'
+**Learned:** the symptom of 2026-11-14-0925 (docs/symptoms/README.md) *, -0926-* and -0927-*. The DWARF's inlined-call lines and the rows'
 columns settle most ternary-era forms: a macro where no Min/Max is inlined, a statement split where the calls sit on
 two lines. try-func.py refuses `--all` and every accept while the last build doesn't match, so with pads flipped the
 gates have to run against a build of main (the code outside the pads is the same).

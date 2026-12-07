@@ -8,7 +8,7 @@
 - The rest was the collision test: `if (!Num) { set the car up } else { delete }`, the order the original lays the two
   arms out in, where Android has `if (Num) { delete } else { ... }`.
 
-**Learned** (docs/symptoms/2026-11-13-0514-*): a constant's register can hang on one store in a loop that the source
+**Learned** (the symptom of 2026-11-13-0514 (docs/symptoms/README.md) *): a constant's register can hang on one store in a loop that the source
 writes as a float; the list of the register's stores in the original is what to read, as the constants log had the constant
 at 30 references with the macro already.
 

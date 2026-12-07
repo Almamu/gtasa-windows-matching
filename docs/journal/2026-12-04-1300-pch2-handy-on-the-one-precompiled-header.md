@@ -14,7 +14,7 @@ Three forms in handy.cpp stand in for the extra header, all tagged FAKEMATCH gta
 
 **Learned:**
 - A function between two include lines is held or not by the IL ahead of it, against the `.pch` offsets of what it
-  inlines (docs/symptoms/2026-11-25-1428-*). Here the three cbs functions need a window: cbsCalcMeanBSphereCenterCB's
+  inlines (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). Here the three cbs functions need a window: cbsCalcMeanBSphereCenterCB's
   key above `CVector::operator+=` (`.pch` 0x43c6) and cbsCalcMeanBSphereRadiusCB's (the centre's 0x264 bytes later)
   below `MagnitudeSqr` (0x47ed), so 0x43c6-0x4589. Of 41 headers measured at that line, only autopilot.h (0x4437) and
   AEScriptAudioEntity.h (0x4479) land in it.

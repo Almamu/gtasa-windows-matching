@@ -5,7 +5,7 @@
 - `CStreaming::DeleteRwObjectsBehindCamera` (40d7c0, #10) matches. Its 32 bytes were three stack slots rotated. The
   second pass of each branch sets its bounds with Android's names swapped: the original keeps the second pass's start in
   the first pass's `nEnd` slot. With `nStart` as the near bound and `nEnd` as the far one, walked from `nEnd`, it
-  matches (docs/symptoms/2026-11-11-2113).
+  matches (the symptom of 2026-11-11-2113 (docs/symptoms/README.md) ).
 
 ## Tried, no change (noted in each draft's comment)
 

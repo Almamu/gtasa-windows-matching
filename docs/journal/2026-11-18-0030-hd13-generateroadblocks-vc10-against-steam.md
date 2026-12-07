@@ -11,7 +11,7 @@ modelled VC10's layout.
   out-of-line `fstp` stubs and `bSafeToCreate = true` block. No duplicated code, no extra test or jump around the
   chain. The only differences are the chain's place (Steam's blocks 21-25, between the latch and the paired search's
   `cmp NumRoadBlocks; jle`) and a `jmp` over the paired loop's longer pad.
-- **VC10's layout is predictable** (docs/symptoms/2026-11-18-0030-*): a reverse postorder that follows each jcc's target
+- **VC10's layout is predictable** (the symptom of 2026-11-18-0030 (docs/symptoms/README.md) *): a reverse postorder that follows each jcc's target
   first, then fall-through successors pulled up behind their blocks. That reproduces VC10's order block for block, on
   the draft and on the one form that moved the chain. Searching the model, Steam's order needs the walk to enter the
   then part before the store at both outer tests (with the then part still their fall-through). Or it needs an edge

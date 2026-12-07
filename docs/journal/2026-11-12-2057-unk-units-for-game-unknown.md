@@ -3,7 +3,7 @@
 **Done**
 - Placed the 77 `Game/Unknown` functions at 401000–403d5f (chunk #1) by call graph, data references and strings:
   all of them are one third-party object, Aladdin's HASP dongle API, whose data is the `_TEXT_HA` section. Wrote
-  docs/symptoms/2026-11-12-2053-units-for-game-unknown.md with the evidence per function and the 79 `functions.csv`
+  docs/decompiling.md (symptom 2026-11-12-2053, listed in docs/symptoms/README.md) with the evidence per function and the 79 `functions.csv`
   row changes (77 to `Libraries/HASP`, and 403d60/403d90 to `Game/Buildings/Building.cpp`, where they're already matched).
 - No code: no existing unit can compile them, so nothing was tried with `try-func.py`. `build.py` ends in `matches` and
   `try-func.py --all` reports 0 failed on this branch.

@@ -8,7 +8,7 @@
   nops of padding), VC10 gives Steam's 403d60 exactly. du4 (2026-11-12-1223) had left it as the compiler's own; it's
   recorded from src/ like any other equivalent function, so nothing kept it from dual. config/dual-patch.csv and
   config/gta_sa_patched.sha256 are regenerated (184 dual functions); `make-patch.py --apply` gives that sha256.
-- Not dual, Steam's source isn't 1.0's (docs/symptoms/2026-11-14-0645 and 2026-11-12-1223):
+- Not dual, Steam's source isn't 1.0's (the symptom of 2026-11-14-0645 (docs/symptoms/README.md)  and 2026-11-12-1223):
   - 45d4b0 `StreamAllNecessaryCarsAndPeds`, 45d6c0 `FindFirstFocusCoordinate`, 45dde0 `IsThisPedUsedInRecording`:
     Steam's inlined `FindSizeOfPacket` has 0x5c for type 5 where 1.0 has 0x58.
   - 45cea0 `DealWithNewPedPacket`: Steam tests the pool index's sign before the flag read.

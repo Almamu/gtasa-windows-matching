@@ -662,7 +662,7 @@ void CPathFind::CheckGrid()
 // instructions of docs/decompiling.md's moved functions). Otherwise the same. Not dual (sa_modern#3153): with Android's
 // CMaths::Max, the if/else libGTASA's line table has (Maths.h 223:9, 224:3), VC10 loads the subtraction's x and y the
 // other way round from Steam's 4557c0 (2 bytes, +c7); only a ternary Max gives Steam's, which is probably the
-// re-release's header (docs/symptoms/2026-11-14-0927).
+// re-release's header (the symptom of 2026-11-14-0927 (docs/symptoms/README.md) ).
 void CPathFind::FindNextNodeWandering(UInt8 GraphType, CVector CurrentCoors, CNodeAddress *pCurrentNode,
                                       CNodeAddress *pResultNode, UInt8 Direction, UInt8 *pDirectionFound)
 {
@@ -804,11 +804,11 @@ void CPathFind::FindNextNodeWandering(UInt8 GraphType, CVector CurrentCoors, CNo
 
 // PC: Tries = 0 before FindRegionForCoors, an `if (adj)` round the link loop, the random node from bit 6 up, and the
 // on-screen test without Android's doubled MaxRad. Coors is read back from operator+'s temporary after the
-// IsSphereVisible calls, which takes the three-argument one as Android's header inline (docs/symptoms/2026-11-12-1651).
+// IsSphereVisible calls, which takes the three-argument one as Android's header inline (the symptom of 2026-11-12-1651 (docs/symptoms/README.md) ).
 // The last two bytes were the DistNode2 x term's two GetCoors pointers, which looked like two spill slots swapped
 // ([esp+10h]/[esp+1Ch]) and were the product's operand order: the pointers are C2 temporaries, ranked by their number
 // modulo 4 (docs/decompiling.md#operand-order), and the frame only follows, as the one whose last reference comes
-// first is packed first (docs/symptoms/2026-11-13-0710-two-spill-slots-*).
+// first is packed first (the symptom of 2026-11-13-0710 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 UInt8 CPathFind::GeneratePedCreationCoors(float CentreX, float CentreY, float MinRad, float MaxRad, float MinRadClose,
                                           float MaxRadClose, CVector *pResult, CNodeAddress *pFromNode,
                                           CNodeAddress *pToNode, float *pFraction, bool bIncludeSwitchedOffs,

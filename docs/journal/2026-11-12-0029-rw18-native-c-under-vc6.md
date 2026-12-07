@@ -7,7 +7,7 @@
   stream loop with `failed = TRUE; break;` where they returned.
 
 **Learned**
-- docs/symptoms/2026-11-12-0029-vc6-shares-a-loops-failure-with-the-flag-test-after-it-through-a-break.md: VC6 only
+- docs/decompiling.md (symptom 2026-11-12-0029, listed in docs/symptoms/README.md): VC6 only
   gives the loop's failure and the flag test after it one cleanup block when the loop breaks out to the test.
 
 **Left**

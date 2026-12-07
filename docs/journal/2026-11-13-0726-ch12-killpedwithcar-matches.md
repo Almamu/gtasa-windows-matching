@@ -12,8 +12,8 @@ original and one spot of scheduling.
 
 **Learned**
 - A local whose references sit in two of the original's slots is two variables; a set of locals the packing can't
-  build is partly one variable (docs/symptoms/2026-11-13-0726-a-local-*).
-- A bracket's `sa_modern#615` changes the scheduling inside an uncapped region too (docs/symptoms/2026-11-13-0726-a-bracket-*).
+  build is partly one variable (the symptom of 2026-11-13-0726 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
+- A bracket's `sa_modern#615` changes the scheduling inside an uncapped region too (the symptom of 2026-11-13-0726 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 
 **Decided:** no FAKEMATCH tag on the two reused locals: the names are Android's and the reuse is what this binary's
 frame shows, where Android reuses two other locals for the same values. The PR says so, for an Android issue if the

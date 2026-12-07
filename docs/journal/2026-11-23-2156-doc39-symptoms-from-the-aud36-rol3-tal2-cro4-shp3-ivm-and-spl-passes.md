@@ -27,7 +27,7 @@ I re-ran vlt's `vloc.py` on shp3's five IsRespondingToEvent objects, and read th
 
 New file:
 
-- [11-23-2046, a line-0 tail's copies go where the rows leave their lines](../symptoms/2026-11-23-2046-a-line-0-tails-copies-go-where-the-rows-leave-exactly-their-lines-one-guard-per-test-both-arms-for-a-store-the-false-path-runs-and-an-ours-only-line-0-store-is-statement-order.md)
+- [11-23-2046, a line-0 tail's copies go where the rows leave their lines](../symptoms/README.md)
   (flow) holds tal2's three placements, the kinds of ours-only line-0 runs that aren't source shapes, and the
   ResolveReferences lead. tal's file links to it.
 

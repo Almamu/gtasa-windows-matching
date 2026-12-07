@@ -12,5 +12,5 @@ PedIntelligence.h, offsets checked against the constructor, and defines `CDecisi
   is `CDecisionMakerTypes`'s. The crack moved both, and they're equivalent: only its padding differs.
 
 **Learned:** the constructor's loop over the three static arrays only comes out right with `m_bIsActive` set first
-(symptoms/2026-11-10-0216-array-fill-loop-order.md). PedIntelligence.cpp's and Init_overlay.cpp's own `CDecisionMaker`
+(the symptom of 2026-11-10-0216 (docs/decompiling.md; listed in docs/symptoms/README.md)). PedIntelligence.cpp's and Init_overlay.cpp's own `CDecisionMaker`
 still have no destructor; nothing they match needs one.

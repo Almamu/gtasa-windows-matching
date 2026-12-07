@@ -15,7 +15,7 @@ on every pass.
   three nested loops.
 - 759790: eight variants against the SDK object (helpers/rwworld's vrun.py, run serially).
 
-**Learned:** the rule is in docs/symptoms/2026-11-15-0420-*. In short, there is no profitability test at all. An
+**Learned:** the rule is in the symptom of 2026-11-15-0420 (docs/symptoms/README.md) *. In short, there is no profitability test at all. An
 expression stays in the loop only when:
 - one of its variables can change in the loop;
 - its block doesn't dominate every exit;

@@ -5,7 +5,7 @@ down, how many pointers, how an index is scaled, and the order of the steps at t
 whose gap is a loop's induction shape: `CProjectileInfo::Update` (738b20), `CSkidmarks::Render` (720640) and
 `CGrassRenderer::DrawTriPlants` (5dad00).
 
-**Rule.** In docs/symptoms/2026-11-15-2041-cl-13-loop-optimiser-counters-pointers-and-the-100-block-limit.md. In short:
+**Rule.** In docs/decompiling.md (symptom 2026-11-15-2041, listed in docs/symptoms/README.md). In short:
 a loop over 100 blocks (C2's `-Loop#` default) is not loop-optimised at all; otherwise each element size that isn't 1,
 2, 4 or 8 gets one walking pointer per counter, the counter survives only when it's still needed or the limit may
 change, and the latch steps the counter first and then the pointers in an order that the statements don't decide.

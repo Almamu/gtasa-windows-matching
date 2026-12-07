@@ -5,7 +5,7 @@
   declared in the class and defined after it with `return (x * x + y * y + z * z);`. `try-func.py --all` gave
   `11 failed`, the eleven 1034 lists.
 - Re-matched what has a natural form under A (details and measurements in
-  docs/symptoms/2026-11-14-1129-*). Each of these only matches with A, and on main they'd break again:
+  the symptom of 2026-11-14-1129 (docs/symptoms/README.md) *). Each of these only matches with A, and on main they'd break again:
   - `CVehicle::ProcessWheel` (6d6c00): fMassRot without the bracket round its quotient,
     `1.0f / (1.0f / m_fMass + CrossProduct(vecOffset, vecNormalisedRotSpeed).MagnitudeSqr() / m_fTurnMass)`.
   - `CVehicle::UpdateTractorLink` (6e0050): Android's line, without the outer brackets.

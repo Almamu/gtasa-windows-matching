@@ -8,7 +8,7 @@ one spot of scheduling in `ApplyForce`'s arguments.
 
 - The inlining the last draft couldn't get (five helpers the original calls) came from the first statement: testing the
   task type after the `if` that reads it, as a local with a value, raises every later call site's `weighted` score
-  ([symptom](../symptoms/2026-11-10-1710-a-value-tested-after-its-if-raises-every-later-inline-weight.md)). The weights
+  ([symptom](../symptoms/README.md)). The weights
   were uniformly 2-3x low, which pointed at something before all of them.
 - The arms of the hit test share their tails in the original. Setting `nHitType` before the common audio call, and not
   setting it where it keeps its declared value, gave that

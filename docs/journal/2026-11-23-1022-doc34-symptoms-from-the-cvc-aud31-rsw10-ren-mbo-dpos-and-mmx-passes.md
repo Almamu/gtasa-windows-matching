@@ -8,17 +8,17 @@ main 5af605d2c, with sa_modern#3928 merged.
 
 New files:
 
-- order: [11-23-1012, a one-column macro's operand order shows only in which lines keep rows](../symptoms/2026-11-23-1012-a-one-column-macros-operand-order-shows-only-in-which-lines-keep-rows-and-a-ternary-macros-arm-order-in-its-conditional-moves-condition-code.md).
+- order: [11-23-1012, a one-column macro's operand order shows only in which lines keep rows](../symptoms/README.md).
   It holds rsw10's tail-merge rule (the 51A740 fix), mbo's 33-macro sweep, and the evidence that MIN/MAX's compare and
   arms show in rows. It adds mmx's reading of ProcessPlayerHeli's `it gt`/`it lt` moves (7230:16, 7238:16) and the
   splice-prelude caveat.
-- calls: [11-23-1012, libGTASA's columns tell a MIN/MAX macro from an inline CMaths call or a written-out ternary](../symptoms/2026-11-23-1012-libgtasas-columns-tell-a-min-max-macro-from-an-inline-cmaths-call-or-a-written-out-ternary-and-cl-13-gave-the-inline-the-macros-bytes-at-fourteen-sites.md).
+- calls: [11-23-1012, libGTASA's columns tell a MIN/MAX macro from an inline CMaths call or a written-out ternary](../symptoms/README.md).
   This is mmx's file: the three spellings, the 24 sites, and the 14 sites where an inlined `CMaths::Min`/`Max` had the
   macro's bytes. It also links the 11-14 measurement where it didn't.
-- locals: [11-23-1015, pair a local with a differently named DWARF local](../symptoms/2026-11-23-1015-pair-a-local-with-a-differently-named-dwarf-local-by-declaration-line-block-type-and-the-use-rows-columns-and-rename-only-where-one-candidate-is-left.md).
+- locals: [11-23-1015, pair a local with a differently named DWARF local](../symptoms/README.md).
   This is ren's four-way pairing. It records dpos's doubt about AllocateChannels and how dpos2 (sa_modern#3929) resolved it
   from the DIE's register range.
-- locals: [11-23-1015, declare locals in the order and place the decl lines and scopes show](../symptoms/2026-11-23-1015-declare-locals-in-the-order-and-place-libgtasas-decl-lines-and-scopes-show-not-in-the-die-order-of-a-one-line-declaration.md).
+- locals: [11-23-1015, declare locals in the order and place the decl lines and scopes show](../symptoms/README.md).
   This is dpos's file: 14 functions with the same bytes, the one-line declarator DIE order, and the size test for
   initialisers.
 

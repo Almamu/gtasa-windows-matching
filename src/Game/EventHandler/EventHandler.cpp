@@ -3509,13 +3509,13 @@ void CEventHandler::ComputeVehicleToStealResponse(CEvent *pEvent, CTask *pTaskAc
 
 // Its two task pointer loads follow the symbol number of the "CompPotPedCollResp" literal (first seen here) mod 64: 9
 // buckets out of 64 (55-63) swap them. At /J, with GlobalSpeechContexts.h included as Android's file has it, 5 more
-// symbols ahead of it (any header this file reads) or 49 fewer still matched (docs/symptoms/2026-11-12-1349-*,
-// docs/symptoms/2026-11-12-2326-*). By crU's cwprobe on main 85dc4753c after sa_modern#3777 the literal is at 20 mod 64: 34 more
+// symbols ahead of it (any header this file reads) or 49 fewer still matched (the symptom of 2026-11-12-1349 (docs/symptoms/README.md) *,
+// the symptom of 2026-11-12-2326 (docs/symptoms/README.md) *). By crU's cwprobe on main 85dc4753c after sa_modern#3777 the literal is at 20 mod 64: 34 more
 // or 20 fewer still match (cwprobe prints -20..+32, its cap)
 // Count-fragile (sa_modern#1157): the two loads flip when this unit's count of new symbols changes. The total of every header's
 // additions decides it, mod 64 (all shifts but 27-35 kept it on 2026-11-19, all but 35-43 by crU's cwprobe on main
 // 85dc4753c after sa_modern#3777), so count what a header change costs this file before making it:
-// docs/symptoms/2026-11-19-1136-count-fragile-functions-follow-a-units-total-new-symbols-mod-64.md
+// docs/decompiling.md (symptom 2026-11-19-1136, listed in docs/symptoms/README.md)
 void CEventHandler::ComputePotentialPedCollideResponse(CEvent *pEvent, CTask *pTaskActive, CTask *pTaskActiveSimplest)
 {
     const CEventPotentialWalkIntoPed *pEventWalkIntoPed = (const CEventPotentialWalkIntoPed *)pEvent;

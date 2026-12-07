@@ -1458,7 +1458,7 @@ int CTaskComplexFollowNodeRoute::GetRouteSize()
 
 // (s24, 2026-11-13) Matches with ch21's form: the index clamp's two GetSize() reads through a reference local,
 // the later Get(index) reads left on the member. The local supplies the C2 temporaries the reloaded route needs to
-// be the lea's base (docs/symptoms/2026-11-13-1316-a-reference-local-*). Android has no such local: was FAKEMATCH sa_modern#2264,
+// be the lea's base (the symptom of 2026-11-13-1316 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Android has no such local: was FAKEMATCH sa_modern#2264,
 // whose body lists every form tried before (index shapes, accessors, probes, parentheses and statement searches).
 int CTaskComplexFollowNodeRoute::CalcGoToTaskType(CPed *pPed, int iSubTaskType)
 {
@@ -2308,7 +2308,7 @@ const int CTaskComplexAvoidOtherPedWhileWandering::ms_iPeriod = 200;
 // libGTASA's DWARF declares vecNext and vecLast at the function's top (3468, with distSqNext/distSqLast on 3469) and
 // inlines GetCoors, GetPosition and operator- on one line in each block (3473, 3483), MagnitudeSqr on the next. As
 // named locals, cl numbers the two vectors ahead of the difference's temporaries, and both MagnitudeSqr() sums come
-// out z, y, x as in the original (a vDiff in each block summed the last one z, x, y: docs/symptoms/2026-11-11-1511).
+// out z, y, x as in the original (a vDiff in each block summed the last one z, x, y: the symptom of 2026-11-11-1511 (docs/symptoms/README.md) ).
 float CTaskComplexWanderGang::GetDistanceSqToNode(CPed *pPed)
 {
     CVector vecNext, vecLast;

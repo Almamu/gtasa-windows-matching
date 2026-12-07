@@ -6,7 +6,7 @@ the base where the original has the strength-reduced offset.
 
 **Learned.** The order is decided over the whole function, not by the loop's own source: a scratch file with the first
 loop alone gave the original's order, and so did cutting five of the second loop's nine colour stores. Then a sweep of
-the other locals' types found it (docs/symptoms/2026-11-12-1438-a-later-locals-signedness-turns-an-earlier-loops-base-and-index.md).
+the other locals' types found it (docs/decompiling.md (symptom 2026-11-12-1438, listed in docs/symptoms/README.md)).
 Android's `GetRandomNumberInRange(0, 32) + 256` gives the same bytes as the draft's `(256, 288)`, and its ternary for
 `m_numGroups` is 49 bytes off.
 

@@ -6,17 +6,17 @@ the ConstructStatLine file, not repeated.
 
 New files:
 
-- flow: [with one return after an all-break switch, write identical case tails once per label](../symptoms/2026-11-21-0528-with-one-return-after-an-all-break-switch-cl-keeps-the-originals-layout-only-when-identical-case-tails-are-written-once-per-label.md) (uar, lds6),
-  [a class U arm can carry over an early return's inverted test](../symptoms/2026-11-21-0530-a-class-u-arm-made-from-an-early-return-can-carry-over-its-inverted-test-so-measure-androids-order-with-the-arm-as-an-else.md) (aud13),
-  [an early return jumping straight to the one return was an empty arm before an `else if`](../symptoms/2026-11-21-0536-an-early-return-whose-test-jumps-straight-to-the-one-return-with-no-code-was-an-empty-arm-and-the-next-test-on-else-if-columns-its-else-if.md) (uar);
-- calls: [a call per arm in PC's bytes rules out Android's single-call form](../symptoms/2026-11-21-0530-a-call-per-arm-in-pcs-bytes-rules-out-androids-single-call-form-even-where-libgtasas-rows-back-it.md) (uar, lds6);
-- locals: [a same-value default store isn't always free under r15c](../symptoms/2026-11-21-0529-a-same-value-default-store-isnt-always-free-under-r15c-so-splice-each-class-u-arm.md) (uar),
-  [a DWARF type of another underlying type must be compiled](../symptoms/2026-11-21-0532-a-dwarf-locals-type-of-another-underlying-type-must-be-compiled-bool8-for-bool-goes-either-way-and-int32-for-a-16-bit-compare-doesnt-fit.md) (typ);
-- data: [cl 13 rejects an initialised static in a brace-less case](../symptoms/2026-11-21-0530-cl-13-rejects-an-initialised-static-in-a-brace-less-case-so-a-dwarf-with-statics-declared-inside-cases-is-mobiles-text-not-pcs.md) (stw);
-- tools: [an in-class header inline's brace is at column 2](../symptoms/2026-11-21-0526-an-in-class-header-inlines-closing-brace-is-at-column-2-so-a-column-test-for-the-brace-reads-it-as-a-statement-epilogue.md) (uar),
-  [a statement epilogue not on the last line can be the only return](../symptoms/2026-11-21-0526-a-statement-epilogue-not-on-the-functions-last-line-is-still-its-only-return-when-the-later-lines-are-a-same-file-inline.md) (uar),
-  [a count-fragile function sees only the symbols ahead of it](../symptoms/2026-11-21-0531-a-count-fragile-function-sees-only-the-symbols-ahead-of-it-so-pads-after-it-do-nothing-and-moving-a-declaration-past-it-is-a-lever.md) (stw),
-  [an asm data file starting at a data row is dead](../symptoms/2026-11-21-0531-an-asm-data-file-whose-start-address-has-a-config-data-row-is-dead-as-buildpy-never-links-it.md) (lds6).
+- flow: [with one return after an all-break switch, write identical case tails once per label](../symptoms/README.md) (uar, lds6),
+  [a class U arm can carry over an early return's inverted test](../symptoms/README.md) (aud13),
+  [an early return jumping straight to the one return was an empty arm before an `else if`](../symptoms/README.md) (uar);
+- calls: [a call per arm in PC's bytes rules out Android's single-call form](../symptoms/README.md) (uar, lds6);
+- locals: [a same-value default store isn't always free under r15c](../symptoms/README.md) (uar),
+  [a DWARF type of another underlying type must be compiled](../symptoms/README.md) (typ);
+- data: [cl 13 rejects an initialised static in a brace-less case](../symptoms/README.md) (stw);
+- tools: [an in-class header inline's brace is at column 2](../symptoms/README.md) (uar),
+  [a statement epilogue not on the last line can be the only return](../symptoms/README.md) (uar),
+  [a count-fragile function sees only the symbols ahead of it](../symptoms/README.md) (stw),
+  [an asm data file starting at a data row is dead](../symptoms/README.md) (lds6).
 
 Extended rather than duplicated:
 

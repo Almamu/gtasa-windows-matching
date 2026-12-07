@@ -13,11 +13,11 @@ the six weren't reached.
 
 - DoTrainGenerationAndRemoval: in a scratch copy of train.cpp, whether a `Magnitude2D` keeps y on the x87 stack is
   decided by how many CVector temporaries the whole function has, in either direction and from anywhere in it, and not
-  by symbol numbers (docs/symptoms/2026-11-12-1609). The draft has one more than the original. No code-neutral way of
+  by symbol numbers (the symptom of 2026-11-12-1609 (docs/symptoms/README.md) ). The draft has one more than the original. No code-neutral way of
   dropping one was found.
 - IsThisVehicleUsedInRecording: with sa_modern#2036's allocator log, the packet pointer's range has priority 100 against the
   buffer's 86 and Offset's 72, in every form tried, where the original's registers need it below 72 and Index ahead of
-  the switch value (docs/symptoms/2026-11-12-1610).
+  the switch value (the symptom of 2026-11-12-1610 (docs/symptoms/README.md) ).
 - sub_45d060 (one load scheduled ahead of another) and RenderPickUpText (cl drops a dead store the original keeps):
   more forms tried, listed in their comments; dead CVector temporaries don't move sub_45d060.
 

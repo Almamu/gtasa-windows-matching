@@ -5,7 +5,7 @@ their asm/bss file is gone.
 
 **How:** they come after CustomCarEnvMapPipeline.cpp's own section (c02d18-c02d38), which is where a file's function
 statics go
-([2026-11-20-1342](../symptoms/2026-11-20-1342-under-the-precompiled-header-zero-initialised-globals-follow-the-plain-ones-in-definition-order.md),
+([2026-11-20-1342](../symptoms/README.md),
 "Not this"). Only CustomPipeRenderCB uses them, one in each environment map stage's block. As a `static` at the top of
 each block, cl gives each its own section, `matrix2` (bEnvMap2's) first, as the original has them. Both are
 64 bytes, so 8-aligned. Their config/aliases rows take the `__local_` names of the statics. Android's file has neither:

@@ -13,7 +13,7 @@
   (814460) 59 -> 30 instructions, `RpGeometryCreate` (74ca90) 26 -> 19 (and without sa_modern#563's format copy).
 
 **Learned**
-- See docs/symptoms/2026-11-12-0253-* and -0254-*, and the extension of 2026-11-11-1446-*.
+- See the symptom of 2026-11-12-0253 (docs/symptoms/README.md) * and -0254-*, and the extension of 2026-11-11-1446-*.
 - `_ApplyEnvMapTextureMatrix` (814270) matches in the NONMATCHING build, but it's static and VC6 inlines it into
   BumpMapRender when that's its only compiled caller: it needs `_rpMatFXD3D9AtomicMatFXEnvRender` (813a10) compiled in
   the matching build too (out of `#ifdef NONMATCHING`, still a draft), as babinwor.c's reads are now.

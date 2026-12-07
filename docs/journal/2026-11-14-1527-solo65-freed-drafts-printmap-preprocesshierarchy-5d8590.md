@@ -17,9 +17,9 @@
 
 **Learned**
 - An inverse the original keeps on the x87 stack with `fst` and then reuses from its slot is the division written at
-  each use, not a named local (docs/symptoms/2026-11-14-1525).
+  each use, not a named local (the symptom of 2026-11-14-1525 (docs/symptoms/README.md) ).
 - `x -= fabs(d)` with the double fabs loads x first. A float abs (`CMaths::Abs`, `fabsf`) gives `fsubr [x]`
-  (docs/symptoms/2026-11-14-1526).
+  (the symptom of 2026-11-14-1526 (docs/symptoms/README.md) ).
 
 **Decided:** all three stay drafts. 5d8590's new forms are the natural code its asm shows, so they get no FAKEMATCH.
 There's no Android text to compare against, as the function is PC-only.

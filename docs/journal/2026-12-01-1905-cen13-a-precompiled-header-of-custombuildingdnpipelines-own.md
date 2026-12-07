@@ -20,7 +20,7 @@ This lands under the user's 2026-12-01 decision that lets zsrv's agents open mea
 - **Why main had it wrong.** On main, CustomPipelinesCommon.h is the one header of the three that the unit parses
   itself. Its records' unit offsets are small, so its two copies came first, ahead of the precompiled CompressedFloat.h
   ones. A precompiled inline's copy comes out where the unit's own IL passes its `.pch` offset
-  (docs/symptoms/2026-11-25-1428-*).
+  (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *).
   - Moving the unit's include line can't fix that. `rw3` tried every later slot (lines 4-23) and always got 2 out.
 - **The fix.** Precompiled right before CustomCarEnvMapPipeline.h, CBMATFX_*'s records sit between CompressedFloat.h's
   (which precompiled.h reaches earlier, through AnimManager.h's AnimBlendKeyFrame.h) and CustomCarEnvMapPipeline.h's.

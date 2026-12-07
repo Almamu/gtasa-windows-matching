@@ -20,7 +20,7 @@ the draft is still 226 / 448 against rwcore.lib's object.
 **Learned:**
 
 - VC6 folds a loop guard that a dominating test decides, except a counting-up `for`'s
-  (docs/symptoms/2026-11-16-1452-*).
+  (the symptom of 2026-11-16-1452 (docs/symptoms/README.md) *).
 - Requirement for 80e270, written into the draft: the SDK's CFG must cut vertices' entry def off its later reads (as
   the guard's edge does) while the small path's loop reads stay without a piece, so that the indexed primCount piece
   takes esi.

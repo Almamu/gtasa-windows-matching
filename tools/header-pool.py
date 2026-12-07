@@ -8,7 +8,7 @@ usage: header-pool.py                         every header a count-fragile unit 
        header-pool.py --tsv                    one row per declaration instead of the report
 
 A count payment is a real declaration (the original's) added, or one of ours removed, so it moves the fragile
-functions' keys without a pad (#3296, docs/symptoms/2026-11-19-2311-*). The two sides:
+functions' keys without a pad (#3296, the symptom of 2026-11-19-2311 (docs/symptoms/README.md) *). The two sides:
 - `add`: in Android's src/ header (A), in libGTASA's DWARF header (D, ../gtasa-android/build/dwarf-headers, made by its
   tools/dwarf2h.py), or both (AD), and not in ours. A D-only member function no libGTASA unit defines costs no code
   (Android's tools/defsites.py --all says which). Mobile-only names (touch, widgets, accelerometer, mobile settings,
@@ -17,10 +17,10 @@ functions' keys without a pad (#3296, docs/symptoms/2026-11-19-2311-*). The two 
   declaration (mouse, PC settings) is the original's too, and a placeholder name (field_*, nullsub_*, unk*) may be a
   member Android names otherwise, so those are marked `placeholder`.
 
-Each row has its cost in symbols (docs/symptoms/2026-11-19-1947-*): a function with no body 1 plus 1 per parameter, a
+Each row has its cost in symbols (the symptom of 2026-11-19-1947 (docs/symptoms/README.md) *): a function with no body 1 plus 1 per parameter, a
 data member or extern 1, a static data member 2, an enumerator 1, a typedef 1, a class 7, an in-class body 3 more. The
 cost reaches only the units that read the header, and only their keys after the header's place
-(docs/symptoms/2026-11-19-1828-*): `units` lists the fragile units that read it, `all` when the precompiled header does
+(the symptom of 2026-11-19-1828 (docs/symptoms/README.md) *): `units` lists the fragile units that read it, `all` when the precompiled header does
 (it reaches every cl 13 unit). Measure every payment with count-windows.py and a full build: a declaration's place
 decides which keys it moves.
 
@@ -40,7 +40,7 @@ import importlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 windows = importlib.import_module("count-windows")
 
-# names the PC original didn't have (docs/symptoms/2026-11-19-1947-*: cnt found most of the gap is these)
+# names the PC original didn't have (the symptom of 2026-11-19-1947 (docs/symptoms/README.md) *: cnt found most of the gap is these)
 MOBILE = re.compile(
     r"Touch|Mobile|^widget_|Widget|Accel(?!erat)|m_fAccel[XYZ]|Gyro|Rhythm|HID|Swipe|Tap(?:To|Meter)|^bSetTouch|"
     r"ForServer|ForClient|ServerMachine|Network|Message_|GunShotMessage|DMA|Dma|SeamRemover|Smokey|smokey|[Hh]ilight|"

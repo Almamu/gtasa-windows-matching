@@ -28,7 +28,7 @@ slots or a constant's register.
   `SetCapture` each make `window` a register (379 bytes); the button-up, destroy/close and timer cases split change
   nothing. Every other variant left its draft as it was or made it worse.
 
-**Learned** (docs/symptoms/2026-11-13-1303-*, four files)
+**Learned** (the symptom of 2026-11-13-1303 (docs/symptoms/README.md) *, four files)
 
 - A shared `case` body is a place for copies too, and there the count can be exact: six labels, six bodies.
 - A probe store of the short range's variable, one block at a time, says which blocks' references would fix the

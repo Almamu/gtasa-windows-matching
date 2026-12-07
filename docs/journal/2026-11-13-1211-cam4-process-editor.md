@@ -7,7 +7,7 @@ from 17 to 6 mod 64, where that function swaps its two loads again (9 bytes at 5
 **Learned.**
 - The position copied in each arm of GetPosition's test came from the *other* branch: `TargetCoors = Source;` written
   member by member gives that branch the same two last stores as the position copy, cl sinks them into the join and
-  then duplicates the small copy (docs/symptoms/2026-11-13-1211-*). Android's zero vector added there is `+ 0.0f` on
+  then duplicates the small copy (the symptom of 2026-11-13-1211 (docs/symptoms/README.md) *). Android's zero vector added there is `+ 0.0f` on
   each member, which cl drops.
 - cl folds `x * c1 / c2` into one multiply; the original's two are a bracket between them, and DEGTORAD is one for
   Alpha's degree.

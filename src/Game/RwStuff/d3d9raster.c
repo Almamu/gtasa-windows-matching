@@ -2559,7 +2559,7 @@ _rwD3D9CheckRasterFormat(void *rasterIn, RwInt32 flags)
    the depth isn't that the format can't be 32, and jumps to `return FALSE` (`retarget known`, 1 byte), where the
    original goes on to the second test; and with the format assigned first in the default arms, cl merges the
    16-bit test's `raster->depth = 16` into the default arm's (`merge tail n=1`, 62 bytes), where the original keeps
-   both (docs/symptoms/2026-11-13-1403-a-test-cl-threads-*) */
+   both (the symptom of 2026-11-13-1403 (docs/decompiling.md; listed in docs/symptoms/README.md)*) */
 /* Sets the raster's type, flags, format and depth from the flags it's created with, if the device has the format */
 /* real name unknown: not in the RW 3.6 SDK's d3d9raster.obj; named in RenderWare's style from what it does (was sub_4cc5c0) */
 static RwBool
@@ -2803,7 +2803,7 @@ rwD3D9SetRasterFormat(RwRaster *raster, RwInt32 flags)
    compiler folded it. Not folded by: a local per case or one before the switch (hoisted), an inlined static helper
    returning the format, RwInt32/RwInt8/RwUInt16/RwInt16 casts, `>> 8` on both sides, == 0, two single-bit tests.
    (asm2, 2026-11-15) Matches with the palette test's format in a local and an invented debug flag's join between the
-   shift and the test, so the demanded-bits pass (symptoms/2026-11-15-1257) never sees the test with the shift and
+   shift and the test, so the demanded-bits pass (the symptom of 2026-11-15-1257 (docs/symptoms/README.md) ) never sees the test with the shift and
    keeps `xor eax, eax; mov ah` (a volatile byte read still folds). Tagged with the RwInt16 cast under sa_modern#2670.
    (r6, 2026-11-18) The SDK's rwcore.lib d3d9raster.obj numbers its case labels $L52749, 52758, 52781: by the
    front end's counter (each declaration, cast and `if` costs one, symptom 2026-11-18-1436) the palette case's text

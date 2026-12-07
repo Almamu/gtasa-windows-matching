@@ -11,6 +11,6 @@ call to `CalcCorrectedDist` (`add esp, 10h` one `fmul` early) and the load of `r
 all, frame 0x40 against 0x4c), and `FindNodeCoorsForScript` returning `RwV3d` (no change, 48 bytes). Its copies of the
 returned vector still store each member as it's loaded.
 
-**Learned.** docs/symptoms/2026-11-12-1413-a-cvector-blend-with-the-t-term-first.md.
+**Learned.** docs/decompiling.md (symptom 2026-11-12-1413, listed in docs/symptoms/README.md).
 
 **Next.** CalcCurvePoint's two swaps; the draft is otherwise the original's.

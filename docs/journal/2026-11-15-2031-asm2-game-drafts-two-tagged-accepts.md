@@ -5,7 +5,7 @@ claims (4e2ee0, 45f380, 5dad00, 527fa0, all zsrv's from 20:00). Two now match, e
 
 - `_rxD3D9VideoMemoryRasterListRestore` (4cc970, d3d9raster.c): the palette test reads `RwRasterGetFormat(raster)` into
   a local with an invented `RwBool bDebug = FALSE; if (bDebug) format = 0;` between the shift and the test, so the
-  demanded-bits pass (docs/symptoms/2026-11-15-1257-*) never sees the test in the shift's block and keeps the
+  demanded-bits pass (the symptom of 2026-11-15-1257 (docs/symptoms/README.md) *) never sees the test in the shift's block and keeps the
   original's `xor eax, eax; mov ah, [esi + 23h]; test ah, 60h`. The RwInt16 cast of the mip test is tagged with it
   (sa_modern#2670).
 - `CCarAI::UpdateCarAI` (41da30, carai.cpp, with its funclet 837330): c1num's probe measurement from 2026-11-14 made

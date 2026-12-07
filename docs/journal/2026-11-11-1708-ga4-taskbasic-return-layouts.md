@@ -13,7 +13,7 @@
 
 ## Learned
 
-- `docs/symptoms/2026-11-11-1708`: a NULL stored again before a `break` keeps the result's register, while the cases
+- `the symptom of 2026-11-11-1708 (docs/symptoms/README.md) `: a NULL stored again before a `break` keeps the result's register, while the cases
   return directly.
 
 ## Left

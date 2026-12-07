@@ -6,16 +6,16 @@ and outside `Game` (not Audio) that nobody had claimed, after sa_modern#1971 gav
 
 - `665760` and `673540`, the TaskGangs.cpp and TaskGoTo.cpp copies of `CTaskComplexSeekEntity<T>::ControlSubTask`,
   matched with cl 13 and with VC10 against Steam's 68eae0 and 69e480 once the in-water test sets `pBoatStandingOn` to
-  NULL again (`docs/symptoms/2026-11-12-1222-a-local-set-null-again-in-the-skipping-branch.md`). cl 13 gives the compact
+  NULL again (`docs/decompiling.md (symptom 2026-11-12-1222, listed in docs/symptoms/README.md)`). cl 13 gives the compact
   exe's bytes exactly, so both were accepted, not recorded as dual. The script10.cpp copy (`46f800`, rewritten) and the
   script9.cpp copy (`496760`) are Game/Control's, left to du3's area.
 - `6f9de0`, asm, is `CPlantSurfPropMgr::GetSurfProperties`, Android's form in PlantSurfPropMgr.cpp; it matches with
   cl 13 and is dual too, accepted.
 - `73af00 FireOneInstantHitRound`: closer on VC10's side (363 bytes to 50) with the position read through `pHitEntity`
-  (`docs/symptoms/2026-11-12-1224-vc10-reads-the-matrix-twice-through-the-uncast-pointer.md`); Steam keeps the y-before-z
+  (`docs/decompiling.md (symptom 2026-11-12-1224, listed in docs/symptoms/README.md)`); Steam keeps the y-before-z
   store order cl 13 misses, so that's the source's too.
 - `5d13e0 GenericSave` and `5f5a30 GetIsLineOfSightClear` can't be dual: Steam's source for them isn't 1.0's
-  (`docs/symptoms/2026-11-12-1223-steam-has-other-source-for-some-functions.md`).
+  (`docs/decompiling.md (symptom 2026-11-12-1223, listed in docs/symptoms/README.md)`).
 - `612f90 ChooseCivilianOccupation`: Steam's ending is 1.0's, and VC10 makes the same `sete` / `lea` of it as cl 13.
   `5fc4a0 CPedGroupIntelligence::Process`: two spots on VC10's side. Both drafts' comments say what was tried.
 

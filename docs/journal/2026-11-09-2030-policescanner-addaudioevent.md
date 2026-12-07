@@ -12,6 +12,6 @@ Android's eight lookup tables defined in `src/Game/Audio/AEPoliceScannerAudioEnt
   starts `NULL` at its declaration (it's stored before the event test), `bNorthOrSouthUsed` starts `false` at its
   declaration (`xor bl, bl` at the top) and has no `else`, and the vehicle and colour lookups are tested `>= 0` with no
   colour 6 test.
-- The tables have to be defined in the binary's order (symptoms/2026-11-09-2030).
+- The tables have to be defined in the binary's order (the symptom of 2026-11-09-2030 (docs/symptoms/README.md) ).
 
 **Next:** `Service` (`4e7630`), still a draft, and the QuickTime functions of this chunk, which aren't the scanner's.

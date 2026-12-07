@@ -7,7 +7,7 @@ and against the passes' own logs.
 
 New file:
 
-- tools: [cite libGTASA's rows by their absolute line, and a DWARF local by the function that holds it](../symptoms/2026-11-23-0422-cite-libgtasas-rows-by-their-absolute-line-and-a-dwarf-local-by-the-function-that-holds-it.md),
+- tools: [cite libGTASA's rows by their absolute line, and a DWARF local by the function that holds it](../symptoms/README.md),
   aud28's relative-row rule and aud27's overload rule (RealTimeShadow's two `bgColor`s).
 
 Extended rather than duplicated:

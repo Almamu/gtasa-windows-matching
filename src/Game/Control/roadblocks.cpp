@@ -41,7 +41,7 @@
 // Android's definitions in Android's order. The original's .bss is InOrOut (a43438), then NumRoadBlocks and
 // bGenerateDynamicRoadBlocks in definition order, then the header constants and the constructed arrays. Their zero
 // initialisers stand for that: under /Yu, a zero-initialised global comes after the plain ones, in definition
-// order (docs/symptoms/2026-11-20-1342-*). Android's have none (K, gtasa-windows-matching#16).
+// order (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *). Android's have none (K, gtasa-windows-matching#16).
 int32 CRoadBlocks::NumRoadBlocks = 0;
 CNodeAddress CRoadBlocks::RoadBlockNodes[MAXNUMROADBLOCKS];
 bool8 CRoadBlocks::InOrOut[MAXNUMROADBLOCKS];

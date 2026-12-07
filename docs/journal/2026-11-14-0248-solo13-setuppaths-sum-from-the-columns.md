@@ -7,7 +7,7 @@ which is `vec.x*vec.x + vec.y*vec.y + vec.z*vec.z` written out with no bracket. 
 the macro's column. Untagged; closes sa_modern#2159.
 
 **Learned.** A macro's expansion has one column, an inline function its header's lines, and a written-out expression one
-column per operator (docs/symptoms/2026-11-14-0248-*). That settles "macro or written out" tags whenever the mobile build
+column per operator (the symptom of 2026-11-14-0248 (docs/symptoms/README.md) *). That settles "macro or written out" tags whenever the mobile build
 has the line.
 
 **Android differs.** Android's text has `RwV3dDotProduct(&vec, &vec)` where the original wrote the sum out.

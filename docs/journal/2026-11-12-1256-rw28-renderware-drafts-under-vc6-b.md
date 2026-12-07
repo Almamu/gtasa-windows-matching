@@ -6,7 +6,7 @@
   error arm that rw26 looked for came with it.
 
 **Learned**
-- docs/symptoms/2026-11-12-1256-vc6-a-pointer-null-at-its-declaration-keeps-an-argument-in-ebp.md
+- docs/decompiling.md (symptom 2026-11-12-1256, listed in docs/symptoms/README.md)
 
 **Left, tried without a change**
 - `_rwFreeListAllocReal` (801c30): `heap[i] |= mask`, `checkEntries` tested as non-zero, the aligned address through

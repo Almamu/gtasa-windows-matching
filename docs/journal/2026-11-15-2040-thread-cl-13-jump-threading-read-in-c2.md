@@ -8,7 +8,7 @@ its four later clamps' retest is spelled `!(1.0f < x) == 0 ? 1.0f : x`, and the 
 threading, retarget or jnp (45d760, 46b460, 612f90, 627600, 72cae0, 738b20) aren't blocked by this rule. Their open
 gaps are operand order, if-conversion, cross-jump list order, sunk regions and registers.
 
-**Learned:** the threading rule is in docs/symptoms/2026-11-15-2040-*. The order: first a pass over the blocks from
+**Learned:** the threading rule is in the symptom of 2026-11-15-2040 (docs/symptoms/README.md) *. The order: first a pass over the blocks from
 LAST to first that only compares conditions, then two forward passes (first to last) that also fold constants after
 each block's constant propagation. Each pass takes a block's successors in their edge-list order. A float test is
 threaded into a later one only when both jumps have the same IL condition code, and the inverse is refused. `/ 1.0f`

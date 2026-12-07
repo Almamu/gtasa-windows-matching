@@ -82,13 +82,13 @@ another place. PedIntelligence.obj is the big one, with 102 copies behind 2 func
   PedIntelligence.h copies, and nullsub_402 (5fec80) between CDecisionSimple's and CDecisionMakerTypes'.
 - Ours has both after all of the header's copies.
 - An own function in the middle of a header's copies is what a precompiled header gives: a `.pch` inline reaches the
-  back end only once the unit's own IL has caught up with it (docs/symptoms/2026-11-23-0222-*). So this is a lead on
+  back end only once the unit's own IL has caught up with it (the symptom of 2026-11-23-0222 (docs/symptoms/README.md) *). So this is a lead on
   the original's precompiled header, not on PedIntelligence.cpp.
 - script (38), streaming (38), Main (16) and AESoundManager (16) look the same way.
 - *Note (pchc, 2026-11-27):* the precompiled-header reading doesn't hold. The two PedIntelligence functions, and the
   ones in script, streaming, Main and Frontend, are 16-byte stubs with no caller at header inlines' places. 209 of
   the 310 are those stubs' copies, not a `.pch` merge
-  ([symptom](../symptoms/2026-11-27-1141-an-own-stub-among-the-originals-inline-copies-is-a-header-inline-copy-not-a-precompiled-merge.md)).
+  ([symptom](../symptoms/README.md)).
   AESoundManager's is `CAESound(CAESound &)`, which has code.
 
 **Include order is diffuse now.** pairs.py finds 674 header pairs disagreeing in 790 object verdicts. The most

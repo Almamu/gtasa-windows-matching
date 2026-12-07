@@ -7,6 +7,6 @@ the asm. Added `src/Game/skeleton/skeleton.h` with Android's `RsInputDeviceType`
 
 **Learned:** `KeyboardHandler`, `PadHandler` and their helpers (`743df0`-`744a1f`) are static in Android's `event.cpp`, but
 `config/functions.csv` puts them under `Game/Weapons/WeaponInfo.cpp`. They're declared extern in `event.cpp` for now
-(symptoms/2026-11-06-1407-static-callees-still-in-asm.md).
+(the symptom of 2026-11-06-1407 (docs/decompiling.md; listed in docs/symptoms/README.md)).
 
 **Next:** move those functions to `Game/win/event.cpp` when that chunk is taken, and make them `static` again.

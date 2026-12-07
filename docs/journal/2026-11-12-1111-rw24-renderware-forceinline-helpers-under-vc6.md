@@ -11,7 +11,7 @@ Three drafts had a static helper marked `__forceinline` for cl 13's sake and inl
 - `RpTriStripMeshTunnel` (75b780, bameshop.c) from 0x42c bytes to 0x3a5: `_rpTriStripTunnelFind` plain.
 
 **Learned**
-- docs/symptoms/2026-11-12-1111-vc6-a-cl13-forceinline-helper-spends-the-inline-budget-the-original-had-left.md
+- docs/decompiling.md (symptom 2026-11-12-1111, listed in docs/symptoms/README.md)
 
 **Left**
 - `RpClumpClone`: the two reloads where the atomic loop's exits join come in the other order (clump then newClump in

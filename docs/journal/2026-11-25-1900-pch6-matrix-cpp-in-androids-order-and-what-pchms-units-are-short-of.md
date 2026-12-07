@@ -1,7 +1,7 @@
 # 2026-11-25: sa_modern#3750 (pch6) Matrix.cpp in Android's order, and what pchm's units are short of
 
 **Asked:** for each function of pchm's 17 units that waits on a precompiled inline, how much IL of its own the unit
-lacks ahead of it (pch5's rule, docs/symptoms/2026-11-25-1428-*), and what backed source could supply it: headers the
+lacks ahead of it (pch5's rule, the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), and what backed source could supply it: headers the
 original unit read that ours doesn't, header inline bodies the unit parses, definitions that belong earlier (Android's
 order). No pads and no invented code. Apply what's backed, smallest deficits first.
 

@@ -7,7 +7,7 @@ note. `DoVehicleLights` (6e1a60) not started.
 **Learned:** the 4 bytes were one term of the Skimmer's forward speed, whose factor order follows the symbol numbers
 of DotProduct's two arguments mod 8 (`$1268`, `$1267`): 4 more or fewer symbols ahead of it. `(float)fabs(x)` for
 `CMaths::Abs(x)` at four sites ahead of it gives that count (one or two sites don't), and `fabsf(x)` moves nothing
-(docs/symptoms/2026-11-13-0827-a-float-cast-fabs-for-cmaths-abs-moves-the-symbol-count-and-fabsf-doesnt.md). The
+(docs/decompiling.md (symptom 2026-11-13-0827, listed in docs/symptoms/README.md)). The
 getter forms that settled TaskPlayer.cpp's two functions today (sa_modern#2185, sa_modern#2187) didn't move this one.
 
 In AddSingleWheelParticles the three colour stores are each one place earlier in the original, ahead of the integer

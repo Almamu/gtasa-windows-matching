@@ -8,6 +8,6 @@ time is worked out in each arm rather than before the test, and the kill count c
 0` (`setl`), not Android's `> 0` (`setle`).
 
 **Learned:** the one difference left is an `faddp` scheduled against a `push ecx`, and an unrelated `SetScale` argument
-moves it (`docs/symptoms/2026-11-09-1309-an-unrelated-float-argument-moves-an-faddp.md`).
+moves it (`docs/decompiling.md (symptom 2026-11-09-1309, listed in docs/symptoms/README.md)`).
 
 **Left:** the draft, and `sub_43E020`, `sub_43E050`, `sub_43E080` and `sub_43e090`, untouched.

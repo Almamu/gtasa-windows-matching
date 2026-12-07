@@ -12,7 +12,7 @@ CreateNextSubTask. tools/line-diff.py:182 takes any operator, as rsw6 said.
 
 New file:
 
-- locals: [several DWARF locals can share a name, so pair by declaration line](../symptoms/2026-11-22-1330-several-dwarf-locals-can-share-a-name-so-pair-a-local-with-the-die-at-its-declaration-line-before-taking-its-type.md)
+- locals: [several DWARF locals can share a name, so pair by declaration line](../symptoms/README.md)
   (rsw6's AddExplosion fix, with tyc's sweep that applied it everywhere).
 
 Extended rather than duplicated:

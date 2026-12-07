@@ -47,7 +47,7 @@ CAEWMADecoder::~CAEWMADecoder()
 
 // The loop tests hr first: cl rotates that test and then threads both copies away (hr is known at each of them), so
 // `total < size` stays one test at the loop's top and the arm that sets total = size goes through it
-// (docs/symptoms/2026-11-15-0431-a-loop-whose-first-test-is-known-keeps-its-second-test-at-the-top.md)
+// (docs/decompiling.md (symptom 2026-11-15-0431, listed in docs/symptoms/README.md))
 long CAEWMADecoder::FillBuffer(void *pBuffer, unsigned long size)
 {
     INSSBuffer *pSample = NULL;

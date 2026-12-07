@@ -16,6 +16,6 @@ have found 62e540 in part 1. Most other hits are for-loop scopes, switch cases o
 Checked with r15c clang: a for-scoped counter gets a lexical block of its own even when it's `= const 0` (unrolled),
 and a function-level one doesn't, so Trailer's single function-level `int16 i` (part 1) holds.
 
-**Learned.** docs/symptoms/2026-11-14-0248-*: a reload row after a call means the arm reads the slot again.
+**Learned.** the symptom of 2026-11-14-0248 (docs/symptoms/README.md) *: a reload row after a call means the arm reads the slot again.
 
 **Next.** The rest of the drafts with the line table, statement by statement, where the scripts find nothing.

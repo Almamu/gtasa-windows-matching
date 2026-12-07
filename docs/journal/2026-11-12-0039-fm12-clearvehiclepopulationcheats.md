@@ -7,7 +7,7 @@
   the tags went. Every function in cheat.cpp and the full build match.
 
 **Learned**
-- docs/symptoms/2026-11-12-0039: an inline in a call cycle with its caller isn't inlined there, so a body reduced to
+- the symptom of 2026-11-12-0039 (docs/symptoms/README.md) : an inline in a call cycle with its caller isn't inlined there, so a body reduced to
   what the asm shows can lose the call that kept a caller's call out of line.
 
 **Left**

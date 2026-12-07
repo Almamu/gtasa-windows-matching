@@ -16,7 +16,7 @@
 
 **Learned**
 - In every hunk looked at, the tested value was a variable on both sides: the hunk came from the zero's range (or a
-  loop variable's register known to be 0), not from the admission (docs/symptoms/2026-11-14-2356-*).
+  loop variable's register known to be 0), not from the admission (the symptom of 2026-11-14-2356 (docs/symptoms/README.md) *).
 - AllocEnvMapPipeAtomicData (5d96f0) also matches written single-exit, with both assignments reaching one `return
   pData`; its inlined copy in 5d9900 doesn't change either way.
 

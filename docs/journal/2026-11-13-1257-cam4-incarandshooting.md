@@ -5,7 +5,7 @@ sequence diff) matches and is accepted (#26).
 
 **Learned.** The second read of the vehicle's matrix pointer was the vehicle written out again through
 `CWorld::Players[0].pPed->m_pMyVehicle` for one of the position and the heading
-(docs/symptoms/2026-11-13-1257-*). Either one matches; the position has it here. The draft's two workarounds fell away
+(the symptom of 2026-11-13-1257 (docs/symptoms/README.md) *). Either one matches; the position has it here. The draft's two workarounds fell away
 with it: `pPlayer0`, added for the FOV dot product's x term, and the block round TempSource, added for the frame.
 
 **Decided.** The written-out vehicle isn't tagged: the reload is in the asm and only a second expression gives it.

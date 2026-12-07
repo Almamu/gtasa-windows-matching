@@ -4,7 +4,7 @@
 - `CCamera` (Camera.h): `GetInverseMatrix`, `GetMirrorInverseMatrix` and `Get{Left,Right,Bottom,Top}FrustumNormal` (420be0-420c30,
   carctrl.cpp's run, which `IsSphereVisible` now reads through), and `GetFrustumWorldNormals(_Mirror)` and
   `GetFrustumPlaneOffsets(_Mirror)` (532860-532890, Entity.cpp's run, through `GetIsBoundingBoxOnScreen`)
-  ([symptom](../symptoms/2026-11-14-0143-androids-body-less-accessors-are-pcs-inlines.md)).
+  ([symptom](../symptoms/README.md)).
 - `CMatrix::Scale(float, float, float)` (5a2e60, ProcObjects.cpp's run): `Scale(float)`'s loop, one factor per column,
   as dc4 (2026-11-12-0850) found and backed out then because Process_DW_CamManCam had no pad.
 - `CVehicle::SetCarDoorLocks` (438400, cheat.cpp's run): Android's inline. The vehicle cheat calls it as Android does.

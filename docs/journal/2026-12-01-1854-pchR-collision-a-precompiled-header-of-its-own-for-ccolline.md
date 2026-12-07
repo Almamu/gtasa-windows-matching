@@ -4,7 +4,7 @@
 and CVector's operator/ (4119d0), and it has CMatrix's operator*= (411a80) ahead of CCollisionData's accessors (411af0).
 
 The mechanism is from `rw2` (sa_modern#4475 7291252282). A precompiled inline's copy comes out where the unit's own IL passes the
-inline's offset in the `.pch` (docs/symptoms/2026-11-25-1428-*). CColLine() calls CVector() (precompiled), so it is held
+inline's offset in the `.pch` (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). CColLine() calls CVector() (precompiled), so it is held
 until the unit passes CVector()'s offset (pch5). Under the maths header, the unit reads ColLine.h at offset 18418, but it
 has to be between CVector() (9620) and operator/ (13190). `rw2` found that this "needs 5.2-8.8 KB less unit IL ahead of
 ColLine.h with Placeable.h still ahead". The unit's IL ahead of ColLine.h is Camera.h's own, Placeable.h, Draw.h, Timer.h

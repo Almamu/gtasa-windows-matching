@@ -9,7 +9,7 @@ ord8's ~99 "no allowed fix found", and land what's backed.
 
 ## Done
 
-- **The joined model** ([symptom](../symptoms/2026-11-25-1535-a-units-emission-order-is-its-il-records-in-order-held-on-a-late-pch-inline-a-later-or-held-own-record-or-an-implicit-member-first-used-there-except-in-a-call-cycle.md)):
+- **The joined model** ([symptom](../symptoms/README.md)):
   every `ex` record of the unit in order (its own functions and the header inlines it parses), held on a `.pch` inline
   past its offset (pch5), on a `.pch` inline that itself waits (ord6's rule inside the `.pch`: CVector::Magnitude), or on
   a unit record not compiled yet (a later one, a held one, an implicit `??4`/`??_G` generated after its first user, a

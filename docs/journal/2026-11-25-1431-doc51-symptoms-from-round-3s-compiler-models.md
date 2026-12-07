@@ -22,7 +22,7 @@ or landed them, written as tools for whoever meets the same kind of tag. Seven r
   gtasa-windows-matching#12, gtasa-windows-matching#6, sa_modern#2735). A second file says gtasa-windows-matching#14's probe moves no number and ends an x87 stack carry instead.
   *Note (doc52):* that second file was wrong and has been replaced. lds (sa_modern#4139) found the probe moves the CRect's `$T`s
   (1061-1067 against 1029-1035) by winning pool 1024 for the early class; there's no carry
-  ([11-25-1543](../symptoms/2026-11-25-1543-printmaps-probe-moves-the-crects-t-numbers-as-its-early-temporary-wins-pool-1024-from-the-locals-so-read-the-t-numbers-before-calling-a-probe-no-numbering.md)).
+  ([11-25-1543](../symptoms/README.md)).
 - c2a (no PR): the identity replay of C2's pools, and the three count pads it proves blocked (sa_modern#2101, gtasa-windows-matching#1, sa_modern#2671).
 - hdr (sa_modern#4131): an object's `.rdata` copies of a header's static const aggregates keep their order under ld and LINK
   alike (gtasa-windows-matching#17), and the sa_modern#3258 lead (a precompiled inline expands into a recursive caller).

@@ -7,7 +7,7 @@ GetSlot's 9. Work out cl 13's exact instantiation order, compare it with the ori
 backed text gives it without new symbols or with a backed payment.
 
 **Answer:**
-- **cl 13's rule** (docs/symptoms/2026-11-27-1530-*): a unit's class-template copies come in rounds, each with an
+- **cl 13's rule** (the symptom of 2026-11-27-1530 (docs/symptoms/README.md) *): a unit's class-template copies come in rounds, each with an
   in-class phase (members whose bodies are in the class) and then an after-class phase (members defined after it).
   Inside a phase it's class by class, in the order the specialisations were instantiated, and members in declaration
   order. What an in-class body names joins its own round (in-class members its phase, after-class ones the round's

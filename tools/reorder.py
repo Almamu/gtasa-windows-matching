@@ -16,7 +16,7 @@ A function's place is counted as `link7.py --compare` did (until #4869): the fun
 copies) in section-table order, and how many of them are out of place, the count less the longest run in the
 original's address order.
 
-Definition order isn't emission order (docs/symptoms/2026-11-21-2244-*): in definition order, cl 13 emits a function at
+Definition order isn't emission order (the symptom of 2026-11-21-2244 (docs/symptoms/README.md) *): in definition order, cl 13 emits a function at
 once unless it calls a function of the file that isn't compiled yet, or waits for something of its own (a header inline
 not ready yet); the ones held back come out after the rest, in passes. So the order is chosen with a model of that,
 fitted to the file's current object compiled with /Zd (whose `.bf` records give each function's line), and then the
@@ -32,14 +32,14 @@ compile decides:
    an operator is named by all of it (`CEvent::operator delete` is a member, not a free `delete`).
 2. The search starts from the model's best of the current order and the address order, and tries each function just
    before or after its callers, callees and two neighbours by address on each side, and swaps with them, while the
-   predicted count goes down, then for fewer functions moved at the same count (docs/symptoms/2026-11-22-0113-*). A
+   predicted count goes down, then for fewer functions moved at the same count (the symptom of 2026-11-22-0113 (docs/symptoms/README.md) *). A
    second search adds every function at every place, and the plain address order is a third candidate: the model
    isn't exact, so each of them is compiled (QuadTree.cpp comes out at 3 with the first, 2 with the second). Where
    Android has the file (../gtasa-android/src/Code, the same path or the same name), its definition order is a fourth
    candidate (and again without 1.'s declarations rule, which can hold back a function that would compile: try-func
    decides), a function Android lacks right after the one before it by address: the original
    defined most files in Android's order, and its held functions come out in passes over that order (ord7, Events.cpp
-   15 to 3, docs/symptoms/2026-11-24-1400-*).
+   15 to 3, the symptom of 2026-11-24-1400 (docs/symptoms/README.md) *).
 3. Each candidate text has to be a permutation of the file's lines. It's written and `try-func.py SOURCE` has to end
    in `0 failed`; of those, the one whose object has the fewest functions out of place (then the fewest moved) is
    kept if it has fewer than before, and otherwise the file is put back. `--rounds` refits the model on the kept
@@ -52,7 +52,7 @@ compile decides:
 5. `--hoist` lifts the placement rule of 1. where the file's own declarations hold it: before the search, every
    non-function item between the first function and the first count-fragile one (or the last function, in a unit with
    none) goes to just before the first function, in its order, with its comments
-   (docs/symptoms/2026-11-23-0806-*). An item stays, and the items below it only go up to the first function after it,
+   (the symptom of 2026-11-23-0806 (docs/symptoms/README.md) *). An item stays, and the items below it only go up to the first function after it,
    if it's a directive other than a `#define` (or a `#define` of a name the file defines twice or `#undef`s, or that
    the functions it would pass use), inside an `#if`, or uses a prototype-less free function defined above it. cl lays
    out a unit's `.data` and `.bss` in the definitions' order wherever functions come between them, so the gathered
@@ -66,7 +66,7 @@ compile decides:
 
 7. `--order FILE` tries only the order FILE gives (a decorated name per line, `#` lines skipped), as 3. checks
    any candidate: an order found by another model, such as one with the precompiled header's offsets in it
-   (docs/symptoms/2026-11-25-1428-*), which this one's fit can't see. A function FILE doesn't name stays right after
+   (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), which this one's fit can't see. A function FILE doesn't name stays right after
    the one above it, and 1.'s placement rules aren't applied.
 
 What try-func can't see is a count-fragile function's flip in the full link (docs/decompiling.md#count-fragile-functions):

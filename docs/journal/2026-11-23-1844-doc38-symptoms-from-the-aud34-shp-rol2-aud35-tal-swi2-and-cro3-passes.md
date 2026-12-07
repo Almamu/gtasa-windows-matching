@@ -27,13 +27,13 @@ two cites (carctrl.cpp by -2, AEVehicleAudioEntity.cpp by +11), and both are re-
 
 New files:
 
-- [11-23-1817, a row on a local's DWARF line](../symptoms/2026-11-23-1817-a-row-on-a-locals-dwarf-line-with-its-value-set-there-is-an-initialiser-at-the-use-no-row-there-is-a-bare-declaration-and-the-columns-decide.md)
+- [11-23-1817, a row on a local's DWARF line](../symptoms/README.md)
   (locals) holds shp's D/R reading, its four landing conditions, and its two limits: a copy initialiser emits no code,
   and R-D is necessary but not sufficient.
-- [11-23-1817, a store or call on a libGTASA line-0 row](../symptoms/2026-11-23-1817-a-store-or-call-on-a-libgtasa-line-0-row-is-copies-merged-so-the-original-wrote-it-more-than-once-and-if-a-or-b-x-k-is-two-arms.md)
+- [11-23-1817, a store or call on a libGTASA line-0 row](../symptoms/README.md)
   (flow) holds tal's sweep, its `if (A || B) x = k;` split, and the rule to check lexical blocks before moving a
   declaration out of an arm.
-- [11-23-1817, a file-local body for a header inline](../symptoms/2026-11-23-1817-a-file-local-body-for-a-header-inline-is-backed-only-while-that-file-is-its-only-user-so-a-second-user-tags-the-copies-and-keeps-the-reads.md)
+- [11-23-1817, a file-local body for a header inline](../symptoms/README.md)
   (calls) holds aud35's sa_modern#3962 rule and the accessor rule for PC-only sites.
 
 Extended:

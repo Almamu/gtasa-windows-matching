@@ -13,7 +13,7 @@
 - With ClipBeta's body taken out of the file as a probe the function matched. Android defines it `inline void
   CCam::ClipBeta()`, and with the keyword on our definition it matches too: the call stays a call, ClipBeta is still
   emitted where it was, and the build matches, so no other function of the file depended on knowing its registers
-  (docs/symptoms/2026-11-13-1511-*).
+  (the symptom of 2026-11-13-1511 (docs/symptoms/README.md) *).
 - Its data check then failed on `HEADING_TOWARD_PLAYER_BETA_LIMIT` (8cce9c, 0x403de44f): `DEGTORAD(170.0f)`, one bit
   above Android's `2.96705961f`, as with TryToStartNewCamMode's and PEDCAM_SET's angles.
 

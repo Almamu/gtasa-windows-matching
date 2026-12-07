@@ -13,7 +13,7 @@ statuses) and more of `AEAudioHardware.h`. The placeholders `sub_4dbf60` and `su
   `OldPlayTime` as an unused local.
 - `gBeatTrackLookup`'s fifth entry is 177 on PC, where Android has 178. The asm labels the array `beatsStreamIDs` and the
   object `CAECutsceneTrackManager`. The name check let the first one through.
-- Two of Android's switches only match as `if` chains (`docs/symptoms/2026-11-06-2312-...`, FAKEMATCH sa_modern#532).
+- Two of Android's switches only match as `if` chains (`the symptom of 2026-11-06-2312 (docs/symptoms/README.md) ...`, FAKEMATCH sa_modern#532).
 
 **Decided:** `sub_4DC150` and `sub_4DC170` both compare two 16-byte blocks with `repe cmpsd` and return whether they're
 equal. They look like the Windows SDK's GUID compare inlines (`IsEqualGUID`, `operator==`), which aren't in Android

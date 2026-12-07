@@ -7,7 +7,7 @@ usage: frame-model.py log SOURCE OUTDIR [--nonmatching] [--flags '...']
        frame-model.py show LOG FUNCTION [--refs]
            the function's list (size, references, who's live with whom) and its slots, lowest first; with exception
            handling, its EH alias symbols (the log's "frame alias" lines), most calls first, and "EH alias" by each
-           variable of the first, which is live from its first call to its last (docs/symptoms/2026-11-14-0515)
+           variable of the first, which is live from its first call to its last (the symptom of 2026-11-14-0515 (docs/symptoms/README.md) )
        frame-model.py check LOG FUNCTION
            pack the list as C2 does and compare with the slots the log has
        frame-model.py whatif LOG FUNCTION ID:DELTA[,ID:DELTA...] ...

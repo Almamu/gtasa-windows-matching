@@ -9,7 +9,7 @@ form is still rwtag's identical-arms `?:` at 4.
 - 0 masked against it, with relocation names and condition codes in the compare. So no statement, condition, immediate
   or callee is wrong. It's purely registers.
 
-**Requirement 1 (the plain call):** the scratch picker (docs/symptoms/2026-11-15-0625-*) skips a register that holds a
+**Requirement 1 (the plain call):** the scratch picker (the symptom of 2026-11-15-0625 (docs/symptoms/README.md) *) skips a register that holds a
 live value, or is written while the temporary is live, and then moves past the register it took. So if eax were busy at
 the matrix pick, the matrix, desc and the base raster would take ecx, edx and eax, which is the SDK object exactly. Only
 the two pushes come between the load and the call, and VC6 evaluates arguments from the last, so no later use of

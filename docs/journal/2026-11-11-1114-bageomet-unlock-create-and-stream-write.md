@@ -19,7 +19,7 @@
 
 - The SDK's `RWRETURN`, a `do`/`while (0)`, a `goto` to a shared return, and `while`, `for` or `switch` forms of the first
   test don't give the original's prologue with returns in place
-  (docs/symptoms/2026-11-11-1114-the-sdks-idioms-dont-move-the-sunk-pushes.md). An empty `if` with the return in the
+  (docs/decompiling.md (symptom 2026-11-11-1114, listed in docs/symptoms/README.md)). An empty `if` with the return in the
   `else` saves on entry but moves the return to the end, like the nesting.
 
 ## Left

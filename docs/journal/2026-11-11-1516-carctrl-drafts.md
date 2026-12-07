@@ -11,7 +11,7 @@ matches, so only x87 scheduling is left).
 
 **Learned:** re-trying Android's text pays even where a draft's comment says it was tried: the headers have moved since
 (437c20 went from 1300 differing bytes to a match). A match can need several drafts compiled above it, and only together
-(docs/symptoms/2026-11-11-1516-*). `GenerateOneRandomCar` went from 5725 to 3875 differing bytes by merging main alone.
+(the symptom of 2026-11-11-1516 (docs/symptoms/README.md) *). `GenerateOneRandomCar` went from 5725 to 3875 differing bytes by merging main alone.
 
 **Tools:** the helpers used are under the worktree's `build/c27/` (not committed): `vt.py` runs source variants of one
 draft (substitutions inside the function) with `/DNONMATCHING`; `probe.py` adds 0..N dummy valued locals; `cb.py` compiles

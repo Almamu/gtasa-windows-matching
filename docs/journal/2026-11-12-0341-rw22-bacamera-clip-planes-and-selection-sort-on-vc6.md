@@ -15,7 +15,7 @@
   Notes are on sa_modern#341.
 
 **Learned**
-- docs/symptoms/2026-11-12-0341-vc6-reaches-a-structures-arrays-through-locals-the-source-had.md
+- docs/decompiling.md (symptom 2026-11-12-0341, listed in docs/symptoms/README.md)
 
 **Left**
 - `CameraBuildPerspClipPlanes`: the operands of three dot-product terms (plane 0's x and z, one in plane 4) are

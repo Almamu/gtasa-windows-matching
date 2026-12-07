@@ -11,6 +11,6 @@
 - `GetFrameNodeName` matched once it returns from inside the `if`, where Android sets a local and returns it once; the
   local starts as `xor eax, eax` before the test, and the original tests first.
 - `NodeNamePluginAttach`'s references to the callbacks fail the name check (`went to pl253F2FE_getSize`) until the
-  callbacks are accepted and the build is run again, as in symptoms/2026-11-07-0009.
+  callbacks are accepted and the build is run again, as in the symptom of 2026-11-07-0009 (docs/symptoms/README.md) .
 
 **Next:** nothing in this file. `functions.csv` still has the six callbacks under `MemoryMgr.cpp`.

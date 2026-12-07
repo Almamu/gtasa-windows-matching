@@ -3,7 +3,7 @@
 **Done:**
 
 - `CConversationForPed::IsPlayerInPositionForConversation` (43ac40, #33): an `else` after the distance test's
-  `return false`, as in [the else symptom](../symptoms/2026-11-11-1230-an-else-after-the-first-return-keeps-its-copy-of-the-shared-return.md),
+  `return false`, as in [the else symptom](../symptoms/README.md),
   took it from 174 bytes to 41. The rest was the last two tests: the first `PedIsReadyForConversation` as an early
   `return false` (its failure jumps back to the group test's copy) and the second's result converted with
   `test al, al; setne al`, which only `? true : false` gave (FAKEMATCH sa_modern#1709; `(bool)`, `!= false`, `== true` and a

@@ -12,8 +12,8 @@
 **Learned**
 
 - The three stores were one cycle late because the store before the call shared the call's cycle; a pseudo-instruction
-  in that cycle moves the call and the stores with it (docs/symptoms/2026-11-13-0932-stores-after-a-call-*).
-- `is at both A and B` for a literal can be a constant of the file (docs/symptoms/2026-11-13-0932-a-constant-at-both-*).
+  in that cycle moves the call and the stores with it (the symptom of 2026-11-13-0932 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
+- `is at both A and B` for a literal can be a constant of the file (the symptom of 2026-11-13-0932 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 
 **Decided**
 
