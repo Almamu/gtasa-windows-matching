@@ -483,23 +483,7 @@ public:
     bool m_bCameraJustRestored;  // 0x1c
     bool m_bcutsceneFinished;  // 0x1d
     bool m_bCullZoneChecksOn;  // 0x1e: Init
-#ifdef NONMATCHING
-    // members only the CamControl draft uses: two more declarations here would move every file's numbers.
-    // PC-only, no Android counterparts: CamControl's first-person-on-foot flags (0x1f keeps the ped in MODE_1STPERSON
-    // until he moves or the input times out; 0x20 is set when he leaves it by targeting). TaskPlayer.cpp reads 0x20 as
-    // _pad1f[1], so the pad stays as the other side of a union
-    union
-    {
-        uint8 _pad1f[0x21 - 0x1f];
-        struct
-        {
-            bool field_1f;  // 0x1f
-            bool field_20;  // 0x20
-        };
-    };
-#else
     uint8 _pad1f[0x21 - 0x1f];  // 0x1f: not declared yet
-#endif
     bool m_bIdleOn;  // 0x21
     bool m_bInATunnelAndABigVehicle;  // 0x22
     bool m_bInitialNodeFound;  // 0x23: Init
