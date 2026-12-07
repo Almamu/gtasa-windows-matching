@@ -32,7 +32,7 @@ work: 6cf1a0 and 70e1c0 (zyqvolt, sa_modern#281 and sa_modern#300), 4e7990 and 4
 ## Learned
 
 - When loop pointer steps come out in another order at a loop's end, read their `sched node` lines: equal priorities
-  mean the block's own order decides, which statement order doesn't reach (docs/symptoms/2026-11-14-1035).
+  mean the block's own order decides, which statement order doesn't reach (the symptom of 2026-11-14-1035 (docs/symptoms/README.md) ).
 - DWARF lexical blocks can drop locals the draft carries (pGear, fLimit here) at no cost in code: check the locals list
   against the draft's declarations even when the draft's code is already right there.
 

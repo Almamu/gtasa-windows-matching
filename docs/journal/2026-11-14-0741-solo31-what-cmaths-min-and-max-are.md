@@ -11,7 +11,7 @@ almost all with the constant first.
 
 **Learned:**
 - The line table's columns say the original's body is `if (v1 < v2) return v1; else return v2;`, defined after the class
-  at Maths.h:213 and 221 (docs/symptoms/2026-11-14-0741-cmaths-min-*). That body explains the sa_modern#2396 shape. The return
+  at Maths.h:213 and 221 (the symptom of 2026-11-14-0741 (docs/decompiling.md; listed in docs/symptoms/README.md)*). That body explains the sa_modern#2396 shape. The return
   temporary keeps the result on the x87 stack to one store after the join, where the ternary makes a conditional store,
   or a store in each arm with `mov [x], imm`. With Android's text it matches PopCycle's and the occluder's sa_modern#2396 functions,
   the Timer draft, GenerateHeli but for `t`, and ProcessEntityCollision with Android's DotProduct order, and it brings 5f1fa0
@@ -19,7 +19,7 @@ almost all with the constant first.
 - It also makes five matched functions differ: 423000, 429a70, 6b1880, 6e6ef0 and 6f86a0, on operand and x87 order from
   the temporary's numbers. CastShadowEntityXY's draft gets worse (229 to 2547). Those functions' current forms are
   probably tuned to the ternary's numbering, like ProcessEntityCollision's swapped DotProduct.
-- The `if` and `else` each add a front-end symbol (docs/symptoms/2026-11-14-0741-an-if-*), which flips
+- The `if` and `else` each add a front-end symbol (the symptom of 2026-11-14-0741 (docs/decompiling.md; listed in docs/symptoms/README.md)*), which flips
   PlayLoadedDialogue (no pad) or LoadAndPlaySpeech, depending on the form, besides the Camera, Stats and PedGroup pads.
 - solo11's `MIN(300, x)` against `MIN(x, 300)`: the macro is a ternary and keeps the source's comparison. Under the if
   body the Timer draft matches with `MIN(300, x)` unchanged.

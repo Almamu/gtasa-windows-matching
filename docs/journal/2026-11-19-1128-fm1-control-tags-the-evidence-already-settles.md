@@ -6,7 +6,7 @@ change to the compact exe's bytes:
 - **sa_modern#2129** (`CCarCtrl::GenerateCarCreationCoors2`, 424210): the store before `CurrentNode = NewNode` is now a plain
   comment. libGTASA's rows allow either order (the store is 560, the copy has no row, 559 and 561-564 each leave a spare
   line; solo4), the DWARF has no location for either node (solo18), and only the store-first order gives the compact
-  exe's registers (1045 bytes otherwise, docs/symptoms/2026-11-13-0459). Nothing in the text is invented: it's the one
+  exe's registers (1045 bytes otherwise, the symptom of 2026-11-13-0459 (docs/symptoms/README.md) ). Nothing in the text is invented: it's the one
   order of two plain statements that the bytes allow, as zsrv's triage (class A) said.
 - **sa_modern#2758** (`CCarCtrl::PickNextNodeToChaseCar`, 426ef0): `ClosestCandidate.SetEmpty()` in the orientation arm is the
   original's statement, as cl 13 adds no store the source lacks (docs/decompiling.md, "Statements the asm shows"): the

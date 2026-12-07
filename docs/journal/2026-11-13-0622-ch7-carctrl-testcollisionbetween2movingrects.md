@@ -12,7 +12,7 @@
 - `CCarCtrl::PickNextNodeRandomly` (42de80) wasn't changed: it has no such load of `OldLane`, and I ran out of room
   before reading the rest of it.
 
-**Learned** (docs/symptoms/2026-11-13-0622-*): cl never drops a redundant store of a constant, so a store Android has
+**Learned** (the symptom of 2026-11-13-0622 (docs/symptoms/README.md) *): cl never drops a redundant store of a constant, so a store Android has
 in every arm and the original in some is a statement to remove, not a form to find.
 
 **Decided:** the missing stores aren't tagged: the binary has no instruction for them. `ReturnVal`'s placement is.

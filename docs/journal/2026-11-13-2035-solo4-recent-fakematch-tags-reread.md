@@ -24,7 +24,7 @@ gtasa-windows-matching#2, sa_modern#2018, sa_modern#2012, sa_modern#2145, sa_mod
 
 **Learned.** The named-local count of 2026-11-13-1448/-1609 moves inlines' reference temporaries (`$T`) only; the
 strength-reduced pointer temporaries (`tv`) that rank adds of two members of one array element don't move for unused
-locals of any type (docs/symptoms/2026-11-13-2035-*). Android's own `tools/lines.py` reads libGTASA.so's line table, which
+locals of any type (the symptom of 2026-11-13-2035 (docs/symptoms/README.md) *). Android's own `tools/lines.py` reads libGTASA.so's line table, which
 can answer "which statement came first" questions on PC tags when both statements leave rows; a register copy leaves none.
 
 **Next.** sa_modern#2038 and sa_modern#2206 want a statement-level source of the `tv` numbers; sa_modern#2129 has no further evidence to find.

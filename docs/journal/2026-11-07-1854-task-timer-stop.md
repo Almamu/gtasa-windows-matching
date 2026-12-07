@@ -5,7 +5,7 @@
 out-of-line copy at 62eba0 does. Nothing on `main` uses `Stop` or `GetTimeElapsed` yet, so nothing was accepted.
 
 **Learned:** `cl` reassociates `a - (b - c)` into `(a - b) + c` in every straight-line form tried (about 30, in
-`docs/symptoms/2026-11-07-1854-task-timer-stop-keeps-dur-minus-elapsed.md`), and a conditional return in the inlined
+`docs/decompiling.md (symptom 2026-11-07-1854, listed in docs/symptoms/README.md)`), and a conditional return in the inlined
 getter stops it even when the condition folds away. The original's out-of-line inline copies (62eb80, 62eba0, 62ebc0, in
 `TaskAttack.cpp`'s range) were what showed the getter's shape.
 

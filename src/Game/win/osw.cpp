@@ -2807,7 +2807,7 @@ void SetGamma(float fGamma) // real name unknown: named from what it does (PC on
 // `break` cases each returning DefWindowProcA: 1212-1258 bytes off from +5 (all ten `return 0`s, all but WM_CLOSE's,
 // only those after WM_CLOSE with or without WM_TIMER's), as the DefWindowProcA cases then get calls of their own.
 // (idajmp, 2026-11-14) The empty case's copy follows a jmp, so it merges into the first identical `xor eax, eax; jmp`
-// in the epilogue's jump list (docs/symptoms/2026-11-14-2316-*), and that list holds the returns in reverse source
+// in the epilogue's jump list (the symptom of 2026-11-14-2316 (docs/symptoms/README.md) *), and that list holds the returns in reverse source
 // order: WM_CLOSE's would have to be written after every other `return 0`, or be threaded there late. WM_CLOSE falling
 // into the empty case keeps one shared copy only while it stays after WM_CLOSE's body, but cl lays the 0x200 table's
 // dispatch right in front of it (0x20a's target), so it starts after a table jump and merges anyway (2 bytes, as do
@@ -2851,7 +2851,7 @@ void SetGamma(float fGamma) // real name unknown: named from what it does (PC on
 // constants counted in that block do reach these registers; two or three made variables don't. Not followed further.
 // (fm-2660, 2026-11-18) WM_DESTROY/WM_CLOSE, WM_KILLFOCUS and WM_SETFOCUS are the switch's last cases. WM_TIMER and 0x20a
 // share WM_CLOSE's `return 0`, and cross-jumping merges the empty case into the `return 0` written last in the source
-// (docs/symptoms/2026-11-14-2316-*), so WM_CLOSE's comes after every other one. The case bodies are laid out grouped by
+// (the symptom of 2026-11-14-2316 (docs/symptoms/README.md) *), so WM_CLOSE's comes after every other one. The case bodies are laid out grouped by
 // the jump table or compare that reaches them, in source order within each group: with WM_CLOSE last but the focus cases
 // in place, its body went after WM_SETFOCUS's (42 bytes), and the empty case's position doesn't matter.
 LRESULT CALLBACK MainWndProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
@@ -3227,7 +3227,7 @@ static BOOL InitApplication(HANDLE instance)
 // The title movies' skip test is written once per state (ch22): in it the original has `mov ecx, eax` ahead of `add
 // esp, 4` after the first GetPad(0), for NewState.CheckForInput(). The scheduler ties the two (priority 7168), so the
 // block's own order decides, and it has the copy first where two copies of a call were merged
-// (docs/symptoms/2026-11-13-1344-a-this-copy-*). Not moving it with one body: brackets round the call, the member or the
+// (the symptom of 2026-11-13-1344 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Not moving it with one body: brackets round the call, the member or the
 // whole operand, `(&...)->`, a cast to CControllerState *, an inline taking the pad, the pad or the state assigned to
 // a local inside the test, `== true`, `!= false`, GetJoyButtonJustDown() in brackets or `!= 0`, the `||` chain split
 // into an if/else if after its second or third test

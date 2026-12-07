@@ -41,7 +41,7 @@
 // Android's definitions in Android's order. The original's .bss (c03980-c09168) has the plain ones in that order, not
 // reversed, from m_scanCode to PC_PlantModelSlotTab, then the header constants and the constructed ones. The zero
 // initialisers stand for that: under /Yu, a zero-initialised global comes after the plain ones, in definition order
-// (docs/symptoms/2026-11-20-1342-*). Android's have none (K, gtasa-windows-matching#16).
+// (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *). Android's have none (K, gtasa-windows-matching#16).
 uint16 CPlantMgr::m_scanCode = 0;
 CRGBA CPlantMgr::m_AmbientColor(255, 255, 255, 255);
 CPlantLocTri *CPlantMgr::m_UnusedLocTriListHead = NULL;

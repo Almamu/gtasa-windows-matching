@@ -5,7 +5,7 @@ declarations: `CControllerConfigManager::GetControllerSettingTextKeyBoard` (52fe
 (5bd830) and `CShopping::LoadStats` (49b6a0). Windows are in declarations ahead of the function, measured with
 `try-func.py --flags /FI<N declarations>` (shift N + 1) and with N declarations inserted at a line of the file.
 
-**What decides each** (docs/symptoms/2026-11-14-1955-*):
+**What decides each** (the symptom of 2026-11-14-1955 (docs/symptoms/README.md) *):
 
 | function | deciding symbols | window before | after |
 |---|---|---|---|

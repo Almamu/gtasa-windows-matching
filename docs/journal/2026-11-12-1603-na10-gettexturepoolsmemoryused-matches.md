@@ -9,7 +9,7 @@ the counter gets the load's `ebx` and the total `edi`, as in the original.
 **Decided:** FAKEMATCH (sa_modern#2035). Reading the global three times, with the pointer ahead of the counter, is a statement
 order that only works one way; the original was probably a loop none of the forms tried reproduces.
 
-**Learned:** docs/symptoms/2026-11-12-1603. Where a value is shared by several locals, the order they're initialised
+**Learned:** the symptom of 2026-11-12-1603 (docs/symptoms/README.md) . Where a value is shared by several locals, the order they're initialised
 from it decides which one gets the load's register.
 
 **Picked (na10's six, by measuring every draft in Core, Weapons, Effects, Animation, ModelInfo, RwStuff, win, Text,

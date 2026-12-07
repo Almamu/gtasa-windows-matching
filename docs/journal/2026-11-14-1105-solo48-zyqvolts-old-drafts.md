@@ -5,7 +5,7 @@
 - **4e3a00 `CAEPedSpeechAudioEntity::SetUpConversation`** (16 -> match): the six ped-type ternaries are
   `if (CPedType::IsFemaleType(ped->GetPedType()))` with a store in each arm. The line table's columns (the select at
   the `if`'s condition, the load 23 characters in) give the text; r15c gives the original's rows for it
-  ([11-14-1105](../symptoms/2026-11-14-1105-a-ternary-on-an-or-is-stored-early-where-a-tested-bool-keeps-the-jmp.md)).
+  ([11-14-1105](../symptoms/README.md)).
 - **4e7990 `GetMovieMedia`** (1, unchanged): PC only, no DWARF. In scratch compiles a short constant reaches
   `mov eax, imm` only through a register variable. Note added.
 - **4e2ee0 `CAEPedAudioEntity::Service`** (5, unchanged): the bike clamp's code is the threaded shape, unlike the other

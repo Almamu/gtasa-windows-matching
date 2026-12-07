@@ -622,7 +622,7 @@ void CAnimManager::LoadAnimFile(RwStream *pStream, bool bLoadCompressed,
                 // an if/else, not SetCompressed(iFlags & ...): libGTASA tests iFlags at 1112 (`if(` columns) and its one
                 // merged inlined SetCompressed has call line 1118, the else arm's. In a function with EH, cl 13 keeps the
                 // bool argument of an inline as a `$T` byte range, which the colourer puts in al; the folded if/else has
-                // none, and the flag takes the scratch rotation's cl (docs/symptoms/2026-11-15-0704-*)
+                // none, and the flag takes the scratch rotation's cl (the symptom of 2026-11-15-0704 (docs/symptoms/README.md) *)
                 if (iFlags & CANIMBLEN_FLAG_COMPRESSED)
                     pAnim->SetCompressed(true);
                 else

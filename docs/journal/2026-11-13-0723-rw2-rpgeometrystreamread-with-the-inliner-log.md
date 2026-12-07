@@ -17,7 +17,7 @@ Claimed `RpGeometryStreamRead` (74d190) on sa_modern#338.
 
 **Learned**
 - A middle function's size moves the point where its own callee stops being expanded, in both directions: at 70 and
-  68 the last copies have room again, as fewer are left to share the budget (docs/symptoms/2026-11-13-0723-*).
+  68 the last copies have room again, as fewer are left to share the budget (the symptom of 2026-11-13-0723 (docs/symptoms/README.md) *).
 
 **Next**
 - `RpGeometryCreate` (74ca90) is unchanged by this (it doesn't differ in inlining).

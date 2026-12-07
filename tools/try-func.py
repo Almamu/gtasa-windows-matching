@@ -16,7 +16,7 @@ usage: try-func.py SOURCE                                  every function the ma
        --keep DIR             also copy the objects it compiled (and --frame's listing) to DIR
 
 Each run compiles into a folder of its own under build/tmp, removed when it ends, so runs on one source at once can't
-read each other's objects: build/src is only ever build.py's (docs/symptoms/2026-11-15-0251-*).
+read each other's objects: build/src is only ever build.py's (the symptom of 2026-11-15-0251 (docs/symptoms/README.md) *).
 
 SOURCE can be a .asm file, for a function that was assembly in the original (docs/decompiling.md, hand-written
 assembly): it's assembled as the build does, and compared as cl's code is.

@@ -10,7 +10,7 @@ Camera.obj the copy, which matches:
 - 5099b0 `CRenderer::GetLodDistanceScale` (new in Renderer.h, Android's): `CCamera::Process`.
 - 5099e0 `CPostEffects::SpeedFXDisableForThisFrame` (new in PostEffects.h, Android's): `CCam::Process`.
 - 50e400 `CSimpleTransform::GetUp` (new in Placeable.h, Android's): `CPlaceable::GetUp` returns `m_transform.GetUp()`
-  ([symptom](../symptoms/2026-11-14-0323-a-copy-just-before-an-inlines-copy-is-its-callee.md)).
+  ([symptom](../symptoms/README.md)).
 
 None of these is a FAKEMATCH: each is Android's text. The copies were accepted against a matching build of main made
 before the changes, and each compared `matches`.

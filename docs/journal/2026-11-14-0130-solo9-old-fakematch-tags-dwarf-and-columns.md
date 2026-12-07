@@ -22,7 +22,7 @@ columns by compiling candidate lines with r15c clang.
 | sa_modern#1082, sa_modern#798 | | Looked at, nothing new found. |
 
 **Learned.** Two symptom files: the DWARF lists the locals and inlined calls Android dropped
-(docs/symptoms/2026-11-14-0129-*), and a row's columns give an expression's shape when candidates are compiled with r15c
+(the symptom of 2026-11-14-0129 (docs/symptoms/README.md) *), and a row's columns give an expression's shape when candidates are compiled with r15c
 clang (2026-11-14-0130-*). Under r15c, a call's row is at its callee's first column, an argument's copy at the argument's
 first column, and a conversion at its operand's.
 

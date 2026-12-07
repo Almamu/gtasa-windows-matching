@@ -9,7 +9,7 @@
 
 **Learned**
 - A bool inline's body form decides both how its callers use the result and how much it weighs in cl's inliner
-  (docs/symptoms/2026-11-11-2347, updated): the ternary keeps the call sites that fold it into a `?:` and inlines Fire's.
+  (the symptom of 2026-11-11-2347 (docs/symptoms/README.md) , updated): the ternary keeps the call sites that fold it into a `?:` and inlines Fire's.
 
 **Left**
 - sa_modern#544 and sa_modern#1793 still need their locals: no body form fixes them without breaking the ternaries in

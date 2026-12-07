@@ -11,7 +11,7 @@
 **Learned**
 - VC6's inline choice is on the source-level size of the callee, a few statements either way, and it has no `/d2inlS` or
   `/d2inlT` to measure with: padding the body with repeated stores does
-  ([symptom](../symptoms/2026-11-12-0018-vc6-inlines-a-helper-whose-body-is-a-few-statements-smaller.md)).
+  ([symptom](../symptoms/README.md)).
 - VC6 inlines functions and statics defined after their caller, so definition order didn't explain either helper.
 - The SDK's `rpworld.lib` and `rwcore.lib` members can be pulled out by their long names with a few lines of Python (the
   `ar` here doesn't take the `C:/daily/...` paths); their call relocations show which helpers are called out of line.

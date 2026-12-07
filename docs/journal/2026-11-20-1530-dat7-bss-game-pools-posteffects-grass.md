@@ -10,7 +10,7 @@ left by pchplace and datall: Game.cpp's `currArea`, Pools.cpp's header inlines, 
 | PC_GrassRenderer.cpp | c02db8-c03980 | Android's `m_vecCameraPos` defined; three reordered |
 | PostEffects.cpp | c3f860-c4031c | Android's members defined, in Android's order, `= 0` on the run after `ms_imf` |
 
-**How:** this is the rule of [2026-11-20-1342](../symptoms/2026-11-20-1342-under-the-precompiled-header-zero-initialised-globals-follow-the-plain-ones-in-definition-order.md).
+**How:** this is the rule of [2026-11-20-1342](../symptoms/README.md).
 Under `/Yu`, a global with a zero initialiser comes after the plain globals, in definition order. A header inline that
 reads it then doesn't put it last. So the sa_modern#3382 blocker goes away without putting Entity.h or Pools.h in the
 precompiled header:

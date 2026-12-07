@@ -6,7 +6,7 @@
   corona's `push 1` as the original does (17 -> 7 bytes). Four unused locals (FAKEMATCH sa_modern#2099) fix the tree distance's
   x-product factor order. Any 4 or 7 work.
 - 6f7900 `CTrain::DoTrainGenerationAndRemoval` MATCHES with 22 unused locals (FAKEMATCH sa_modern#2101). Any count from 20 to 24
-  works. It's the count family na9 found (docs/symptoms/2026-11-12-1609). Earlier probe sweeps stopped below 20.
+  works. It's the count family na9 found (the symptom of 2026-11-12-1609 (docs/symptoms/README.md) ). Earlier probe sweeps stopped below 20.
 - 5e2530 `CPed::ProcessEntityCollision` 48 -> 41 bytes, all stack slots now. The xor cl/dl swap needed the flags'
   declaration order and their `&&` order changed together (symptom 0111). vecLandSpeed declared and then assigned
   fixes the 2D magnitude's order.

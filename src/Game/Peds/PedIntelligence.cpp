@@ -1264,7 +1264,7 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
 // jump a block that reaches the shared end, so esi/edi are pushed on entry; also as the first label), which this draft
 // now has (42 -> 39 masked without the keyword; `default: break;`, `default: return false;`, `bool bAdded;` +
 // `bAdded = false;`, an int bAdded don't). So the one gap is the inline verdict at BadlyLit's site.
-// (solo51, 2026-11-14) The same with C2's estimator and formulas (docs/symptoms/2026-11-14-1115-*, 1116): the switch's
+// (solo51, 2026-11-14) The same with C2's estimator and formulas (the symptom of 2026-11-14-1115 (docs/symptoms/README.md) *, 1116): the switch's
 // range test halves the top, its six targets (the default's end included) take a sixth each, and the light test and
 // its else-if halve that twice, so BadlyLit's site is at 1/2 * 1/6 * 1/2 * 1/2 = 0.021, and (6c + c/f) / 7 = 385
 // for c = 50, as logged. Inlining needs under 74: f over 0.229 with c = 50, more than any block under a test in a

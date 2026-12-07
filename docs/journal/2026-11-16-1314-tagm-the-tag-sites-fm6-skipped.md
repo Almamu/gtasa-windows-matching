@@ -35,5 +35,5 @@ stand), Pad.cpp's 53fa70 (PC only). replay.cpp has no CReplay in libGTASA. osw.c
 pools, the D3D9 RW driver, skin2 and d3d9raster.c are PC only. libGTASA has no CHud::DrawPlayerInfo. Every site and
 verdict: nearmiss/tagm.txt.
 
-**Learned:** see docs/symptoms/2026-11-16-1314. A pad's count can come from a DWARF local with no location, so list
+**Learned:** see the symptom of 2026-11-16-1314 (docs/symptoms/README.md) . A pad's count can come from a DWARF local with no location, so list
 those (references included) before accepting one. Getters after the order-sensitive statement are free.

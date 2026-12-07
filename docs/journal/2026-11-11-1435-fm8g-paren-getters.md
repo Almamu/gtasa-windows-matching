@@ -5,7 +5,7 @@ their quotient in parentheses, so Android's calls match in `CVehicleRecording::I
 `CBike::ProcessRiderAnims` (sa_modern#1136) and `CCamera::ProcessFade` and `ProcessMusicFade` (sa_modern#1173).
 
 **Learned:** cl keeps an inline's return parentheses when it substitutes the body, so the caller's product isn't
-reassociated through them: docs/symptoms/2026-11-11-1435-a-getter-whose-return-is-in-parentheses-isnt-reassociated.md.
+reassociated through them: docs/decompiling.md (symptom 2026-11-11-1435, listed in docs/symptoms/README.md).
 None of the 23 other users of the Timer.h getters moved.
 
 **Tried and left:** sa_modern#1143 (`(ScaleY * 32.0f) * 0.5f` matches too, but it's parentheses for parentheses), sa_modern#1622 and

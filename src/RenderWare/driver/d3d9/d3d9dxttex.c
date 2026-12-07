@@ -178,7 +178,7 @@ GetColorBlockColors(const DXTColBlock *pBlock, Color8888 *col_0, Color8888 *col_
    three-colour one with transparency: the original stores col_3 as four zero bytes where DXT3's is 00 ff ff 00, and
    tests the colours once, which VC6 gives from the returned constant on each path. The bytes show a call: VC6 refers
    to an inlined call's arguments right to left, so col_3 is referred to before col_2 and wins their tie for ebx
-   (docs/symptoms/2026-11-24-1430); written out in the caller with a flag set in each arm, the two swap registers and
+   (the symptom of 2026-11-24-1430 (docs/symptoms/README.md) ); written out in the caller with a flag set in each arm, the two swap registers and
    10 lines are off (solo97, fmc, fmd). Real name unknown: named after GetColorBlockColors, as DXT1's own copy (was
    sub_81e720_inline, then `static __inline`, FAKEMATCH sa_modern#2547). A plain static is enough: a static referred to once is
    always offered to VC6's inliner, whatever its size, and DXT1's budget expands it (vch, 2026-11-25) */

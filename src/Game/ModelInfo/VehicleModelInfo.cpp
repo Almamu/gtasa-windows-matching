@@ -36,7 +36,7 @@ int8 CVehicleModelInfo::ms_compsToUse[2] = {-2, -2};
 // the statics VehicleModelInfo.h's bodies touch first, in the reverse of that order (ms_compsUsed, ms_pRemapTexture,
 // ms_vehicleColourTable, m_pInfoPool), then the run from gbUseCarColTex (b4e684) to initialised (b4e6bc) in definition
 // order, then the header constants and ms_linkedUpgrades. That run's zero initialisers stand for that: under /Yu, a
-// zero-initialised global comes after the plain ones, in definition order (docs/symptoms/2026-11-20-1342-*). Android's
+// zero-initialised global comes after the plain ones, in definition order (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *). Android's
 // have none (K, gtasa-windows-matching#16).
 bool gbUseCarColTex = false;
 
@@ -727,7 +727,7 @@ void CVehicleModelInfo::SetClump(RpClump *pClump)
 // GetFrameFromId is called from two ifs, where Android has one test (and RpClumpGetFrame in each of
 // its arms, which gives the count too, but the two copies get different scratch registers and don't merge: 212
 // bytes). The frame is packed before cross-jumping, so the second arm's store is the fifth reference, and the two calls
-// are merged into the one at 4c96b5 (docs/symptoms/2026-11-13-0710-code-cl-merges-*). The split isn't decided: bike
+// are merged into the one at 4c96b5 (the symptom of 2026-11-13-0710 (docs/decompiling.md; listed in docs/symptoms/README.md)*). The split isn't decided: bike
 // alone and then the other two, or three arms, match too; `< boat` first is 5 bytes off.
 RwObject *CVehicleModelInfo::CreateInstance()
 {

@@ -81,7 +81,7 @@ What's in the unclaimed 188:
   **131 own functions** in 16 objects: TaskGoTo 44, PedIntelligence 17, TaskGangs 12, World 11, TaskThreatResponse 7,
   taskallocator 6 and others. It's trial A of aeh's journal, now explained. Since sa_modern#4288 the audio headers are the unit's
   own IL ahead of Placeable.h (through Physical.h). With them after it, CPlaceable::GetPosition calls the precompiled
-  GetTranslate before the unit has enough IL of its own, and every caller waits (docs/symptoms/2026-11-24-0211-*).
+  GetTranslate before the unit has enough IL of its own, and every caller waits (the symptom of 2026-11-24-0211 (docs/symptoms/README.md) *).
   That's a precompiled-header question too.
 - Events 10: Events.h's tail readers (TaskGoTo.h, TaskCollisionResponse.h, PedGroup.h, EventHandler.h). It's next to
   ehs2's and hdm's files.

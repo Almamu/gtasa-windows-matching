@@ -2,7 +2,7 @@
 
 **Done:** `config/matched` rows can name a dynamic initialiser by the global it's for, `_$E[<decorated global>]`, and
 the function it hands `atexit` by `_$Ed[<decorated global>]`, in place of `cl`'s `_$E<n>`, which counts every initialiser
-in the file and so changes when a header gains one (`docs/symptoms/2026-11-08-2343-static-initialisers-feasibility.md`).
+in the file and so changes when a header gains one (`docs/decompiling.md (symptom 2026-11-08-2343, listed in docs/symptoms/README.md)`).
 `coff.Object` works the keys out from each object, `functions()` has them next to the numbered names, so `build.py` and
 `try-func.py` (`--all`, `--nonmatching`) resolve them with no other change, and `local_name` gives an `atexit` function's
 `__local_` alias by its key. `try-func --accept` writes the key. sa_modern#1172's five rows (TimeCycle.cpp's three, Events.cpp's

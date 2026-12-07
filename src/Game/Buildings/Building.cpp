@@ -5,7 +5,7 @@
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (848f10-848fb0, sa_modern#383)
 #include "../Vehicles/handlingMgr.h"
 // The original's first object to read LOCALE.H, which at /J defines the inline __dummy and emits it in every C++ file
-// that includes it, used or not: Building.cpp's comes first, at 403de0 (docs/symptoms/2026-11-12-2252-*). It came in
+// that includes it, used or not: Building.cpp's comes first, at 403de0 (the symptom of 2026-11-12-2252 (docs/symptoms/README.md) *). It came in
 // by a C++ header: the original's first object to ask for a default library asked for libcpmt before LIBCMT (a C++
 // header's #pragma comment(lib), which cl writes ahead of /MT's), as the exe has LIBCPMT's operator new[] and new
 // (newaop.obj and newop.obj, at 821195) where LIBCMT's would be, and Building.obj is that first object (sa_modern#3752).

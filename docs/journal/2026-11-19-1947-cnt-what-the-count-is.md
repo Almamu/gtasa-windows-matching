@@ -1,7 +1,7 @@
 # 2026-11-19: cnt, what the count-fragile functions' count is, and a tool that maps their windows
 
 **Done:**
-- docs/symptoms/2026-11-19-1947-* says what the number is. It's C1XX's per-unit symbol serial, and the symptom has
+- the symptom of 2026-11-19-1947 (docs/symptoms/README.md) * says what the number is. It's C1XX's per-unit symbol serial, and the symptom has
   each construct's cost. It shows that a precompiled header keeps the numbering, and that libGTASA's compile units can't
   give the original's headers.
 - docs/decompiling.md's count-fragile section has a bullet on it. Its list now names 51b850 and the audio units' three

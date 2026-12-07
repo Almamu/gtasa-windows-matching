@@ -10,7 +10,7 @@ sa_modern#868, sa_modern#1058, sa_modern#614). Closed six:
 - sa_modern#719 (WindowRespondsToExplosion 71c1a0): the copy of Diff is made ahead of the magnitude and the branch; written
   inside the branch, cl leaves it there (68 bytes off), so the second vector is the original's.
 - sa_modern#851 (FindPositionOnTrackFromCoors 6f6cc0): only `^` gives `xor dl, al`
-  ([symptom](../symptoms/2026-11-13-0042-xor-of-two-bools-is-a-caret-in-the-source.md)).
+  ([symptom](../symptoms/README.md)).
 - sa_modern#532 (StopCutsceneTrack 4dbe80, Service 4dbfb0): in a scratch unit, every switch over the three stream states compares
   in value order (-7, -6, -2) whatever its case order, default or type, and one over 0..3 is a range check; only the if
   chains give the original's compares (symptoms 2026-11-08-1940, 2026-11-09-1934).

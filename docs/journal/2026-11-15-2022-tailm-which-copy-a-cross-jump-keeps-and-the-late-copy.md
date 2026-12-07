@@ -6,7 +6,7 @@ compared the merges, the late pass's `copy` lines and the final code. The IDA re
 first disassembly call: the classifier gave no verdict, which counts as refused. The pass order therefore comes from
 sa_modern#2602's earlier reading and from the logs.
 
-**Learned:** see docs/symptoms/2026-11-15-2022-*.
+**Learned:** see the symptom of 2026-11-15-2022 (docs/symptoms/README.md) *.
 - `merge sunk` keeps the copy that falls into the label, which is the last in layout.
 - `merge tail` keeps the jump attached last, which for plain returns and breaks is the last in source, whatever the
   layout. A compare-chain switch written 1, 2, 3 or 3, 2, 1 keeps case 3's copy or case 1's.

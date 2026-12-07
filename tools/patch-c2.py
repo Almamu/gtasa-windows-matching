@@ -43,7 +43,7 @@ args" line what the first packing came to, a "frame again" line when it starts a
 "frame packed" line each slot as packed when the slots are sorted afterwards, and a "frame slot" line each slot with
 its offset and the variables sharing it. Before the "frame" line, with exception handling, a "frame alias" line for
 each alias symbol of a call whose own list has __$EHRec$, with how many calls have it and its variables, a group's in
-brackets, each with its id (docs/symptoms/2026-11-14-0515: the one on most calls keeps its locals live throughout).
+brackets, each with its id (the symptom of 2026-11-14-0515 (docs/symptoms/README.md) : the one on most calls keeps its locals live throughout).
 
 In a fifth (.c2frq), the blocks' frequencies the inliner weighs a call by (docs/decompiling.md#cl-13s-inliner-weights):
 a "freq" line names each function the inliner looks for calls in (an expanded callee's copy too), and a "freq block"
@@ -2347,7 +2347,7 @@ FRAME_COUNT = 0x108951f8    # +0Ch its references, +10h its offset, +14h its ali
 # last to the first, and at a call (10777fc5) takes as used every variable of each kind 0Ch operand's alias symbol: the
 # symbol's number (+18h) indexes ALIAS_TABLE, a list of nodes (+0 the next, +4 a variable), and a variable of kind 0Ch
 # there is a group with a list of its own at +34h. With exception handling every call has one whose own list has
-# __$EHRec$, the base group and the head of the scope groups (docs/symptoms/2026-11-14-0515).
+# __$EHRec$, the base group and the head of the scope groups (the symptom of 2026-11-14-0515 (docs/symptoms/README.md) ).
 ALIAS_WALK_CALL = 0x1075beca    # the call of the liveness walk, one stack argument: the function
 ALIAS_WALK = 0x107778c7
 ALIAS_INSTRUCTION = 0x10777a39  # mov edx, [esp+14h]; test byte ptr [edx+9], 1: the walk's next instruction
@@ -2777,7 +2777,7 @@ def build_frame(va):
     c.raw(0x8b, 0x74, 0x24, 0x1c)               # mov esi, [esp+1Ch]
     c.jmp(FRAME_SLOT_BACK)
 
-    # The EH alias (docs/symptoms/2026-11-14-0515): the alias symbols, of a call's kind 0Ch operands, whose own list
+    # The EH alias (the symptom of 2026-11-14-0515 (docs/symptoms/README.md) ): the alias symbols, of a call's kind 0Ch operands, whose own list
     # has __$EHRec$, each with how many calls refer to it, collected while the liveness walk goes by the calls and
     # printed as "frame alias" lines once it's done
     while c.here() & 3:

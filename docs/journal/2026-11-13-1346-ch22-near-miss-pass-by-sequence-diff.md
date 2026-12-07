@@ -59,10 +59,10 @@ Two matched:
 **Learned.**
 
 - The order of two reloads at a latch follows the live ranges' ids, and what the function does ahead of a variable's
-  first assignment moves an id without moving a priority (docs/symptoms/2026-11-13-1338-two-reloads-*). The lever
+  first assignment moves an id without moving a priority (the symptom of 2026-11-13-1338 (docs/decompiling.md; listed in docs/symptoms/README.md)*). The lever
   that found it: leave the variable uninitialised, and see whether the difference flips.
 - `call; mov ecx, eax; add esp, n` for the usual `call; add esp, n; mov ecx, eax` is the block's own order, and the
-  block has it where two copies of the call were merged (docs/symptoms/2026-11-13-1344-a-this-copy-*). Found by
+  block has it where two copies of the call were merged (the symptom of 2026-11-13-1344 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Found by
   scanning the built exe for the byte pattern and reading the source of the matched functions that have it. No other
   game draft has that sign.
 - `sub_45d060` (2 instructions): there's no Android text (replay.cpp isn't in it), and the notes of five passes cover

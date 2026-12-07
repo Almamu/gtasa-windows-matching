@@ -5,7 +5,7 @@ original's code reads (the node tests' arm order, the front loop's `||` order, t
 static-frame limits' arm order, `MAX(0.01f, step)`): an aligned diff of 87 lines is 23, with the original's instruction
 count and one byte more.
 
-**Learned.** docs/symptoms/2026-11-13-0638-*. What's left is in the draft's comment: an `xor edx, edx` ahead of the rear
+**Learned.** the symptom of 2026-11-13-0638 (docs/symptoms/README.md) *. What's left is in the draft's comment: an `xor edx, edx` ahead of the rear
 loop's first load of CurrentNode that the original doesn't have, the rear point's sums' term order, one load's place,
 and two x terms. Probes of valued locals move the sums but no count from 1 to 33 gives them all.
 

@@ -51,7 +51,7 @@ with evidence, landed only where it keeps the bytes and adds no other invented f
 
 ## Learned
 
-- [11-23-1130](../symptoms/2026-11-23-1130-an-accessor-whose-only-instruction-clang-reuses-leaves-no-inlined-record-so-its-absence-doesnt-rule-the-call-out.md):
+- [11-23-1130](../symptoms/README.md):
   a missing inlined record doesn't rule out an accessor whose only instruction clang reuses. Diff the two forms' r15c
   objects before calling such a call contradicted.
 - An include of a header that's already included, and a forward declaration of a class that's already declared, cost

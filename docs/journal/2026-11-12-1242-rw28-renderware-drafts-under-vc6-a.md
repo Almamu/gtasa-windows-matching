@@ -8,7 +8,7 @@
   was what rw26 and the earlier notes saw as "a zero register VC6 keeps that the original doesn't".
 
 **Learned**
-- docs/symptoms/2026-11-12-1242-vc6-an-append-at-the-search-index-and-a-null-declared-first.md
+- docs/decompiling.md (symptom 2026-11-12-1242, listed in docs/symptoms/README.md)
 
 **Next**
 - The other drafts in these directories, looking for source-level forms (statement shapes) rather than

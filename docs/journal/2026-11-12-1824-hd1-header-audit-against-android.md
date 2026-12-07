@@ -37,7 +37,7 @@ the instructions. 63 were tested.
 | `CPedGroups::ms_activeGroups`, PedGroup.h:353 (at 4232c9e1c) | `bool8` | `bool` | none |
 
 The return and static types are in the decorated names, so the rows in `config/matched/` and `config/aliases/` were
-renamed with them (docs/symptoms/2026-11-12-1824).
+renamed with them (the symptom of 2026-11-12-1824 (docs/symptoms/README.md) ).
 
 **Reverted, as each breaks matched functions** (the functions it broke in brackets). PC's form is what the asm shows in
 every one: these are where Android's form differs from this binary's, for the maintainer to judge as Android issues.

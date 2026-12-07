@@ -15,4 +15,4 @@
 
 ## Learned
 
-- docs/symptoms/2026-11-11-2331-a-workaround-that-waited-on-a-header-can-go-once-the-header-has-it.md.
+- docs/decompiling.md (symptom 2026-11-11-2331, listed in docs/symptoms/README.md).

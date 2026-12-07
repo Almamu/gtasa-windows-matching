@@ -9,7 +9,7 @@
 // (definition order fitted to the original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, sa_modern#3750). The
 // original's copy (574340) comes out among Frontend.obj's held functions, after SmallMessageScreen, so in Frontend.cpp
 // its body sat below the precompiled CTimer::GetCurrentTimeInPauseMode (`.pch` 0xc02,
-// docs/symptoms/2026-11-25-1428-*). After controllerconfig.h it was at 0x1214, in place. Frontend_PC.cpp, whose
+// the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). After controllerconfig.h it was at 0x1214, in place. Frontend_PC.cpp, whose
 // GETTIMEINMILLISECONDS callers the original has in place, reads Pad.h, a header it uses, first for that (sa_modern#3751 fea);
 // Radar.cpp is built under the empty .pch (EMPTY_PCH_UNITS, rdx), where nothing holds them
 inline UInt32 GETTIMEINMILLISECONDS()

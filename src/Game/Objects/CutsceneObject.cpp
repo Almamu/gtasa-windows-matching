@@ -94,7 +94,7 @@ void CCutsceneObject::SetModelIndex(uint32 index)
 // operator= (`push eax`), where the original loads the temporary's address again (`lea`): the original's are implicit
 // conversions through matrix.h's `CMatrix(RwMatrix *, bool = false)`, whose temporaries cl pushes with `lea`, and the
 // first one's destructor runs before SetWasPostponed(false), at the end of its statement
-// (docs/symptoms/2026-11-14-0158-an-implicit-conversions-temporary-is-pushed-with-lea.md). Named locals did the same,
+// (docs/decompiling.md (symptom 2026-11-14-0158, listed in docs/symptoms/README.md)). Named locals did the same,
 // the first only in a block of its own.
 void CCutsceneObject::ProcessControl()
 {

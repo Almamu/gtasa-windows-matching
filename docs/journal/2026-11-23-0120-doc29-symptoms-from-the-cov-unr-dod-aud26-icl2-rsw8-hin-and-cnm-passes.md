@@ -10,19 +10,19 @@ have 10 and 2 dual functions.
 
 New files:
 
-- tools: [tyc's line-diff tables held no header inlines](../symptoms/2026-11-23-0047-tycs-line-diff-tables-held-no-header-inlines-and-an-inline-only-function-is-compared-by-the-column-shapes-of-each-inlined-instances-own-lines.md)
+- tools: [tyc's line-diff tables held no header inlines](../symptoms/README.md)
   covers cov's kit, the classes of missing functions, and how inline-only functions are compared by column shapes.
-- loops: [a loop bound's column gives its length, not its name](../symptoms/2026-11-23-0047-a-loop-bounds-column-gives-its-length-not-its-name-so-pin-the-headers-spacing-from-the-less-than-row-first.md)
+- loops: [a loop bound's column gives its length, not its name](../symptoms/README.md)
   has unr's `<`-row spacing rule and cnm's PI, NUM_BIG_MESSAGE_ROWS and its lead lists.
-- tools: [try-func --all's VC10 side compiles without the PCH](../symptoms/2026-11-23-0047-try-func-alls-vc10-side-compiles-without-the-precompiled-header-so-a-header-must-declare-every-parameter-type-it-uses-itself.md)
+- tools: [try-func --all's VC10 side compiles without the PCH](../symptoms/README.md)
   is dod's garages.h `CPtrList` case.
-- floats: [cl 13 folds `x * PI / 180.0f`](../symptoms/2026-11-23-0047-cl-13-folds-x-times-pi-over-180-into-one-multiply-so-the-folded-spelling-is-never-pc-evidence-and-libgtasas-columns-decide.md)
+- floats: [cl 13 folds `x * PI / 180.0f`](../symptoms/README.md)
   is rsw8's DEGTORAD, with the bracket and rounding caveats of 11-13-2310 and 11-21-0355.
-- flow: [an inlined call on its if's row was a one-line if](../symptoms/2026-11-23-0047-an-inlined-call-whose-call-line-is-its-ifs-row-line-was-a-one-line-if.md)
+- flow: [an inlined call on its if's row was a one-line if](../symptoms/README.md)
   is icl2's anchor rule, with the 28 sites.
-- order: [cl 13's same bytes for for/while heads and swapped setters](../symptoms/2026-11-23-0047-cl-13-gives-the-same-bytes-for-a-for-or-a-while-loop-head-and-for-swapped-independent-inline-setters-but-not-two-stores-to-one-object-or-swapped-and-operands.md)
+- order: [cl 13's same bytes for for/while heads and swapped setters](../symptoms/README.md)
   covers icl2's equivalences and its two exceptions (the RV notes).
-- tools: [a pure definition move leaves line-diff unchanged](../symptoms/2026-11-23-0047-a-pure-definition-move-leaves-line-diffs-results-unchanged-so-check-a-move-by-its-line-multiset-and-blank-separated-chunks.md)
+- tools: [a pure definition move leaves line-diff unchanged](../symptoms/README.md)
   is rsw8's check of sa_modern#3840.
 
 Extended rather than duplicated:

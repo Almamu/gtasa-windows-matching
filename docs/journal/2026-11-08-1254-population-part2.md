@@ -20,7 +20,7 @@ commutative x87 load order; `ChooseCivilianOccupation` (its `-1`/`7` return goes
   `<= 4`, `> 1`), cheat tests before ped-type tests, case blocks in the original's order (the cop types in `AddPedInCar`).
 - `CAnimManager::ms_numAnimAssocDefinitions`'s bss label was `_animationStyleCount`, which the overlays' code uses as a
   global of its own: it got a second label with the Itanium name, and AnimManager.csv's alias points at it.
-- Three symptoms (`docs/symptoms/2026-11-08-1254-*`): a default in an `else` sharing the final `ret`, an inline's if chain
+- Three symptoms (`the symptom of 2026-11-08-1254 (docs/symptoms/README.md) *`): a default in an `else` sharing the final `ret`, an inline's if chain
   that also fixes its inlined callers, a retry loop with its count tested first.
 
 **Decided:** `CCamera::IsSphereVisible(const CVector &, float)` stays declared only: Camera.h is contested and many matched

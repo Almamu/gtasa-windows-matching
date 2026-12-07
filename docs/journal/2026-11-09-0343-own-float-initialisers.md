@@ -11,7 +11,7 @@ as `unk_c1cb54`), which now includes `handlingMgr.h`. Each unit was placed by it
 result in the unit's `config/aliases`, and the unit's header block right before it.
 
 **Learned:** cl folds an integer global into a reciprocal only in the first initialiser that divides by it
-(docs/symptoms/2026-11-09-0343-the-first-initialiser-dividing-by-a-global-folds-it.md). The new initialisers moved two
+(docs/decompiling.md (symptom 2026-11-09-0343, listed in docs/symptoms/README.md)). The new initialisers moved two
 guard words (TaskGoTo's `ControlSubTask` `$S13` to `$S15`, Shadows' `CastShadowEntityXY` `$S21` to `$S23`), re-pointed
 with guards2.py.
 

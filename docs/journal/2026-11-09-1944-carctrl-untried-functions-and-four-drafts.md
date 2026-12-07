@@ -7,10 +7,10 @@
 - **Left in asm:** `dummy_421120`, which is `IncreaseNumTimesUsed`'s copy. Only the draft calls it, so the matching build never emits it.
 
 **Learned:**
-- **The x-term swap.** It follows the count of valued locals. For 422620 and 42f3c0 it took exactly two more: probes with `int ddN = 0; ddN++;` showed that +2 or +6 match. Both are FAKEMATCH sa_modern#1328. See `docs/symptoms/2026-11-09-1505-*`.
-- **Case order.** Writing a switch's cases in the order the jump table lays out their bodies keeps identical bodies apart (436a90). See `docs/symptoms/2026-11-08-1213-identical-case-bodies-*`.
-- **Inline weights.** A `while (true) { if (..) break; }` link search changes the inlining of everything after it. See `docs/symptoms/2026-11-09-1834-*`.
-- **Branch merging.** A store shared by every branch and placed last lets the branches merge into the else. See `docs/symptoms/2026-11-09-1903-*`.
+- **The x-term swap.** It follows the count of valued locals. For 422620 and 42f3c0 it took exactly two more: probes with `int ddN = 0; ddN++;` showed that +2 or +6 match. Both are FAKEMATCH sa_modern#1328. See `the symptom of 2026-11-09-1505 (docs/symptoms/README.md) *`.
+- **Case order.** Writing a switch's cases in the order the jump table lays out their bodies keeps identical bodies apart (436a90). See `the symptom of 2026-11-08-1213 (docs/decompiling.md; listed in docs/symptoms/README.md)*`.
+- **Inline weights.** A `while (true) { if (..) break; }` link search changes the inlining of everything after it. See `the symptom of 2026-11-09-1834 (docs/symptoms/README.md) *`.
+- **Branch merging.** A store shared by every branch and placed last lets the branches merge into the else. See `the symptom of 2026-11-09-1903 (docs/symptoms/README.md) *`.
 - **Header declarations move matched functions elsewhere:**
   - Adding `MADDRIVERS_CHEAT` to cheat.h, together with gamelogic.h's `gbLARiots_NoPoliceCars` extern, moved `CStats::ConstructStatLine` (55a780) by 3 bytes. That only showed up after merging main. Each one alone was not enough to fix it.
   - Members added to `CAutoPilot`, `CCarPathLink` or `CVehicleModelInfo` move 4c27d4.

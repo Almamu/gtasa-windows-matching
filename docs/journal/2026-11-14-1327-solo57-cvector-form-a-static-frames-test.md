@@ -13,7 +13,7 @@
   left, and the right side of the vDiff line has no row.
 - `try-func.py --all` with A, solo49's edits, the bracketed test in 6b1880 and `(ms_fChatRange * ms_fChatRange)` in
   66fda0: `2 failed`, 6b9250 and the PedGroup pad 5f8180. That tree is not applied; this entry's edits list it.
-- Details in docs/symptoms/2026-11-14-1327-*.
+- Details in the symptom of 2026-11-14-1327 (docs/symptoms/README.md) *.
 
 **Learned**
 - r15c puts a comparison's compare row at the next `&&`/`||` when the right side isn't constant, and at the operator

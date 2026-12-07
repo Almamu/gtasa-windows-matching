@@ -36,7 +36,7 @@ typedef struct
 // Android's definitions in Android's order, with PC's own (named after the asm's labels) among them. The original's
 // .bss is the plain ones reversed, from streamCreateFlags (8e3fe0) to gCdImageNames (8e4098), then lastPosnRead
 // (8e4898). lastPosnRead's `= 0` stands for that: under /Yu, a zero-initialised global comes after the plain ones
-// (docs/symptoms/2026-11-20-1342-*). Android's has no initialiser (K, gtasa-windows-matching#16).
+// (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *). Android's has no initialiser (K, gtasa-windows-matching#16).
 // The numbers left bare in this file (gtasa-windows-matching#32): an image name's 64 bytes, the semaphore's most count 5 and the streaming
 // thread's 64 KB stack (0x10000)
 char gCdImageNames[MAX_CDIMAGES][64];

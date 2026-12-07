@@ -8,7 +8,7 @@ parameters moves it: what does is brackets round the product, which the scale ma
 sizes go through them. No FAKEMATCH: the brackets are the macro's own.
 
 **Learned:** brackets round a scaled size change where cl schedules the x87 op that consumes it, here by two or three
-instructions (docs/symptoms/2026-11-12-1504). The integer half, the stores and the slots were already right.
+instructions (the symptom of 2026-11-12-1504 (docs/symptoms/README.md) ). The integer half, the stores and the slots were already right.
 
 **Next:** the other drafts of na7's list: FireInstantHitFromCar (73ec40), RenderHeatHaze (4a1940),
 ResetAverageWeapon (541290), UpdateVariables (5618d0) and TestForBuildingsOnTopOfEachOther (563950).

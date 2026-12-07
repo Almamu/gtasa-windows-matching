@@ -10,7 +10,7 @@
   draft block.
 
 **Learned**
-- docs/symptoms/2026-11-12-0107-vc6-inlines-a-function-whose-loop-is-a-call-to-an-inlined-helper.md.
+- docs/decompiling.md (symptom 2026-11-12-0107, listed in docs/symptoms/README.md).
 - In `RxPipelineNodeCloneDefinition` the original's two `_NodeClone` calls are VC6 duplicating the call into the end
   of the inlined search loop, which it only does when the found case doesn't return on its own.
 

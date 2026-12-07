@@ -41,7 +41,7 @@ bytes and readable code are enough), each form is tagged under gtasa-windows-mat
 (`.xdata$x`, from 88e498) is in place, and those follow the function order (sa_modern#3750).
 
 **Learned:** cl 13 aligns a global object of 64 bytes or more to 8, a struct of chars included, and smaller ones to 4
-([symptom](../symptoms/2026-11-24-0125-cl-aligns-an-object-of-64-bytes-or-more-to-8-and-link-70s-debug-records-are-in-rdata.md)).
+([symptom](../symptoms/README.md)).
 LINK 7.0's debug directory comes first in `.rdata` and its CodeView record in `.rdata$debug` (same symptom).
 
 **Gates:** all passed after the rebase on 16d402297 (build.py `matches`, original 23343eaae1b8ec10, patched equal, try-func --all 0 failed, --nonmatching --link-only built, check-relocation 0 unexplained, link7.py --nonmatching --check exit 0, gen-ide.py --check, check-build-tools.py 0 problems).

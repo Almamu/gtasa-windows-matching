@@ -21,6 +21,6 @@ Not reached: 4e2ee0 (3 bytes), 612f90 (3 bytes); the forms tried are in their co
   order that symbol ranks can't. Here it gave z, x, y from `(x + z) + y`.
 - In 4e2ee0, the bike clamp's `/ 1.0f` (or `* 1.0f`, `/ 1`) takes away the jump threading of the true edge in three
   LATER clamps on other variables, even though cl folds it away. Probes and spellings didn't restore it
-  (docs/symptoms/2026-11-15-1636-*).
+  (the symptom of 2026-11-15-1636 (docs/symptoms/README.md) *).
 
 **Next:** 4e2ee0 needs the later clamps' true-edge threading back with the bike's division in place.

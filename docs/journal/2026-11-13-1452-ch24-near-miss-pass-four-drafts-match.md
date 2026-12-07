@@ -21,7 +21,7 @@ the pattern in matched code, the log for that spot, today's symptoms.
 - `CTaskComplexWalkAlongsidePed::ControlSubTask` (685170) was claimed by zsrv (s24, 14:24) and left alone.
   `CRenderer::ScanWorld` (554fe0) and `sub_45d060` weren't reached.
 
-**Learned.** Four symptom files (docs/symptoms/2026-11-13-1451-*):
+**Learned.** Four symptom files (the symptom of 2026-11-13-1451 (docs/symptoms/README.md) *):
 
 - Two arrays stepped by one index: the original's walked pointer is chosen by a walked copy of each, in declaration
   order, and the sign is the copy made ahead of the loop's entry test.

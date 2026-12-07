@@ -7,7 +7,7 @@ WaterLevel, Transmission, train) with the parentheses search. Matched: `CAutomob
 and `CPlane::FindPlaneCreationCoors` (6cd090). Closer: `ProcessBoatControl` (33 → 16 bytes), `DoSunGlare` (44 → 23),
 `CTrailer::SetupSuspensionLines` (38 → 25).
 
-**Learned:** docs/symptoms/2026-11-11-1853-parentheses-moves-come-in-pairs-and-the-inverse-mass-sum.md. ProcessBikeWheel
+**Learned:** docs/decompiling.md (symptom 2026-11-11-1853, listed in docs/symptoms/README.md). ProcessBikeWheel
 needs eBikeWheelSpecial's last four values in the matching build, which flipped PedGroup's pad-tuned
 `AllocateDefaultTasks` (5f8180): its pad went from 3 to 63 (mod 64).
 

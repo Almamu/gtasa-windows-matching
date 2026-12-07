@@ -1249,7 +1249,7 @@ void CVehicle::ProcessWheel(CVector &vecForward, CVector &vecRight, CVector &vec
 
 // fMassRot's two quotients are in parentheses: without them, before ApplyMoveForce the original schedules `mov edx,
 // esp` (the argument's address) ahead of the three `fstp`s that drop CrossProduct's components, and cl puts it after
-// them (docs/symptoms/2026-11-11-1525-*). PC differs from Android in: both stop speeds start at 0.0f with no else
+// them (the symptom of 2026-11-11-1525 (docs/symptoms/README.md) *). PC differs from Android in: both stop speeds start at 0.0f with no else
 // arms setting them (declared forward, right in one line: the other order sums fMagnitudeSqr's squares the other way round); -fBurstBikeTyreMod
 // is fBurstBikeTyreMod * -1.0f; the BMX test comes first, on its own, with no pDriver or GetAccelerate check; the
 // stop speed test takes the forward one first; fMassRot divides by m_fMass itself.
@@ -4414,7 +4414,7 @@ void CVehicle::AddExhaustParticles()
 //   issues two nodes a cycle at most, and here `fstp vel.z` shared its cycle with the GetRandomNumberInRange call, so
 //   `fst m_blue` came a cycle later, behind `mov edx, m_lightingFromCollision`. One more pseudo-instruction ahead of
 //   the fstp fills that cycle, the call moves to the next and takes the fst with it: brackets round vel.z's whole
-//   right-hand side leave it (docs/symptoms/2026-11-13-0932-stores-after-a-call-*). Android's `+ 0.0f` is back in, as it
+//   right-hand side leave it (the symptom of 2026-11-13-0932 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Android's `+ 0.0f` is back in, as it
 //   adds nothing either way.
 // - `fSusRatio >= 1.0f` reads its 1.0f from 871d94, a constant of this file between HEADER_CONST_50 and
 //   PLANE_STALL_ANGLE, where the function's other 1.0f come from the shared literal: VEHICLE_BILLS_EXTENSION_LIMIT above.
@@ -5564,7 +5564,7 @@ void CVehicle::UpdateTrailerLink(bool bApplyFullVelocityAtHookUp, bool bApplyDis
 
 // Android's UpdateTractorLink (sub_6e0050, called where Android calls it). fMass's right-hand side is in parentheses:
 // without them, building the force for ApplyForce, cl loads its y back from the temporary right after the z's fld,
-// where the original loads it after it stores the z and pops fMass (docs/symptoms/2026-11-11-1525-*).
+// where the original loads it after it stores the z and pops fMass (the symptom of 2026-11-11-1525 (docs/symptoms/README.md) *).
 // NoSupportRequired inlines here and not in UpdateTrailerLink, as in the original, only with its body written as an
 // if (Android's `return x == -1000.0f` weighs 81 against inlT 74 here).
 void CVehicle::UpdateTractorLink(bool bApplyFullVelocityAtHookUp, bool bApplyDistToSpeed)

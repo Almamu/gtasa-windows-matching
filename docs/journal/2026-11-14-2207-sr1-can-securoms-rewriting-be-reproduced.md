@@ -10,7 +10,7 @@ runtime section weren't analysed.
   relocated fields filled from the compact. Each pair was aligned as `try-func.py --equivalent` aligns it, and every
   difference was classified. Eligible forms were counted in the pairs, in the 957 rewritten functions that match byte
   for byte (where the compact is cl's), and in untouched code. The rule table is in
-  [the symptom](../symptoms/2026-11-14-2207-securoms-re-encoding-is-a-deterministic-reassembly.md).
+  [the symptom](../symptoms/README.md).
 - Compared the compact with the cracked exe's `.HOODLUM` copies (SecuROM's own output) to tell SecuROM's changes from
   those of our base's maker.
 - Wrote a prototype `rewrite(cl_bytes, address)` in scratch (about 250 lines of Python on capstone: re-encode

@@ -7,13 +7,13 @@ so it's extended here rather than repeated.
 
 New files:
 
-- locals: [in a parameterless function fnscope_noloc calls every no-location variable a static](../symptoms/2026-11-21-1433-in-a-parameterless-function-fnscope-noloc-calls-every-no-location-variable-a-static-so-split-them-by-die-order.md)
+- locals: [in a parameterless function fnscope_noloc calls every no-location variable a static](../symptoms/README.md)
   (rmt, nol3, nol4; lds8's RenderWater statics);
-- data: [an unread run between two units' data can be a libGTASA global nothing on PC reads](../symptoms/2026-11-21-1433-an-unread-run-between-two-units-data-can-be-a-libgtasa-global-that-nothing-on-pc-reads.md)
+- data: [an unread run between two units' data can be a libGTASA global nothing on PC reads](../symptoms/README.md)
   (datJ's Shadows Colours, datK's Reds/Greens/Blues, DbgLineColour, g_protCheck and CBridge statics);
-- tools: [a data row's size is its slot up to the next row](../symptoms/2026-11-21-1435-a-data-rows-size-is-its-slot-up-to-the-next-row-not-its-sections-size.md)
+- tools: [a data row's size is its slot up to the next row](../symptoms/README.md)
   (datK). This one says decompiling.md's "A row's size has to be the section's" is wrong;
-- tools: [a function no sweep could splice is invisible to every re-sweep's new items](../symptoms/2026-11-21-1436-a-function-no-sweep-could-splice-is-invisible-to-every-re-sweeps-new-items-so-list-the-never-compared-ones-and-open-them-with-a-view-struct-prelude.md)
+- tools: [a function no sweep could splice is invisible to every re-sweep's new items](../symptoms/README.md)
   (rsw4's CalcColoursForPoint, spl's coverage and view-struct preludes).
 
 Extended rather than duplicated:

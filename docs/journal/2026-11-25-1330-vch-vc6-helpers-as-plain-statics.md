@@ -1,6 +1,6 @@
 # 2026-11-25: VC6's inliner offers, and the RenderWare helpers as plain statics (vch)
 
-**Done.** Measured which same-file functions VC6 offers its inliner (docs/symptoms/2026-11-25-1300), then used it on
+**Done.** Measured which same-file functions VC6 offers its inliner (the symptom of 2026-11-25-1300 (docs/symptoms/README.md) ), then used it on
 the invented RenderWare helpers. All with the same bytes (whole-file try-func 0 failed, the full gates green):
 - sa_modern#2547: d3d9convrt.c's `sub_7ffff0_inline` and d3d9dxttex.c's `sub_81e720_inline`/`sub_81e720_inline2` are each
   referred to once, so VC6 offers them as plain statics, whatever their size, and expands them as before. They're now
@@ -14,7 +14,7 @@ the invented RenderWare helpers. All with the same bytes (whole-file try-func 0 
   do, each charged one costs 3 more: 226 - 4 = 222, budget 1290, inside 1287 to 1291.
   *Note (aud58, sa_modern#4133):* the count and the returns turned out to be chosen by the budget (other mixes fit, and no
   caller reads the `RwBool`), so the split is tagged FAKEMATCH sa_modern#2167 again and sa_modern#2167 is open
-  ([11-25-1543](../symptoms/2026-11-25-1543-an-inline-budget-that-fits-shows-a-shared-start-was-out-of-line-but-not-how-many-functions-it-was-or-what-they-return.md)).
+  ([11-25-1543](../symptoms/README.md)).
 
 **Measured** (logging VC6, test files in the agent's scratch):
 

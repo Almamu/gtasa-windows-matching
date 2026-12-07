@@ -7,7 +7,7 @@ Automobile, Trailer and Sprite: 5555 come out exactly as logged, and every one o
 pointer step into a later memory operand, which the log doesn't mark. Applied it to the Set4Vertices2D pair and to
 CTrailer::SetupSuspensionLines and left notes in their drafts.
 
-**Learned:** the rule is in [the symptom file](../symptoms/2026-11-14-2251-cl13s-scheduler-rule-one-integer-and-one-x87-node-a-cycle-ties-to-block-order.md).
+**Learned:** the rule is in [the symptom file](../symptoms/README.md).
 In short: priorities are fixed before issuing; the ready list is priority first, block order second, nothing else; each
 cycle takes at most one integer-or-pseudo node and one x87 node, walking the list from the top again after every pick,
 and they come out in priority order; costly instructions (`fdiv`, `imul`, `movzx`) hold their unit for a few cycles.

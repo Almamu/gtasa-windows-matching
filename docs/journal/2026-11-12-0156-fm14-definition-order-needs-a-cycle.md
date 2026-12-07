@@ -6,10 +6,10 @@
 
 ## Learned
 
-- docs/symptoms/2026-11-12-0146: cl compiles a callee before its caller whatever the order in the file, so a callee
+- the symptom of 2026-11-12-0146 (docs/symptoms/README.md) : cl compiles a callee before its caller whatever the order in the file, so a callee
   defined further down is still scored by its compiled cost. Only inside a call cycle is one of them scored uncompiled
   (`cost78=0`), and the definition order picks which. A three-function test shows both in one file; sa_modern#1685's pair call
-  each other, which is why moving the definition worked there. docs/symptoms/2026-11-12-0102 now points at it.
+  each other, which is why moving the definition worked there. the symptom of 2026-11-12-0102 (docs/symptoms/README.md)  now points at it.
 
 ## Tried, not closed (comments on each issue)
 

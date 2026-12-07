@@ -9,7 +9,7 @@ so it's a knock-on of the train.
 ## The shape
 
 The DWARF and the rows give `if (m_pMat) return m_pMat->GetTranslate(); return m_transform.GetTranslate();`, with no
-`else`, defined after the class (docs/symptoms/2026-11-14-1704-*). The r15c candidates are in
+`else`, defined after the class (the symptom of 2026-11-14-1704 (docs/symptoms/README.md) *). The r15c candidates are in
 `build/getpos/clang/` of the `.wt/getpos` worktree. On the cl side, the `else` form and the form with all of the
 class's inlines after it (as the DWARF has them) were both measured with `try-func.py --all`, and both did worse.
 

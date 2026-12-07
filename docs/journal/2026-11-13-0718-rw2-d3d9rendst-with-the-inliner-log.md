@@ -18,7 +18,7 @@ first. Claimed d3d9rendst.c's drafts on sa_modern#341.
 - FAKEMATCH sa_modern#2167: the common function's placeholder name, its extent and `__inline`, and `stage != 0`. Other forms have
   the same sizes and the binary can't tell them apart.
 
-**Learned** (docs/symptoms/2026-11-13-0717-*, three files)
+**Learned** (the symptom of 2026-11-13-0717 (docs/symptoms/README.md) *, three files)
 - Two callers that share a start and expand fewer calls than ours: the start is a function of its own.
 - A function of 175 or more is offered for expansion only if it's `__inline` or a static with one caller, which narrows
   what 2026-11-13-0349 says.

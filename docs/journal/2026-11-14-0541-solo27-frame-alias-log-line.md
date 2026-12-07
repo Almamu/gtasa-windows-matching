@@ -1,6 +1,6 @@
 # 2026-11-14: solo27, a "frame alias" line in the logging compiler
 
-**Done:** `tools/patch-c2.py` logs the EH alias that solo23 found by hand (docs/symptoms/2026-11-14-0515). Two new
+**Done:** `tools/patch-c2.py` logs the EH alias that solo23 found by hand (the symptom of 2026-11-14-0515 (docs/symptoms/README.md) ). Two new
 hooks in the frame section (.c2frm):
 - the call of the liveness walk (1075beca, `call 107778c7`) goes through a wrapper that empties a table of 32 entries,
   sets a flag while the walk runs, and when it returns prints a `frame alias` line for each entry;

@@ -8,7 +8,7 @@
 - It calls `CCarPathLink::GetCoors` out of line (420a60), so pathfind.h now declares it for the matching build too, not
   only under NONMATCHING. That's 5 more symbols ahead of everything that includes pathfind.h.
 
-**Learned** (docs/symptoms/2026-11-13-0459-*): a copy's source used after the copy keeps the two apart; the `prefer:`
+**Learned** (the symptom of 2026-11-13-0459 (docs/symptoms/README.md) *): a copy's source used after the copy keeps the two apart; the `prefer:`
 line of the allocator's log shows it.
 
 **Decided:** the header change stays, as the function can't match without the declaration. With it `build.py` doesn't

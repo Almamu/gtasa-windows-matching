@@ -1,7 +1,7 @@
 # 2026-11-15: three of the asm-only stubs named from libGTASA's declarations (asm1)
 
 **Done:** three of the 113 game functions still linked from asm with no source, each an inline accessor's out-of-line
-copy whose name is in libGTASA's DWARF but not in Android's text (docs/symptoms/2026-11-15-2038-*):
+copy whose name is in libGTASA's DWARF but not in Android's text (the symptom of 2026-11-15-2038 (docs/symptoms/README.md) *):
 
 - 618cf0 `CGenericGameStorage::GetSlotSaveDatePC` (GenericGameStorage.h:204). libGTASA inlines it into
   `GetSavedGameDateAndTime` (GenericGameStorage.cpp:109), so that now calls it; Android's text reads the array.

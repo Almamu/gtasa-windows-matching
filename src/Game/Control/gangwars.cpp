@@ -52,7 +52,7 @@
 // Android's definitions, in Android's order. The original's .bss (96ab28-96abd4) is the plain ones reversed, then
 // bGangWarsActive, bTrainingMission, bPlayerIsCloseby, bCanTriggerGangWarWhenOnAMission, NumSpecificZones, RadarBlip,
 // TerritoryUnderControlPercentage and bIsPlayerOnAMission in this order, the way cl lays out globals with an
-// initialiser after the others (docs/symptoms/2026-11-20-1342-*), then the header constants and the two CVectors.
+// initialiser after the others (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *), then the header constants and the two CVectors.
 // Android has none on them; the `= 0`s stand for what the PC binary shows and neither binary can spell out.
 bool CGangWars::bGangWarsActive = false;
 bool CGangWars::bTrainingMission = false;

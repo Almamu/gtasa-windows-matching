@@ -24,7 +24,7 @@ was checked and the mechanism, so the next pass can start from it.
 The best written-out target is cpy4's and cpy5's `parent` local (101 bytes): its walk is the original's, and only the
 source walk's register is wrong (edx and a `mov edx, ecx` where the original has ecx). The colour logs say why:
 
-- cl 13 colours in rounds (docs/symptoms/2026-11-24-1032); a round ends at the pick that takes a register some range still in the list needed last.
+- cl 13 colours in rounds (the symptom of 2026-11-24-1032 (docs/symptoms/README.md) ); a round ends at the pick that takes a register some range still in the list needed last.
   In the helper form round 2 ends when `__RwD3D9CurrentRasterTarget`'s range (prio 33, weight 8) takes ebx, so
   srcTopRaster's piece (52) is coloured in round 3 ahead of the cube/face byte's tv331 (32, 30) and gets ecx.
 - Written out, that global range is weight 4, prio 23: the rotated loop's guard reads the parent and compares through

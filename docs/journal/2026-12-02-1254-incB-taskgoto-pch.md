@@ -7,7 +7,7 @@ header of its own, `src/Game/precompiled_taskgoto.h`: precompiled.h's headers, t
 **Why it works:** the original's TaskGoTo.obj has CPathNode::GetCoors(CVector &) const (667310) between
 CVector2D::operator= (6672f0) and CPed::GetDesireadHeading (667380).
 - A precompiled inline's copy comes out when the unit's own IL passes its `.pch` offset
-  (docs/symptoms/2026-11-25-1428-*).
+  (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *).
 - On precompiled.h without the four lines, operator= is at `.pch` 40,881 and GetDesireadHeading at unit offset 72,729.
   GetCoors is read by the unit after TaskBasic.h's Ped.h (unit 148,999), so it comes out late.
 - With pathfind.h after precompiled.h's list, GetCoors's offset lands between the two (about 52.5K).

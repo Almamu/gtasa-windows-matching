@@ -2,7 +2,7 @@
 
 **Asked:** the maintainer approved (2026-11-26) cen's lead from ol0's trial
 ([census](2026-11-26-0810-cen-census-of-the-62.md),
-[held symptom](../symptoms/2026-11-26-0320-a-call-to-a-later-defined-function-holds-its-caller-even-when-the-callee-compiles-to-nothing-and-libgtasas-definition-order-places-what-the-emission-model-cant.md)):
+[held symptom](../symptoms/README.md)):
 rename `nullsub_343` (585fe0) to `CRadar::SetRadarMarkerState` and have ClearActualBlip call it.
 
 **Answer:** `link7.py --compare` goes from 62 to **60** of 11735 functions out of place, still in 37 of 473 objects.

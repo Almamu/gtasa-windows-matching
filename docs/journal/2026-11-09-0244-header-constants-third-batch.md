@@ -10,7 +10,7 @@ block that compiled matched at once; the only fallout was WaterLevel.cpp's `Hand
 
 **Learned:** a file's `0.005f` (and `3.6f`/`50.0f`) are the first non-COMDAT `.rdata` it has, so the `.rdata` after a
 block's constants names its file where the `.bss` sits on a boundary between two files
-(docs/symptoms/2026-11-09-0244-a-files-header-constants-start-its-rdata.md). One block per file settles the rest of such
+(docs/decompiling.md (symptom 2026-11-09-0244, listed in docs/symptoms/README.md)). One block per file settles the rest of such
 cases: a block between file A's data and file B's, where B's block is known, is A's. Several files that don't include
 `Camera.h` in `src/` have the block (2dEffect, PCSave, text, MemoryMgr, font, the weapon files), so the original's
 include lists were longer than ours.

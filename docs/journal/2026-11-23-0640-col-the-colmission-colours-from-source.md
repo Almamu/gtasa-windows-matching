@@ -28,7 +28,7 @@ AESoundManager.h and CAESound into the precompiled header. 4e6f60 (PlayLoadedDia
 11247-11549). A fit of 64 that paid 21 after that include (CWeather's Stored\_\*, PC_PlantsMgr.h's two
 _ProcessEntryCollisionData, tag.h's RenderCB/CreateTagPipeline, loadingscreen.h's IsPaused/Paused) lost 4e6f60 alone.
 Scratch pads (never committed) showed it matches only with all 64 ahead of the include; 43 to 63 there all differ
-([symptom](../symptoms/2026-11-23-0640-weathers-audio-headers-are-in-the-precompiled-header-so-a-payment-after-weather-h-leaves-the-scanners-sound-symbols-behind.md)).
+([symptom](../symptoms/README.md)).
 What precedes it in the precompiled header (a preorder walk): Timer.h, dma.h, Clock.h, FileMgr.h, Draw.h, TxdStore.h,
 Pool.h, Streaming.h, LinkList.h, AnimManager.h and its AnimBlend\* headers, CompressedFloat.h, Vector.h, Maths.h,
 Quaternion.h, CutsceneMgr.h, Renderer.h, specialfx.h, color.h, matrix.h and pointlights.h.

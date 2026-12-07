@@ -12,7 +12,7 @@
   for `Vector.h` is copied here, and `try-func.py --all` stays clean with it.
 - PC's `CTaskSimpleBeHitWhileMoving::StartAnim` has an `ANIM_STD_NUM` test Android lacks: for a player it falls back to
   the roll-out anims.
-- Four new symptoms (`docs/symptoms/2026-11-07-1615-*`): a compare tree that shows a hidden `case`, a float loaded then
+- Four new symptoms (`the symptom of 2026-11-07-1615 (docs/symptoms/README.md) *`): a compare tree that shows a hidden `case`, a float loaded then
   replaced, a constant kept in a register for two comparisons, and a `return true` laid out after the epilogue.
 - Elsewhere the fixes were the usual ones: operand order of a `!=`, an early `return` instead of an `else`, `if`/`else`
   for a `?:` that assigns, a `switch` where Android has an `if` chain, and Android's `else` arm written first.

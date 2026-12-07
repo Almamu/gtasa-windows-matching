@@ -12,8 +12,8 @@
   texCoords), `TriStripJoin` (a free in each branch, as Android), and the comments of the ones left now say what VC6 does.
 
 **Learned**
-- docs/symptoms/2026-11-12-0012-vc6-an-inlined-helpers-locals-want-their-initialisers-at-the-declaration.md
-- docs/symptoms/2026-11-12-0012-vc6-old-9044-epilogue-notes-were-early-returns-and-per-branch-calls.md
+- docs/decompiling.md (symptom 2026-11-12-0012, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-0012, listed in docs/symptoms/README.md)
 - Brackets round a product before a subtraction moved an integer test's scheduling under VC6, as under cl 13
   (`RtQuatTransformVectors`).
 - `RwEngineOpen` (7f2f70) matched with `EngineOpen` a plain `static` and `memcpy(RwEngineInstance, ...)`, but rw16 had

@@ -14,14 +14,14 @@ postlink.py on it, find each section's first drift and its cause, fix what has e
   game object's `.rdata` and `.data`.
 - LINK isn't given asm/'s 00858378, 008a1fa4 and 008a5a4c, which it writes itself, and postlink.py's new delay names
   pass writes asm/'s pad bytes of the delay-load hint/name table over the link's
-  ([symptom](../symptoms/2026-11-23-0429-three-runs-of-zeros-asm-keeps-and-the-delay-load-names-padding-are-the-linkers-own.md)).
+  ([symptom](../symptoms/README.md)).
   ld's link already has asm/'s table and is left as it is, so both builds are the same bytes.
 - Each weak external goes in an object of its own right after the first object that asks for its name, and HASP4's
   names after its last object, sorted (`placed_aliases`). The IAT goes from 55 slots out of the dump's order to 7
-  ([symptom](../symptoms/2026-11-23-0429-link-meets-an-objects-names-in-its-symbol-tables-order-and-a-dlls-iat-follows-where-each-was-first-met.md)).
+  ([symptom](../symptoms/README.md)).
 - streaming.cpp no longer defines `CStreamingInfo::SetNext` and `SetPrev`. Nothing calls them, the original has
   neither, and Android has them for `SortRequests`, which PC hasn't. Under LINK they put ColBox.cpp and everything
-  after it 0x70 late ([symptom](../symptoms/2026-11-23-0429-under-opt-noref-every-function-an-object-emits-stays-so-a-definition-the-original-lacks-moves-everything-after-it.md)).
+  after it 0x70 late ([symptom](../symptoms/README.md)).
   The build is the same bytes, as ld never placed them.
 
 **Measured** (`link7.py --emulate-order --compare` on e98214455's objects; before / after):

@@ -201,7 +201,7 @@ void COnscreenTimer::AddClock(UInt32 NewClockIndex, Char *pTextKey, bool bCountd
 }
 
 // Equivalent: Two encodings only, which the same code in AddCounterCounter doesn't have: the lea's base and index are swapped, and the
-// original's push 10 is the 5-byte form. See docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md
+// original's push 10 is the 5-byte form. See docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)
 void COnscreenTimer::AddCounter(UInt32 NewCounterIndex, UInt16 DisplayMethod, Char *pTextKey, UInt16 CounterSlot)
 {
     UInt16 loop = 0;  // unused (libGTASA's DWARF: const 0)

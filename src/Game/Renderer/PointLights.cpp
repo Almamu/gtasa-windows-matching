@@ -124,7 +124,7 @@ float CPointLights::GenerateLightsAffectingObject(const CVector *pCoors, float *
                                 // clang gives two divisions hoisted out of the arms and not one of its own statement.
                                 // Here the frame wants the extra reference to Range and Distance (Range below
                                 // Multiplier, Distance below the deltas), and cl merges the two into the one ahead of the
-                                // jump (docs/symptoms/2026-11-13-0710-code-cl-merges-*)
+                                // jump (the symptom of 2026-11-13-0710 (docs/decompiling.md; listed in docs/symptoms/README.md)*)
                                 LightMult = CMaths::MultNorm(LightMult, Distance / Range);
                             }
                             else
@@ -250,7 +250,7 @@ void CPointLights::RemoveLightsAffectingObject()
 // The locals are libGTASA's DWARF's, at its scopes: EndPoint and ScreenCoors (line 367) and decreaseFogTexBanding (377,
 // const 0 throughout, so any use it had folded away; declared and never read here). EndPoint assigned rather than built
 // in its block costs cl one front-end temporary, which the unused local and the DWARF's lack of a float copy of
-// LoopX/LoopY balance (crG, docs/symptoms/2026-11-20-0248-address-taken-*)
+// LoopX/LoopY balance (crG, the symptom of 2026-11-20-0248 (docs/decompiling.md; listed in docs/symptoms/README.md)*)
 void CPointLights::RenderFogEffect()
 {
     CVector EndPoint, ScreenCoors;

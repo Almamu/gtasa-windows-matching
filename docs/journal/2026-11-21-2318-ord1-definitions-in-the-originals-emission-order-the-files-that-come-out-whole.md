@@ -8,7 +8,7 @@ of the build changed (ld places every function by address); every gate passed.
 
 **Learned:** definition order isn't emission order: cl 13 holds back a function that calls one of the file's functions
 not compiled yet, or uses a header inline that isn't ready, and emits those after the rest in passes
-([symptom](../symptoms/2026-11-21-2244-cl-13-emits-a-function-after-the-files-others-when-it-waits-for-a-callee-or-an-inline.md)).
+([symptom](../symptoms/README.md)).
 So the order kept for each file is the one the compile showed to come out closest to the addresses, from two tries:
 plain address order, and an order chosen with a model of that hold-back fitted to the file's object. Each was kept only
 if `try-func.py SOURCE` still matched every function.

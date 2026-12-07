@@ -7,12 +7,12 @@ with sa_modern#3907 merged.
 
 New files:
 
-- order: [11-23-0656, an implicit conversion sits where the converted expression starts](../symptoms/2026-11-23-0656-an-implicit-conversion-sits-where-the-converted-expression-starts-so-conversions-and-widening-loads-are-column-anchors-besides-the-operators.md).
+- order: [11-23-0656, an implicit conversion sits where the converted expression starts](../symptoms/README.md).
   This is aud29's rule. The examples are UpdateRespectStat Stats.cpp:2187 (the int-to-float at :21, where
   `10 * ...` starts), GeneratePanesForWindow glass.cpp:713, and BreakableStreamWrite BreakObject.cpp:279, whose
   widening `ldrh` sits at `pInfo`'s column. BuildStatLine 1534 is the caveat. The file also gives lds18's reason the
   operator-order test landed none of opo's 152 rows.
-- order: [11-23-0659, a bracket libGTASA's columns can see is evidence](../symptoms/2026-11-23-0659-a-bracket-libgtasas-columns-can-see-is-evidence-not-class-ub-cl-13-ignored-it-at-twelve-sites-and-every-placement-must-be-tried.md).
+- order: [11-23-0659, a bracket libGTASA's columns can see is evidence](../symptoms/README.md).
   It covers lds17's StoreRealTimeShadow tag (rows 1336/1337), brk's twelve same-byte sites, the `&&` column, and the
   placement ambiguity (ProcessSphereSphere 1056). It links the 2026-11-20 class UB ruling for brackets no column can
   see.

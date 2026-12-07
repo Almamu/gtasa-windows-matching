@@ -47,7 +47,7 @@ So (a) 0, (b) 6, (c) 23, unresolved 1 (30 classified, 4 skipped).
 **Learned**
 - Most close "register" drafts aren't allocation at all. Before the log, check on both sides which register holds each
   variable at a store. If the variables keep their registers, the swap is call order, an induction variable or the
-  layout (docs/symptoms/2026-11-12-1904).
+  layout (the symptom of 2026-11-12-1904 (docs/symptoms/README.md) ).
 - Where the log does apply here, the range that loses is live through a long run of blocks it doesn't use: `this` in
   61dd00, desc in 75eed0, r in 81ea70. A natural form would have to change the code inside those blocks, so (b).
 - The frame-only drafts (42f5a0 1 byte, 4a1940, 4c9680, 5ea220, 5f5a30) are stack-slot order, not the allocator. They

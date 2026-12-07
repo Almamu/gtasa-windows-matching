@@ -19,12 +19,12 @@
 **Learned:**
 
 - A local declared ahead of a loop and assigned in it has each store kept ahead of the next load through a pointer; one
-  declared in the body has its stores moved after the loads (docs/symptoms/2026-11-13-0426-a-vector-copied-*). That was
+  declared in the body has its stores moved after the loads (the symptom of 2026-11-13-0426 (docs/decompiling.md; listed in docs/symptoms/README.md)*). That was
   PreRenderAfterTest's 24 bytes: the splash's `pos` and `vel` are declared ahead of the `for`. Its last 2 bytes were the
   valued-locals count, in eights: Android's three `const float` locals back, without its `bVisibleForCamera` (PC has no
   sniper distance), is the count that subtracts the shadow distance's two camera copies in the original's order
   (`$T` pointers at 1167 and 1168: the first has to be 7 mod 8).
-- 68b5a0, 5f1360 and 5f13e0 came from Android's text next to their neighbours (docs/symptoms/2026-11-13-0426-an-unnamed-*).
+- 68b5a0, 5f1360 and 5f13e0 came from Android's text next to their neighbours (the symptom of 2026-11-13-0426 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - `CCam::ProcessPedsDeadBaby` (519250) has no pad and room for one more header symbol: with Ped.h's new declaration and
   PedIntelligence.h's new inline both in, two of its stack slots swap (its statics `startTimeDWDeadCam` and `cameraRot`
   are at 0 and 2 mod 64 on main, 2 and 4 with both). Either alone leaves it.

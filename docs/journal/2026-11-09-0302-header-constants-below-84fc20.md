@@ -10,7 +10,7 @@ file below 84fc20 with the five first, `84ca90`-`84cb30`, and its includes alrea
 moved from `$S1` to `$S3`. `build.py` matched throughout, 4c27d4 included.
 
 **Learned:** AEVehicleAudioEntity.cpp's `MIN_HORIZONTAL_ACCEL` (`84cd70`) can't be accepted, as try-func's data check reads
-the padding after its 0.005f (docs/symptoms/2026-11-09-0302-data-check-reads-padding-after-a-constant.md). Link order for
+the padding after its 0.005f (docs/decompiling.md (symptom 2026-11-09-0302, listed in docs/symptoms/README.md)). Link order for
 `.text$yc`, `.bss` and `.text` is the same, so a block between unit A's last data and unit B's first is A's, B's or a file
 between them; when A and B both have their block elsewhere (`849ec0`, `84a0a0`, `84c600`, `84d330`/`84d350`), it's a file
 with no data of its own around it, which needs other evidence.

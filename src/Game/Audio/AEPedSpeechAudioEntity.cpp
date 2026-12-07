@@ -109,7 +109,7 @@ float aSpeechContextVolumeOffsets[5] = {-18.0f, -21.0f, -6.0f, 3.0f, -12.0f};
 // its return's block is laid out last, just before the exit, and as it falls into the exit outside ebx's region, the
 // save placement pulls ebx's restore into the exit and its save up to the entry (ebp follows). As two ifs, the last
 // block before the exit is a return inside the region, and ebx, ebp and edi are all saved after the first three
-// returns, as in the original (docs/symptoms/2026-11-15-0655-*).
+// returns, as in the original (the symptom of 2026-11-15-0655 (docs/symptoms/README.md) *).
 Int16 CAEPedSpeechAudioEntity::AddSayEvent(tAudioEvent AudioEvent, Int16 GlobalSpeechContext, UInt32 StartTimeDelay,
                                            float Probability, Bool8 OverideSilence, Bool8 bForceAudible,
                                            Bool8 bFrontEnd)

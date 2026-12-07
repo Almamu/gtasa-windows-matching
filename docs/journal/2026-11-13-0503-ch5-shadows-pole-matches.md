@@ -11,7 +11,7 @@
 - `CShadows::CastShadowEntityXY` (7086b0): unchanged at 229 bytes. A sweep of 1 to 32 dead locals found nothing better,
   which is noted on it.
 
-**Learned:** `docs/symptoms/2026-11-13-0503-*`: a bracket pseudo-instruction between a product and its negation delays
+**Learned:** `the symptom of 2026-11-13-0503 (docs/symptoms/README.md) *`: a bracket pseudo-instruction between a product and its negation delays
 the x87 chain inside one region (no region break involved), and an unused class local of Android's standing for a pad.
 
 **Decided:** `-(Length * 0.5f) * sun.x` isn't tagged: it's a bracket in another place than Android's, not bent code, and

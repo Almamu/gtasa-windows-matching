@@ -37,7 +37,7 @@ unnamed values turned out to be no new data: one is the linker's alignment and t
 - **AEVehicleAudioEntity.cpp's two dwords and the EAX SDK's GUIDs** (85eedc-85f03c, `EAX_GUIDS` among them) belong to
   Almamu's dat12 claim, so they weren't touched. deps/dx90bsdk has no eax.h, so it can't name the EAX GUIDs either.
 - **protCheck.cpp** (documentation only, re-checking datC's
-  [symptom](../symptoms/2026-11-21-0057-protchecks-header-constants-come-out-in-the-originals-order-only-without-the-precompiled-header.md)):
+  [symptom](../symptoms/README.md)):
   - **c8cdbc isn't read.** CWeaponInfo::Initialise's reference (5bf7f7, `cmp eax, 0xc8cdbc`) is the end bound of its
     loop over `aWeaponInfo`: WeaponInfo.cpp's placed `.bss` (c8a8a8, 0x2514 bytes) ends there. Nothing in the exe
     refers to c8cdbc-c8cdcc.

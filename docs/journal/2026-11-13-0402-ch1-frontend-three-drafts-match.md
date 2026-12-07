@@ -18,17 +18,17 @@
   and so `found_pack`, in `ebx`, the only register a byte can have across a call, for the whole function: that's the
   original's `push ebx` at entry and its `mov bl, 1` ahead of the load case's two stores. With one copy SaveSucessFull
   (priority 16 against 2) took `bl`. `== true` and `>= 1` tests give the constant `ebx` too but keep their `cmp`.
-  (docs/symptoms/2026-11-13-0337-*)
+  (the symptom of 2026-11-13-0337 (docs/symptoms/README.md) *)
 - The registers cl copies a float through (`mov ecx, [esp+10h]; mov [esp+38h], ecx`) aren't the allocator's: they're
   handed out in turn as the code is written, and the turn carries from block to block in source order. Five identical
   rectangles therefore come out in three forms, and which blocks cross-jumping can merge says how many separate bodies
   the source had and in what order. A dozen compiles gave each form's effect on the turn, and a ten-line enumeration
   then showed that no order of five groups fits and that seven bodies in the enum's order do.
-  (docs/symptoms/2026-11-13-0350-*)
+  (the symptom of 2026-11-13-0350 (docs/symptoms/README.md) *)
 - A constant-count loop that cl unrolls completely leaves the same bytes as the statements written out, but not the
   same function for the optimiser: `AdditionalOptionInput`'s swapped `fld`/`fadd` pair, two thousand lines earlier,
   followed it. The earlier notes (a function-wide count, "less code gives the original's order") were this.
-  (docs/symptoms/2026-11-13-0356-*)
+  (the symptom of 2026-11-13-0356 (docs/symptoms/README.md) *)
 - Declaration order decided two stack slots and a load order in `DrawBackground` (four bytes), as sa_modern#2112 found elsewhere.
 
 **Decided**

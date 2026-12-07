@@ -4,7 +4,7 @@
 database, and checked the rule with tuple dumps taken right before and after the pass (the pass's call site and the
 next one) on tiny cases (a return inside a loop, the same with an if/else after the join, an if/else whose join is
 fallen into) and on `CReplay::CreatePlayerPed`'s invert-and-pull. The rule is in
-`docs/symptoms/2026-11-15-0711-the-late-layout-pass-pulls-*`.
+`the symptom of 2026-11-15-0711 (docs/decompiling.md; listed in docs/symptoms/README.md)*`.
 
 **Learned:** the pull needs only three things: a forward jump followed by a label, a target nothing falls into, and
 a run from the target to an unconditional `jmp` or return. No size or loop condition. What it moves down is everything

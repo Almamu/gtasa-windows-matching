@@ -4,7 +4,7 @@
 `CEntityScanner::MAX_NUM_ENTITIES`, with `CPedGeometryAnalyser::ComputeClearTarget` reading its loop count from it.
 
 **Learned:** the evidence is where it sits and what Android declares
-(docs/symptoms/2026-11-13-0426-an-unnamed-stub-*): the copy comes right after `GetNearbyVehicles`'s (5f1350) in
+(the symptom of 2026-11-13-0426 (docs/decompiling.md; listed in docs/symptoms/README.md)*): the copy comes right after `GetNearbyVehicles`'s (5f1350) in
 PedGeometryAnalyser.cpp's run, Android's PedIntelligence.h declares `int GetMaxNumVehiclesInRange() const;` on the line
 after `GetNearbyVehicles` with no body (nothing there calls it out of line), `GetMaxNumPedsInRange` beside
 `GetNearbyPeds` has the same body, and `ComputeClearTarget` has `const int N = 16;` right after its

@@ -10,7 +10,7 @@
 **Learned**
 - A draft that VC6 matches under `/DNONMATCHING` but not by address in the matching build often inlines a static helper
   that only exists in a draft block; giving the helper's body to the matching build is enough
-  (docs/symptoms/2026-11-11-2306-a-files-listing-compiles-its-drafts-with-nonmatching.md).
+  (docs/decompiling.md (symptom 2026-11-11-2306, listed in docs/symptoms/README.md)).
 
 **Left**
 - The rest of bameshop.c's drafts: nrw1 holds `TriStripJoin` and `_rpTriStripGetStrip`; the others are more than 80

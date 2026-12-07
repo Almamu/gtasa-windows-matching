@@ -9,7 +9,7 @@
   interpolated component by component.
 
 **Learned**
-- docs/symptoms/2026-11-12-0217-vc6-rotates-a-for-ever-loop-but-not-while-true.md
+- docs/decompiling.md (symptom 2026-11-12-0217, listed in docs/symptoms/README.md)
 
 **Left**
 - `RtSlerpGetMatrix`: the original loads the angle and multiplies by nDelta after the rotate's first pushes; VC6 loads

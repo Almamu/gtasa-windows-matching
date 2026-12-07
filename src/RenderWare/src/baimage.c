@@ -910,7 +910,7 @@ RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat)
     return pixelValue;
 }
 
-/* VC6 keeps nInPixel in pixelValue's argument slot (docs/symptoms/2026-11-06-1628-renderwares-compiler-keeps-locals-in-
+/* VC6 keeps nInPixel in pixelValue's argument slot (the symptom of 2026-11-06-1628 (docs/decompiling.md; listed in docs/symptoms/README.md)
    argument-slots.md) */
 RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat)
 {

@@ -131,7 +131,7 @@ CVector aStdBonePosisions[303] = {
 // The file's own .rdata (86c278-86c2a8), after the header constants: cl writes it in definition order, and the
 // original's is Android's order of these definitions (Ped.cpp:1185-1189 before CalculateNewVelocity, 1354 before
 // UpdatePosition, 1935-1939 before ProcessEntityCollision, 3393 before GetBikeRidingSkill). They're one block here,
-// from when this file kept the exe's function order (docs/symptoms/2026-11-21-0118); it's in libGTASA's DWARF order
+// from when this file kept the exe's function order (the symptom of 2026-11-21-0118 (docs/symptoms/README.md) ); it's in libGTASA's DWARF order
 // since sa_modern#4266. Android's TweakFloats: PC keeps them in this file's .rdata and reads them there.
 // the DWARF's tweak values, declared before CalculateNewVelocity. Which 0.9f and 0.1f spells which is unconfirmed
 static const float PED_SLOPE_PITCH_RATE = 0.75f;
@@ -1925,13 +1925,13 @@ void CPed::ProcessControl()
 // the soft landing scales the vertical threshold by 1.5, the midriff test leaves out bUseBlockedPoints, and the
 // landing speed's 2D magnitude is worked out once and kept for the damage. It's kept in fHitGround: the original has
 // it in fHitGround's stack slot (with fTopOfCol and the removal loop's pointer), and only one variable for both gives
-// fHitGround the references that pack it there (docs/decompiling.md#the-stack-frame, docs/symptoms/2026-11-13-0632).
+// fHitGround the references that pack it there (docs/decompiling.md#the-stack-frame, the symptom of 2026-11-13-0632 (docs/symptoms/README.md) ).
 // Android's text computes the magnitude twice, but its own notes have the `>` of that line 14 columns further right
 // than its text puts it, which is this assignment's width. The blocked-points flags are declared in Android's order
 // with each arm testing `bUseBlockedPoints && bUseUpperPoints`, vecLandSpeed is declared and then assigned (the 2D
 // magnitude's y*y-first order), and vecNormal.Normalise() comes once after the head-stuck test, as Android has it:
 // written in each arm it's the same code (cl merges the two calls) with one more reference to vecNormal, which is what
-// sorted the 20-byte vector slot ahead of the 8-byte one (docs/symptoms/2026-11-13-0710-code-cl-merges-*).
+// sorted the 20-byte vector slot ahead of the 8-byte one (the symptom of 2026-11-13-0710 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 int32 CPed::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
 {
     float aLegLineRatios[2] = {1.0f, 1.0f};
@@ -3517,7 +3517,7 @@ void CPed::PreRender()
 // only a local that outlives the iteration has its stores kept ahead of the next member's load (x and y stored straight
 // after they're loaded, before GetRandomNumberInRange's pushes), as its address has been out to AddParticle by the next
 // time round, and that's also why vel is assigned from a temporary (the frame's 12 extra bytes)
-// (docs/symptoms/2026-11-13-0426-a-vector-copied-*)
+// (the symptom of 2026-11-13-0426 (docs/decompiling.md; listed in docs/symptoms/README.md)*)
 void CPed::PreRenderAfterTest()
 {
     if (GetPedIntelligence()->GetTaskSwim())
@@ -4215,7 +4215,7 @@ bool CPed::TurnBody()
     }
 
     // The original stores the heading in a frame slot and pushes it from there with mov/push, the shape of a named
-    // local passed to the call (docs/symptoms/2026-11-13-0008-what-only-a-named-local-gives.md); Android passes the
+    // local passed to the call (docs/decompiling.md (symptom 2026-11-13-0008, listed in docs/symptoms/README.md)); Android passes the
     // member straight in, which has no slot
     fDesiredHeading = m_fLookHeading;
     fDesiredHeading = CGeneral::LimitRadianAngle(fDesiredHeading);

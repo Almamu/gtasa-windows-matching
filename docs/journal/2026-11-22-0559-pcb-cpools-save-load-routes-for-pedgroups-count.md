@@ -36,7 +36,7 @@ or -4..-9, at PedGroup.cpp's key (CTaskComplexSequence's constructor), and 52..5
    The only headers StencilShadows.cpp reads alone are Sprite.h, which open sa_modern#3792 changes, and ColTriangle.h (3).
    Solutions do exist in the pool as header-pool prints it. They need ModelIndices.h's `MI_*` names, or the 4-argument
    AddDecisionMaker and LoadDecisionMaker, and those aren't PC's
-   ([symptom](../symptoms/2026-11-22-0559-header-pools-adds-include-mobile-arities-and-pc-globals-under-binary-names.md)).
+   ([symptom](../symptoms/README.md)).
 
 **Decided:** not landed. A backed payment would touch eight or more headers and every fragile unit, and it still needs
 one unit-specific top-up that nothing backed provides.

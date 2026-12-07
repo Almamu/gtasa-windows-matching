@@ -19,7 +19,7 @@ that exists at `order regs` and is gone from the final CFG.
 - So a block the outer tests reach at the late pass was already reachable from them at the reverse postorder. Their
   `je` is walked first there, so all of it is laid last. The only exception is a copy kept by a merge, which would need
   a live store copy on the Width arm's path, and no rule removes a live edge. hd3's "code at the ordering, gone later" has
-  nothing in this compiler to make it (docs/symptoms/2026-11-17-1850-*).
+  nothing in this compiler to make it (the symptom of 2026-11-17-1850 (docs/symptoms/README.md) *).
 - By hand, each of these gave the draft's order or another final CFG:
   - the outer test's bool, a value merged from both arms, or a local copied from a constant, tested again at the Width
     arm's end with a `goto` to the store or with a store copy;

@@ -32,7 +32,7 @@ The build's bytes don't change; every gate passed.
 **Learned:** LINK walks a library for the names unresolved in the order they were first referenced, objects in
 command-line order, each in its symbol table's order (which is cl's first use), and OLDNAMES after LIBCMT; a default
 library comes in the order the first objects' `/DEFAULTLIB`s name them
-([symptom](../symptoms/2026-11-22-2106-libcmts-pull-order-says-which-crt-names-the-game-spelled-the-old-way-and-that-libcpmt-came-first.md)).
+([symptom](../symptoms/README.md)).
 
 **Decided:** `<clocale>`, as the one C++ header that's only LOCALE.H, and still says which one isn't known. `stricmp` only
 in the objects before the original's first direct reference: VehicleModelInfo.cpp's SetAnimFile comes before

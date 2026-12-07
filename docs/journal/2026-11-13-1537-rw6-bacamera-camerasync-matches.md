@@ -9,7 +9,7 @@ Task: the RenderWare drafts whose x87 code is right and whose integer instructio
   original has), and pos.z's dot product is written out with a bracket round pos.x and one round at.y.
 - The count was measured first: with dummy statements at the top, one to twelve nodes, only eight more than the SDK
   header's macros give puts at's copies, RwMatrixOptimize's pushes and the three `fstp st(0)` where the original has
-  them (docs/symptoms/2026-11-13-1532-vc6-schedules-in-regions-of-81-nodes-*, from sa_modern#2289).
+  them (the symptom of 2026-11-13-1532 (docs/decompiling.md; listed in docs/symptoms/README.md)*, from sa_modern#2289).
 - 160 forms match out of 8192 (four mixes of macro bodies and bracketed statements, each with the same 40 of 2048
   bracketings of pos.z's products), so neither the macros nor pos.z's brackets are shown by the asm: the count and
   the operand order are.

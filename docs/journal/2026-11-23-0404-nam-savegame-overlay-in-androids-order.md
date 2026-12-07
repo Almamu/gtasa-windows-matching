@@ -3,7 +3,7 @@
 **Asked:** why savegame_overlay.cpp keeps 27 of its 77 functions out of place with no better order from reorder.py
 (ovl, sa_modern#3876), and a fix with evidence.
 
-**Found** ([symptom](../symptoms/2026-11-23-0404-a-template-inlines-callers-come-out-after-the-units-other-functions-where-a-plain-inlines-dont.md)):
+**Found** ([symptom](../symptoms/README.md)):
 compiled with `/Zd` (scratch copies in build/nam, the file's folder on the include path), the object put every
 function that calls `CGenericGameStorage::LoadDataFromWorkBuffer` after the others, while their Saves came out at
 once. GenericGameStorage.h had it as Android's `template <typename T>` wrapper, and cl 13 compiles a template's

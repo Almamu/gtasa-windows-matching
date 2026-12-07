@@ -15,7 +15,7 @@ Scores are nd.py's normalised instruction counts.
 - `CFont::ProcessCurrentString` (71a220): 76 to 61.
 
 **Learned**
-- docs/symptoms/2026-11-12-1446-independent-store-order-decides-tail-merging-and-registers.md
+- docs/decompiling.md (symptom 2026-11-12-1446, listed in docs/symptoms/README.md)
 - Batch scores can disagree with the function compiled in place. For drafts with function statics (578d60) or inlining
   context (745920), confirm a batch improvement with an in-place try-func before keeping it.
 

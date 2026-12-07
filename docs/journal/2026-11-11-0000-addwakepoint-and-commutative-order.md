@@ -9,7 +9,7 @@ that the original calls, a colour copied byte by byte).
 
 **Learned:** the operand order of a commutative pair of loads moves with the memory accesses ahead of one operand's
 first use in the function, and with nothing else tried (declarations, dead locals, other functions):
-[the symptom](../symptoms/2026-11-11-0000-commutative-load-order-follows-the-accesses-before-an-operands-first-use.md).
+[the symptom](../symptoms/README.md).
 So the lever for that family is upstream of the expression, and an accessor or named temporary there is the likely
 natural difference; the expression's own form never changed it.
 

@@ -6,7 +6,7 @@ bytes off: the break-fight distance's `MagnitudeSqr` summed x, z, y for the orig
 **Learned:** opx's note had the mechanism (the squares' ranks come from C2's symbol numbers, which wrap at 16 bits, so
 it's a count over the whole function). What moves the count naturally is the inline getters: each call's result is one
 symbol, and a direct read of the member is none
-(docs/symptoms/2026-11-13-0807-an-inline-getter-is-one-more-symbol-and-moves-a-sums-term-order.md). Measured with raw
+(docs/decompiling.md (symptom 2026-11-13-0807, listed in docs/symptoms/README.md)). Measured with raw
 reads first: the lock-on branch's eight `GetPlayerData()` swapped out, and no fewer, gave the original's bytes. The
 natural form with a right count reads the ped's public members directly, `m_pEntLockOnTarget` (five) and
 `m_pPedIntelligence` (two), and keeps `GetPlayerData()` for the protected `m_pPlayerData`; every one of the seven is

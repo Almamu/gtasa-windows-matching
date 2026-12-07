@@ -17,7 +17,7 @@ at a time, and every sample written is OR'd with 0x10001. The EQ is DirectSound'
 3 x 2 table at 8cba70 (`unk_8cba70`, Android has nothing like it). `SetReady` tests the status twice rather than falling
 through a switch as Android's does. Struct fields filled one by one (`DSBUFFERDESC`, `DSEFFECTDESC`, `WAVEFORMATEX`) match
 only in one store order each, which the source now has. A divisor kept in a local made cl multiply by its reciprocal
-(docs/symptoms/2026-11-10-0052-a-divisor-named-once-becomes-a-reciprocal.md).
+(docs/decompiling.md (symptom 2026-11-10-0052, listed in docs/symptoms/README.md)).
 
 **Left:** `Service`'s layout. The original puts the starved arm before the slot's refill and the other arms after the
 function's epilogue, each jumping back; five ways of writing it (in the draft's comment) all kept the arms in order.

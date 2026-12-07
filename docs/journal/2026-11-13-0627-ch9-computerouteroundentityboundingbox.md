@@ -9,7 +9,7 @@ gave the original's frame. The rest was x87 operand order.
 
 **Learned.** Two counts decided the operand orders, and they're independent: the valued locals (3 or 4 more than
 Android's text), and the numbers of C2's own temporaries, one higher modulo 4, which only the two bounding-plane loops'
-dot products follow. Both are in docs/symptoms/2026-11-13-0627-*.
+dot products follow. Both are in the symptom of 2026-11-13-0627 (docs/symptoms/README.md) *.
 
 **Decided.** Three named locals reach both counts (`iStartSide`, `iTargetSide`, and `fDir` in the first path's loop),
 tagged FAKEMATCH sa_modern#2151: nothing in the binary says which locals the original had, and `fDir` in only one of two twin

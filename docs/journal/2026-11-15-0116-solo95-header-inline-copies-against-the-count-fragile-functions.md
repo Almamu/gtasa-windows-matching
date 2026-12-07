@@ -33,7 +33,7 @@ at once) gave a few different answers for 5bd830 and 49b6a0, so these maps are s
 `CTaskComplexSequence` constructor or Init_overlay.cpp's handling literals can land: every body above adds 2 or more
 there. No two of them cancel (all the deltas are positive and sum to 21 at most, where 5f8180 needs 64).
 
-**Learned:** docs/symptoms/2026-11-15-0106-*: a header edit that moves no listed symbol can still move a window's edge.
+**Learned:** the symptom of 2026-11-15-0106 (docs/symptoms/README.md) *: a header edit that moves no listed symbol can still move a window's edge.
 The `& 0xF` alone moved 518500's lower edge (12 to 13) and 51a740's (24 matches now); two comment lines above the getter
 did the same, and both together made 51a740 fail at shift 1. So the note on the body is in Vehicle.cpp, by `Render`.
 

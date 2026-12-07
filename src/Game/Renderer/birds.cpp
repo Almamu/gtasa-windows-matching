@@ -222,7 +222,7 @@ void CBirds::Update()
 
                 // Android passes these to the constructor, whose arguments cl reads right to left, so CamPosn.y would
                 // be referenced before CamPosn.x and the range test below would square x first; the original squares y
-                // first, which by docs/symptoms/2026-11-12-1732 (5) means x was referenced first: stored one by one
+                // first, which by the symptom of 2026-11-12-1732 (docs/symptoms/README.md)  (5) means x was referenced first: stored one by one
                 CVector CreationCoors;
                 CreationCoors.x = CamPosn.x + Range * CMaths::Sin(Angle);
                 CreationCoors.y = CamPosn.y + Range * CMaths::Cos(Angle);

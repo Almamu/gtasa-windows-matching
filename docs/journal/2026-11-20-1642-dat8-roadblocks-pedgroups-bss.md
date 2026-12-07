@@ -10,7 +10,7 @@ declared and nothing defined. `data-rows.py --grow` moved their rows:
 
 Both are Android's definitions in Android's order. The plain ones come out reversed and the zero-initialised ones in
 definition order, ahead of the header constants
-([2026-11-20-1342](../symptoms/2026-11-20-1342-under-the-precompiled-header-zero-initialised-globals-follow-the-plain-ones-in-definition-order.md)).
+([2026-11-20-1342](../symptoms/README.md)).
 The initialisers are class K (gtasa-windows-matching#16). With `= {0}` on InOrOut as well, it came out after NumRoadBlocks, which is
 Android's order but not the original's, so it's left plain. PedGroup.cpp is count-fragile (5f8180). Defining
 statics the header already declares adds no symbol, and `try-func.py --all` agrees.

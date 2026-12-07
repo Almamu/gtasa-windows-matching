@@ -48,7 +48,7 @@ objects; pch3's `sweep.py` 516 in the game's cl 13 units.
 
 ## Done
 
-- docs/symptoms/2026-11-24-0211-*: the rule (a new finding, so in symptoms/ rather than decompiling.md).
+- the symptom of 2026-11-24-0211 (docs/symptoms/README.md) *: the rule (a new finding, so in symptoms/ rather than decompiling.md).
 
 Nothing in src/ or tools/ changes: no order, include or header move I found frees these units. reorder.py's model
 already treats a function held this way as waiting on its own, and that is right for it.

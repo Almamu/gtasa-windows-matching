@@ -33,6 +33,6 @@
   six orders with `textureModule`, and as externs at the top: 1 byte each.
 
 **Learned**
-- docs/symptoms/2026-11-12-2022-vc6-an-explicit-compare-with-zero-is-the-inliners-one-node-more.md
+- docs/decompiling.md (symptom 2026-11-12-2022, listed in docs/symptoms/README.md)
 - Several VC6-era tags were measured against Android's form only: comparing the original's instructions with what
   Android's form compiles to (operand order, constants, where a copy lands) often shows which form the original had.

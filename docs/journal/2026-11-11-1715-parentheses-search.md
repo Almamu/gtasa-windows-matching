@@ -12,4 +12,4 @@ on `CAutoPilot::ModifySpeed` (41b980, 13 bytes), `FindSplinePathPositionFloat` (
 (4a2580): parentheses round brightness, its product and the randoms, and Android's form of the randoms, didn't move
 its `mov [esi + 34h], al`.
 
-**Learned:** docs/symptoms/2026-11-11-1714. The search script is in the gc5 scratch folder (auto.py), not in tools/.
+**Learned:** the symptom of 2026-11-11-1714 (docs/symptoms/README.md) . The search script is in the gc5 scratch folder (auto.py), not in tools/.

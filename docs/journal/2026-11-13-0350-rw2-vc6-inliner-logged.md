@@ -9,7 +9,7 @@ constants and the register allocator but not the inliner. Find it in VC6's `C2.D
   `inline.c` asserts (`1077d427`, `1077d68b`) are in cold blocks the DLL's own profile-guided layout moved away, so they
   only say where the expansion is. `-inls` and `-inlt` are in the option table (`107c4774`, `107c4778`) with no reader,
   which is why `/d2inls` and `/d2inlt` never changed anything.
-- How it decides (docs/decompiling.md#vc6s-inliner, docs/symptoms/2026-11-13-0349-*): a size per function from the front
+- How it decides (docs/decompiling.md#vc6s-inliner, the symptom of 2026-11-13-0349 (docs/symptoms/README.md) *): a size per function from the front
   end, a budget of twice the caller's size (1000 to 35000), callees of 40 or less free, bigger ones charged, calls taken
   in order, a callee's own calls looked at with the budget left divided by the calls the caller has left.
 - `tools/patch-c2.py` logs it in VC6's `.c2log` section with three hooks: `inline` (`10740fba`, a function and its

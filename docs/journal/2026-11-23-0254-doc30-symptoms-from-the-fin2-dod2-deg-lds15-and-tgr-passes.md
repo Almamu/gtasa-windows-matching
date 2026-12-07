@@ -10,17 +10,17 @@ conversion is at 1398:26.
 
 New files:
 
-- classes: [clang emits the type of every explicit cast](../symptoms/2026-11-23-0230-clang-emits-the-type-of-every-explicit-cast-so-an-unreferenced-pointer-type-in-a-libgtasa-unit-is-a-cast-in-that-units-code.md)
+- classes: [clang emits the type of every explicit cast](../symptoms/README.md)
   is fin2's CTrailer cast.
-- order: [a macro's operations take the macro name's column](../symptoms/2026-11-23-0230-a-macros-operations-take-the-macro-names-column-and-an-operator-outside-it-keeps-its-own-so-the-columns-show-the-operand-order.md)
+- order: [a macro's operations take the macro name's column](../symptoms/README.md)
   covers deg's `0.5f * DEGTORAD(fFOV)`.
-- order: [clang reuses a repeated conversion's value only for the same expression](../symptoms/2026-11-23-0230-clang-reuses-a-repeated-conversions-value-only-for-the-same-expression-so-a-conversion-with-no-row-of-its-own-has-the-form-of-the-one-it-reuses.md)
+- order: [clang reuses a repeated conversion's value only for the same expression](../symptoms/README.md)
   covers deg's script4 SetHeading.
-- tools: [a header inline's parameter type is in its mangled name](../symptoms/2026-11-23-0230-a-header-inlines-parameter-type-is-in-its-mangled-name-so-retyping-one-that-config-matched-lists-breaks-the-build-with-identical-code.md)
+- tools: [a header inline's parameter type is in its mangled name](../symptoms/README.md)
   is lds15's SetVehicleClass.
-- locals: [one row at a declared name's column is an aggregate initialiser](../symptoms/2026-11-23-0230-one-row-at-a-declared-names-column-for-several-element-stores-is-an-aggregate-initialiser.md)
+- locals: [one row at a declared name's column is an aggregate initialiser](../symptoms/README.md)
   is tgrA's sa_modern#1640.
-- tools: [the open FAKEMATCH tags resisted every evidence source](../symptoms/2026-11-23-0230-the-open-fakematch-tags-resisted-every-evidence-source-of-the-last-passes-so-what-keeps-them-open-is-on-cls-side.md)
+- tools: [the open FAKEMATCH tags resisted every evidence source](../symptoms/README.md)
   is the tag re-test result for tgrA and tgrB.
 
 Extended rather than duplicated:

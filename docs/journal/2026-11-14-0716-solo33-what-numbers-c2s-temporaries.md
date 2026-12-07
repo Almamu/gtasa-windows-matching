@@ -7,7 +7,7 @@ Taken: the operand-order drafts `CCam::Process_AttachedCam` (512b10), `CCam::Pro
 
 - Small cl 13 units, one construct at a time before, between and after a straight-line common subexpression and two
   loops, read through the `commute` lines' `tv` numbers. The rules are in
-  docs/symptoms/2026-11-14-0716-what-numbers-c2s-temporaries-an-il-node-each-in-two-passes.md: two passes (straight-line
+  docs/decompiling.md (symptom 2026-11-14-0716, listed in docs/symptoms/README.md): two passes (straight-line
   temporaries in source order, loop pointers after the whole function), about one per IL node, float getters one each,
   reference getters none, `?:` getters a temporary of their own.
 - Helpers (scratch, not committed): `tvwhy.py UNIT FUNC LINE|SNIPPET [--nm] [--op add]` compiles the unit with the

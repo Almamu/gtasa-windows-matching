@@ -25,7 +25,7 @@
   the same masked bytes as `__CallComponent` before it, and the scan put both at 8194e0. Nothing is left in asm.
 - 464 of the 705 sections start inside a row of `functions.csv`: IDA took glue functions that nothing calls by a name
   for part of the function before them (`sub_818db0`, 192 bytes, is `_NewHandle` and the five after it). So the rows
-  go by section, not by `functions.csv`'s rows ([symptom](../symptoms/2026-11-16-1022-a-library-section-can-start-inside-a-functions-csv-row.md)).
+  go by section, not by `functions.csv`'s rows ([symptom](../symptoms/README.md)).
 - Data stays the asm's, and it works as `ready_object` does it: each symbol the placed code reads outside its own
   sections is made an undefined one named after the asm's label at its address
   (`config/libraries/qtmlClient-references.csv`, 21 rows). That covers the four dispatch pointers of

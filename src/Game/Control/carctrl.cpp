@@ -1926,7 +1926,7 @@ void CCarCtrl::RemoveCarsIfThePoolGetsFull()
 // The last removal has its own `return`, as the five before it do (Android's has none): with it cl keeps the later copy
 // of each pair of identical removals (the upside-down test's for the fade-out's, the stuck aircraft's for the
 // off-screen one's) and the earlier one jumps forward, as in the original; without it both pairs keep the earlier copy
-// (docs/symptoms/2026-11-13-0452-a-return-at-the-functions-end-turns-round-which-copies-the-tail-merges-keep.md)
+// (docs/decompiling.md (symptom 2026-11-13-0452, listed in docs/symptoms/README.md))
 void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
 {
     CVector Player, TempVec;
@@ -2102,7 +2102,7 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
 // asm needs the 64-bit integer compare, which the double form doesn't give under cl 13 (1099 bytes). Same code
 // (110 bytes). The other hunks of ours alone are DIRB_TO_FLT's name, five characters longer than the original's
 // (Android's DIRB_TO_FLT is its own unconfirmed name), so the gap is still the two pools of temporaries below.
-// (idac1, 2026-11-15) By the inliner's rule (docs/symptoms/2026-11-15-0217-*) the 20 FindLinkPointer symbols are
+// (idac1, 2026-11-15) By the inliner's rule (the symptom of 2026-11-15-0217 (docs/symptoms/README.md) *) the 20 FindLinkPointer symbols are
 // kept because the CLinkAddress argument is a member read that FindLinkPointer reads twice (region and index); only a
 // local argument would free them, which changes the code, and libGTASA's DWARF has the parameter by value. The CVector
 // constructors' x/y are kept as they're sums with member reads. SetMoveSpeed(0.0f, 0.0f, 0.0f) is no cheaper (its body
@@ -2117,7 +2117,7 @@ void CCarCtrl::PossiblyRemoveVehicle(CVehicle *pVehicle)
 // temporaries. sa_modern#2532's rule the other way round doesn't reach it: OldLink/NewLink copied into two locals and passed
 // to every FindLinkPointer drops one pool of C2 temporaries (late tvs from 896) but the locals' peak deficit grows
 // to 24, and the code changes (986 bytes), as cl then keeps each link in a register.
-// (idapool, 2026-11-14) In C2's pool terms (docs/symptoms/2026-11-14-2001-*): the wobble's tv's are the late pass's
+// (idapool, 2026-11-14) In C2's pool terms (the symptom of 2026-11-14-2001 (docs/symptoms/README.md) *): the wobble's tv's are the late pass's
 // (kind 15), numbered from 928 = 32 x the pools opened before that pass (23 extra pools of C2 temporaries, two extra of
 // locals and inlined parameters). Two fewer needs 34 fewer early C2 temporaries in the whole function (the temporaries'
 // last pool holds 2), or 2 fewer of those and 22 fewer locals-class symbols at their peak (the inliner's parameters);
@@ -5315,7 +5315,7 @@ void CCarCtrl::SteerAICarWithPhysics(CVehicle *pVehicle)
 // SLOWLY_DRIVE_TOWARDS_PLAYER_1 just before _2: in Android's order cl merges the identical bodies of MISSION_NONE and
 // the stop cases, and of the straight-line cases and SLOWLY_DRIVE_TOWARDS_PLAYER_1, which the original keeps apart.
 // APPROACHPLAYER_CLOSE's distance goes straight into its `if` (Android keeps it in Dist): with that local the ram
-// distance's x term loads its two GetPosition() factors the other way round (docs/symptoms/2026-11-09-1505-*).
+// distance's x term loads its two GetPosition() factors the other way round (the symptom of 2026-11-09-1505 (docs/symptoms/README.md) *).
 void CCarCtrl::SteerAICarWithPhysics_OnlyMission(CVehicle *pVehicle, float *pSteerAngle, float *pGasPedal,
                                                  float *pBrakePedal, bool *pHandBrake)
 {
@@ -6046,7 +6046,7 @@ void CCarCtrl::SteerAICarWithPhysicsFollowPath(CVehicle *pVehicle, float *pSteer
 // Unlike Android's: both links' regions are checked first (as in SteerAICarWithPhysicsFollowPath), and the link search
 // is a `while (true)` loop with a break: Android's `for` with the test in its header makes cl inline
 // CNodeAddress::operator< and the Links/Nodes arrays' constructors, which the original calls (sub_420980 and the vector
-// constructor iterator; docs/symptoms/2026-11-09-1834-a-loop-form-sets-the-inline-weights-after-it.md). The second,
+// constructor iterator; docs/decompiling.md (symptom 2026-11-09-1834, listed in docs/symptoms/README.md)). The second,
 // dead OldDirX..NewDirY set and the unused CVectors have to stay: removing either moves registers. The
 // ClipTargetOrientationToLink interpolations bracket only some of their products, which sets cl's x87 order.
 void CCarCtrl::SteerAICarWithPhysicsFollowPath_Racing(CVehicle *pVehicle, float *pSteerAngle, float *pGasPedal,
@@ -8456,7 +8456,7 @@ void CCarCtrl::SteerAIHeliTowardsTargetCoors(CAutomobile *pVeh)
 
 // Android's text, whose locals are the DWARF's (pHeli, FlightDirection and Distance), with no pad (fmpch, 2026-11-20,
 // sa_modern#1328). The distance's two position pointers take the original's stack slots by FindPlayerCoors's symbol number
-// (docs/symptoms/2026-11-20-0833-*): with player.h right after carctrl.h it's 15011, where three unused valued locals
+// (the symptom of 2026-11-20-0833 (docs/symptoms/README.md) *): with player.h right after carctrl.h it's 15011, where three unused valued locals
 // were needed with it after World.h (22030). FindPercDependingOnDistToLink needs none since GetPosition() is the
 // original's if/return after the class.
 void CCarCtrl::GetAIHeliToAttackPlayer(CAutomobile *pVeh)

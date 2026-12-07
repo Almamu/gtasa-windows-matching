@@ -14,7 +14,7 @@
 ## Learned
 
 - Every fix was brackets: Android's `DEGTORAD(x) ((x) * PI / 180.0f)` for the degree conversions, and plain brackets
-  round arithmetic elsewhere (`docs/symptoms/2026-11-11-1538-degtorads-brackets-schedule-the-fmul.md`). Splitting the
+  round arithmetic elsewhere (`docs/decompiling.md (symptom 2026-11-11-1538, listed in docs/symptoms/README.md)`). Splitting the
   statement (`h = x; h *= PI / 180.0f;`) also fixed one of them, but the macro is Android's own form.
 - A `CVector(...)` temporary passed straight to `AttachEntityToEntity` gets the original's order in
   ATTACH_CAR_TO_OBJECT but a slot of its own (0x38 against TempVec's 0x5c); DEGTORAD on TempVec's members gets both.

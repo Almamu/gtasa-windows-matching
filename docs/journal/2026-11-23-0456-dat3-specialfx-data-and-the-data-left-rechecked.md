@@ -42,7 +42,7 @@ again with today's methods: GUID runs under INITGUID, header-constant-only objec
 
 **Learned:** a zero gap in a file's `.data` that no definition gives can be alignment. It shows only once everything
 ahead of it is defined, here the header-blocked m_colDiamond
-([symptom](../symptoms/2026-11-23-0456-a-zero-gap-in-a-files-data-can-be-cls-padding-ahead-of-an-8-aligned-array-once-everything-ahead-is-defined.md)).
+([symptom](../symptoms/README.md)).
 data-rows.py places a file's own section only from a matching build. The renamed symbol (`...2URwRGBA@@A`) left the
 build unlinkable until a temporary alias to the asm's old name was added. That alias went once the row was written.
 

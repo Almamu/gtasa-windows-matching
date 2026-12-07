@@ -8,7 +8,7 @@ passed. The before and after counts of `link7.py --compare` are in the pull requ
 
 **Learned:** build.py's `isn't in a data section` after a reorder is a config/ row naming a guard by its old number:
 compare the config names for the source with the new object's symbols and rename by the part after the first `@`
-([symptom](../symptoms/2026-11-22-0113-the-order-search-takes-seconds-when-seeded-and-limited-to-a-functions-neighbours.md),
+([symptom](../symptoms/README.md),
 in ord2a's pull request).
 
 **Next:** what's left of sa_modern#3750 is listed on the issue.

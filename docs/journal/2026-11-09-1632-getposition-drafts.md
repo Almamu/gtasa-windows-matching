@@ -9,7 +9,7 @@ dropped (5a1980, 6123a0, 565300), 54ba60 reads its two bounding boxes through An
 and keeps `ApplyCollision(CPhysical *)`/`ApplySoftCollision(CPhysical *)` compiled above it, and 71afc0 has three dead
 locals (FAKEMATCH sa_modern#1270).
 
-**Learned:** see docs/symptoms/2026-11-09-1505-the-x-term-swap-follows-the-functions-locals.md: the count is modular, only
+**Learned:** see docs/decompiling.md (symptom 2026-11-09-1505, listed in docs/symptoms/README.md): the count is modular, only
 locals that are assigned count, and an extra inline level counts too. 707b40 (`StoreShadowForPedObject`) has the same
 expression shape as 5a1980 and goes the other way, so no header form alone can be right for both.
 

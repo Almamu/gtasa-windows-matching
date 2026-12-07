@@ -4,7 +4,7 @@ Task: carry on rw3's pass over RenderWare's drafts, the ones its triage says dif
 
 **Done**
 - `WorldCameraSync` (750480, 656 bytes) matches and is accepted. No FAKEMATCH.
-- What it needed (docs/symptoms/2026-11-13-1202-vc6-a-failing-path-after-the-return-*): the original has the
+- What it needed (the symptom of 2026-11-13-1202 (docs/decompiling.md; listed in docs/symptoms/README.md)*): the original has the
   out-of-memory path after the `ret`, with its own copy of `cameraExt->position = position`, jumping back to the front
   to back hint's call. So the store is `WorldSyncCamera`'s, before each of its two returns, and the hint and the world's
   test are `WorldCameraSync`'s, round the inlined call (the test is where Android has it). The two counters are zeroed

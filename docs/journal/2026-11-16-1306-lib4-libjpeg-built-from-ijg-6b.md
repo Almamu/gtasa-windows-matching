@@ -14,7 +14,7 @@ qtmlClient.lib's sections. None are left in asm.
   and `jerror.c.patch` as Android has them, and `jmemnobs.c.patch` with PC's `CMemoryMgr::Malloc(size_t, unsigned int)`,
   called with 0. PC has the same configuration as Android and the same two game changes.
 - **Flags.** `/O2 /Gy /GX /MT /J /TP`, the game's own flags as C++, in libjpeg's row of `config/libraries.csv` (a new
-  `flags` column, empty for qtmlClient). See the [symptom](../symptoms/2026-11-16-1306-libjpeg-is-androids-configuration-built-with-the-games-flags.md)
+  `flags` column, empty for qtmlClient). See the [symptom](../symptoms/README.md)
   for what each one changes.
 - **Build.** A libraries.csv row whose file is a `.tar.gz` is a source library. `libsource.objects` compiles the 36
   `.c` files config/libraries/libjpeg.csv names as members (`jutils.obj`), in one cl run, into

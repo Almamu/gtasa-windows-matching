@@ -16,7 +16,7 @@ but in the real function no count of probes, at the top or just before fDot, rea
 tried keeps a local held across a call as the index; only a local loaded after the call becomes the base.
 
 **Decided:** no probes committed: 26 dead locals are a FAKEMATCH with no natural reading, and the brief says not to bend.
-The six stay drafts, with the measurements in their comments and the method in docs/symptoms/2026-11-12-1540.
+The six stay drafts, with the measurements in their comments and the method in the symptom of 2026-11-12-1540 (docs/symptoms/README.md) .
 
 **Next:** for CCover::Update, find what in the original adds 26 or more valued locals (the inlined
 `CPtrListDoubleLink::Add` is the first suspect; a `__forceinline` copy changes other code). For IsApproachable, a sweep

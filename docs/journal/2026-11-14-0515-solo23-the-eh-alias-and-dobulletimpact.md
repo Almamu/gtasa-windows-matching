@@ -14,7 +14,7 @@
   `CVector VecTarget(0.0f, 0.0f, 0.0f);` makes that block the last group, and VecTarget never escapes, so the alias
   keeps only Temp. The frame is the original's 0x6c and the diff went from 2410 bytes to 10. The rest was brackets
   round both angle-of-incidence products, which put the `fmul` ahead of the argument's `push ecx` as in
-  docs/symptoms/2026-11-11-1636 (FAKEMATCH sa_modern#1766), and the shotgun cases ahead of the Desert Eagle's in the
+  the symptom of 2026-11-11-1636 (docs/symptoms/README.md)  (FAKEMATCH sa_modern#1766), and the shotgun cases ahead of the Desert Eagle's in the
   `fShootForce` switch, which the original's case bodies' order says. It's in config/rewritten.csv, but
   `tools/dual.py` says not dual, and the compact exe's bytes match cl 13's, so it's a plain accept.
 - I scanned the 15 free game drafts with EH funclets (no RenderWare, none of Automobile, Camera, carai, the audio

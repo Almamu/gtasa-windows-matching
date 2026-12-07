@@ -17,15 +17,15 @@ sa_modern#3624, dmp2 sa_modern#3625, lpf sa_modern#3628 and nst2 sa_modern#3630.
 
 New files:
 
-- flow: [a DWARF function-scope local with depth-1 rows is a flat early return](../symptoms/2026-11-20-2155-r15c-keeps-androids-nested-blocks-so-a-dwarf-function-scope-local-with-depth-1-rows-is-a-flat-early-return.md) (dmp2, nst2),
-  [inlined call lines fix a condition's grouping](../symptoms/2026-11-20-2200-inlined-call-lines-fix-a-conditions-line-grouping-even-when-llvm-reorders-the-tests.md) (nst2);
-- loops: [a `for`-init counter's block when the loop is the whole body](../symptoms/2026-11-20-2154-a-for-init-counter-gets-its-own-block-even-when-the-loop-is-the-whole-body-and-the-dwarf-dump-finds-the-loops-line-diff-cant-map.md) (dmp, dmp2),
-  [a `while` header's columns under a strength-reduced stride](../symptoms/2026-11-20-2158-a-while-headers-columns-fix-the-loop-form-even-under-a-strength-reduced-stride-and-the-step-search-runs-to-the-loops-next-statement.md) (lpf, nst2),
-  [cl chose `while (--i >= 0)`](../symptoms/2026-11-20-2200-cl-chose-while-minus-minus-i-ge-0-where-r15c-gives-androids-while-i-minus-minus-gt-0-the-same-code-and-rows.md) (nst2);
-- locals: [two counters' location lists say which loop each drives](../symptoms/2026-11-20-2158-two-loop-counters-location-lists-say-which-loop-each-one-drives.md) (rsw2);
-- calls: [no inlined `CVector(float, float, float)` record means member stores](../symptoms/2026-11-20-2158-no-inlined-cvector-float-float-float-record-in-a-function-means-its-vector-was-set-member-by-member.md) (dmp2);
-- tools: [Camera.cpp's window follows its own .bss placement](../symptoms/2026-11-20-2153-camera-cpps-count-window-follows-its-own-bss-placement-so-a-free-header-fit-can-vanish-within-the-hour.md) (pay7),
-  [a re-sweep after merges finds residues, and rsw's dead-store delta](../symptoms/2026-11-20-2202-after-a-wave-of-merges-a-re-sweep-mostly-finds-what-earlier-fixes-left-behind-and-rsws-delta-missed-csweeps-dead-stores.md) (rsw2).
+- flow: [a DWARF function-scope local with depth-1 rows is a flat early return](../symptoms/README.md) (dmp2, nst2),
+  [inlined call lines fix a condition's grouping](../symptoms/README.md) (nst2);
+- loops: [a `for`-init counter's block when the loop is the whole body](../symptoms/README.md) (dmp, dmp2),
+  [a `while` header's columns under a strength-reduced stride](../symptoms/README.md) (lpf, nst2),
+  [cl chose `while (--i >= 0)`](../symptoms/README.md) (nst2);
+- locals: [two counters' location lists say which loop each drives](../symptoms/README.md) (rsw2);
+- calls: [no inlined `CVector(float, float, float)` record means member stores](../symptoms/README.md) (dmp2);
+- tools: [Camera.cpp's window follows its own .bss placement](../symptoms/README.md) (pay7),
+  [a re-sweep after merges finds residues, and rsw's dead-store delta](../symptoms/README.md) (rsw2).
 
 Left out as already written: a macro call's row at the macro name's column (11-20-1524, 11-19-1233) and the
 `== NULL`/`!x` load column (11-20-1705); nst2's examples of both are cited in the flat early-return file.

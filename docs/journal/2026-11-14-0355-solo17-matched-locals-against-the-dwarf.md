@@ -25,7 +25,7 @@ and `ComputeSignalAtPedResponse` (the cast at each use, no pointer local), `CFir
 (`m_Fires[loop]`, not a walked pointer), `CCarEnterExit::SetAnimOffsetForEnterOrExitVehicle` (Android's reused
 `pAnim`/`pAnimBlendHierarchy`/`pAnimBlendSequence`/`pKF`, through `GetAnimSequences()`, whose out-of-line copy the file
 emits) and `SetPedInCarDirect` (`CTaskComplexCarDrive *p`), `CPlayerPed::MakeChangesForNewWeapon(eWeaponType)` and
-`DoesTargetHaveToBeBroken` (no weapon-type local: `GetWeaponType()`, docs/symptoms/2026-11-14-0354-*; the DWARF's
+`DoesTargetHaveToBeBroken` (no weapon-type local: `GetWeaponType()`, the symptom of 2026-11-14-0354 (docs/symptoms/README.md) *; the DWARF's
 `fLength`), `CTaskSimpleArrestPed::ProcessPed` (the heading through `m_fDesiredHeading`, no `fHeading`),
 `CPhysical::ApplySpringDampening` (no `fLimit`: the limit written in the test and again in the assignment),
 `CTaskComplexTrackEntity::CalcTargetPos` (the DWARF's `CVehicle *pVehicle` and `CPed *pPed`, not two `CPhysical *`) and

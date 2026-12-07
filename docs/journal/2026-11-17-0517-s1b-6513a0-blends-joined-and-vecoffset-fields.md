@@ -10,7 +10,7 @@ initialised from vecOffset's fields, which gives vecOffset's slot back the frame
 **Learned:** s1's lead (a) was the wrong end: the ebx charge at tv1778's pick is constants 0 and 2 (bytes through the EH
 state's byte stores, which the original has as well) and bIsUpsideDown, so it can't go; the original colours pAnim first
 and that same charge sends pAnim to ebp. A vector initialised from another's fields adds frame references
-([symptom](../symptoms/2026-11-17-0517-a-vector-initialised-from-anothers-fields-adds-frame-references-to-the-source.md)).
+([symptom](../symptoms/README.md)).
 
 **Next:** a codeless frame reference for vecOffset or vecDiff that keeps vecOffset's fields forwarded (the scratch turn
 before the GetPositionToOpenCarDoor calls), the gravity else arm's GetPosition() pointer that takes ecx by a second-round

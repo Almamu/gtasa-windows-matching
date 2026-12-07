@@ -21,10 +21,10 @@ ComputeRouteRoundEntityBoundingBox (5f3dd0, 0.66).
 - A callee is turned down before scoring (`early=-1`) for its size alone. A plain 800-cost function gets it and a
   390-cost one doesn't. A `CVector` by value doesn't stop inlining. A `new` stops it only when the caller has no EH of its
   own. So PlaceCouple's inlining in AddToPopulation wasn't the inliner's choice
-  (docs/symptoms/2026-11-12-0229-a-big-callee-is-turned-down-before-scoring-whatever-its-eh.md).
+  (docs/decompiling.md (symptom 2026-11-12-0229, listed in docs/symptoms/README.md)).
 - Dead stores to locals the original never reads come back once those locals' addresses go to a call in a branch that's
   only dead after optimisation (`bool bDebug = false; if (bDebug) ...`). Two such locals in nested scopes don't share a
-  slot (docs/symptoms/2026-11-12-0229-dead-stores-come-back-when-the-locals-address-goes-to-code-cl-drops-later.md).
+  slot (docs/decompiling.md (symptom 2026-11-12-0229, listed in docs/symptoms/README.md)).
 
 **Decided:** no FAKEMATCH forms were kept. The debug-flag forms for 563950 don't match, and nobody would write them.
 The bracketed DotProduct in 5f3dd0 gained one byte, so it wasn't worth tagging.

@@ -14,7 +14,7 @@
 - `CWorld::TestForBuildingsOnTopOfEachOther(CPtrList &)` (563950): read and left as it is. Its comment already has the
   two forms that bring the dead stores back, and neither is code anyone would write.
 
-**Learned** (docs/symptoms/2026-11-13-0437-*): after `if (a < b)` cl drops the entry tests of `for (i = a; i <= b;)` and of
+**Learned** (the symptom of 2026-11-13-0437 (docs/symptoms/README.md) *): after `if (a < b)` cl drops the entry tests of `for (i = a; i <= b;)` and of
 the else arm's `for (i = a; i >= b;)`; after `if (b > a)` only the first; with the loops running on `a` itself, neither.
 So the entry tests that are left say how the `if` was spelt.
 

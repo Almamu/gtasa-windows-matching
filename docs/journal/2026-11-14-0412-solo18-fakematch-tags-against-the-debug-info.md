@@ -4,7 +4,7 @@
 `tools/lines.py --cols`, location lists, r15c clang for candidate lines). None could be closed. Each got a comment:
 
 - sa_modern#2371 `CPlane::PreRender`: line 1150's columns say the propeller product was `fRotationDirn*2.0f*m_fPropellerAngle`,
-  not Android's (docs/symptoms/2026-11-14-0412-*). In cl that form, with or without a bracket, keeps the 8 bytes at the
+  not Android's (the symptom of 2026-11-14-0412 (docs/symptoms/README.md) *). In cl that form, with or without a bracket, keeps the 8 bytes at the
   hydraulics test, and so do five spellings of fNozzleAngle (whose line is also not Android's shape). The DWARF has no
   local we lack. Tag stays.
 - sa_modern#2345 `CBike::ProcessControl`: the DWARF has `float fMoveSpeedMag` (no location) and a wheelie-arm `fSpeedMag`.

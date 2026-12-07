@@ -11,7 +11,7 @@
   carctrl.cpp's run of inline copies. With that header change the draft is 2 bytes off (two spill slots),
   `CStuckCarCheck::Process` (465680, na5's) matches, and ProcessCommands100To199 gets closer, but the full build flips
   `CCam::ProcessArrestCamOne`, which has no pad, so the change isn't in this pull request
-  (docs/symptoms/2026-11-12-1651). The patch is described there; the draft's comment says what's left.
+  (the symptom of 2026-11-12-1651 (docs/symptoms/README.md) ). The patch is described there; the draft's comment says what's left.
 - `CRoadBlocks::CreateRoadBlockBetween2Points` (4619c0): cl 13 is 614 bytes off, from the dot product with
   TowardPlayerUnit onwards (the original sums z, x then y), and VC10 48 off Steam as du7 left it. Probing with stores
   ahead of it changed the whole function (3380+ bytes), so it isn't a small count lever. Left as it was.

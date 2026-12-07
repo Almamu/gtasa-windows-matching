@@ -7,7 +7,7 @@ Task: the files rw3 didn't reach. Claimed on sa_modern#346 (the tunnel draft onl
   has the other way round in the statics inlined into it (`numStripEdges > 1` and `< 2` in the complement,
   `stack < top` in the search). Both differ from Android's source.
 - The extra expansion of `_rpTriStripTunnelEdges` worked out from the inliner's log
-  (docs/symptoms/2026-11-13-1254-vc6-a-call-the-original-keeps-*): the intervals for each function's size are in the
+  (the symptom of 2026-11-13-1254 (docs/decompiling.md; listed in docs/symptoms/README.md)*): the intervals for each function's size are in the
   draft's comment, with the one form found that fits (an if/else toggle in Edges, 100 instructions off). It isn't in
   the source, as the bytes don't say which function was the bigger one.
 

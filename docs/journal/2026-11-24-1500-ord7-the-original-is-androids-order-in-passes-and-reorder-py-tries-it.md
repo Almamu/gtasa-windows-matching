@@ -14,7 +14,7 @@ objects; a scratch `sweep.py` over the game's cl 13 units gives 374.
   the first pass and then three held passes, each in Android's order. ProcessDamage (Android's line 1499) calls
   ComputeBodyPartToRemove (1507), defined below it, and the InformFriends/InformGroup functions near the top call the
   Flush defined after them. Ours had been put in an order fitted to its own holds. Written up in
-  docs/symptoms/2026-11-24-1400-*.
+  the symptom of 2026-11-24-1400 (docs/symptoms/README.md) *.
 - *ComputeResponseTaskType's pass* is GetDecisionMakerTypes': Android's in-class body news the class, whose constructor
   comes later in the class, so it's compiled at the end (ord6's rule) and its callers wait. As Android has it (script.cpp's
   definition gone, the COMDAT LINK keeps is script.obj's, the original's 4684f0): sweep 374 to 365 before any reorder,

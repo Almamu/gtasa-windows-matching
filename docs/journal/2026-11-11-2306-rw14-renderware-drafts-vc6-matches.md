@@ -21,10 +21,10 @@
 - In every case tried, VC6 kept a static's arguments on the stack and left out of line the functions cl 13 had to be
   stopped from inlining, so "static in the SDK, external here" and `auto_inline(off)` FAKEMATCHes made for cl 13 are
   worth retrying
-  (docs/symptoms/2026-11-11-2306-vc6-leaves-statics-and-inlining-alone.md). Some still hold under VC6:
+  (docs/decompiling.md (symptom 2026-11-11-2306, listed in docs/symptoms/README.md)). Some still hold under VC6:
   `_rwD3D9LightDirectionalEnable`'s `__forceinline` (sa_modern#1032), resmem's `~flags` tests (sa_modern#821), and anything only drafts call.
 - `try-func.py <file>` compiles rows recorded as drafts with NONMATCHING, so it can't say whether a draft matches in the
-  matching build (docs/symptoms/2026-11-11-2306-a-files-listing-compiles-its-drafts-with-nonmatching.md).
+  matching build (docs/decompiling.md (symptom 2026-11-11-2306, listed in docs/symptoms/README.md)).
 
 **Left**
 - `RwImageCreateResample` (80cd10) differs under VC6 now, against the measurement.

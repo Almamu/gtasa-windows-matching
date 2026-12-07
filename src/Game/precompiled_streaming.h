@@ -2,7 +2,7 @@
 // math.h, Maths.h and Vector.h (which precompiled.h reads through matrix.h) named on their own, in the order
 // streaming.obj's head run of copies (406c90-407410) gives them (sa_modern#4475). build.py makes it with /Yc of PCH_UNIT, as it
 // does the empty one, and compiles build.STREAMING_PCH_UNITS with /FI and /Yu of it. A precompiled inline's copy comes
-// out where the unit's own IL passes the inline's offset in the .pch (docs/symptoms/2026-11-25-1428-*), so this order,
+// out where the unit's own IL passes the inline's offset in the .pch (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), so this order,
 // and the headers with no copy in the run between them, interleave math.h's, CMaths', CVector's, CTimer's,
 // CAnimManager's, CFileMgr's, CStreamingInfo's and CStreaming's copies with those of the headers streaming.cpp parses
 // itself, as the original's run has them: CTimer::GetTimeInMilliseconds after CBaseModelInfo's (406e50), CFileMgr's

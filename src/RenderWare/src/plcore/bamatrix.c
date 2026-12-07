@@ -167,7 +167,7 @@ RwReal _rwMatrixIdentityError(const RwMatrix *matrix)
     RwReal error_w;
 
     /* The three differences from 1 bracketed alike: their bracket nodes put VC6's scheduler region edge where the
-     * original's at.x and up.x copies show it (docs/symptoms/2026-11-13-1532-*); bare, those copies come one multiply
+     * original's at.x and up.x copies show it (the symptom of 2026-11-13-1532 (docs/symptoms/README.md) *); bare, those copies come one multiply
      * early. Only the first one moves anything; the y and z ones compile the same either way (sa_modern#2274) */
     error_x = (mx->x - ((RwReal)1));
     error_x = error_x * error_x + mx->y * mx->y + mx->z * mx->z;

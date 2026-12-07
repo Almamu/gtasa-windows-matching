@@ -14,7 +14,7 @@
   destructible object existed, and the matrices lived for the whole function. `CColPoint` has no destructor:
   TestColPoint in the line-of-sight block gives the same bytes. OurMat and OurMat2 moved into the then-arm, OurMat2 into
   the Width arm, or a third CMatrix in the else arm: the bodies change, and the store stays 6 or 7 blocks from the end.
-- **The passes** (docs/symptoms/2026-11-17-2125-*). After the reverse postorder come `1070be63`, `1070bd12`, `1070ce76`
+- **The passes** (the symptom of 2026-11-17-2125 (docs/symptoms/README.md) *). After the reverse postorder come `1070be63`, `1070bd12`, `1070ce76`
   (the loop pass), `10735b8a`, `10714bd5` and `10714b03`, then `107355ee`, `1072d87e`, `1071c3bd` and `1071c796`.
   - Only the loop pass, `107355ee` and `1071c796` (the edge blocks) changed an order here.
   - `107355ee` holds the threading (`retarget known`), the folding of a local tested against a constant it was just set

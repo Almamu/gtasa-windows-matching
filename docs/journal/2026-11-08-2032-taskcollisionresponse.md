@@ -6,7 +6,7 @@ ComputeRouteRoundBigCar, BuildingAttempt::ComputeRoute and ControlSubTask, WalkR
 DiveFromAttachedEntityAndGetUp::CreateFirstSubTask.
 
 - The subtask switches have a `TASK_FINISHED` case and a `pTask` local that Android doesn't
-  (symptoms/2026-11-08-2032-task-createsubtask-finished-case.md).
+  (the symptom of 2026-11-08-2032 (docs/decompiling.md; listed in docs/symptoms/README.md)).
 - `== true` on a bool return compares with `cmp al, 1` here, while the original tests it, so the port drops Android's `== true`s.
 - `CTaskSimpleHitWall` and `CTaskSimpleCower` have inline constructors in the headers, as the original inlines them at some call
   sites and calls them at others. `CTaskSimpleLookAbout` moved from `taskallocator.cpp` into `TaskAnims.h`.

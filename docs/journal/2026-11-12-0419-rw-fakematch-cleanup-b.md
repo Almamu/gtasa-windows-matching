@@ -18,8 +18,8 @@
 - sa_modern#443, sa_modern#497 and sa_modern#737 had no workaround left on main.
 
 **Learned**
-- docs/symptoms/2026-11-12-0419-vc6-inlines-an-inline-function-defined-after-its-caller.md
-- docs/symptoms/2026-11-11-2338-vc6-drops-a-static-whose-only-out-of-line-caller-is-a-draft.md (extended)
+- docs/decompiling.md (symptom 2026-11-12-0419, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-11-2338, listed in docs/symptoms/README.md) (extended)
 
 **Left** (notes in the code)
 - sa_modern#457 `BMPWriteRow`; sa_modern#563 the InstIndices copies (stepping `mem` is 44 instructions off); sa_modern#850 the three tunnel

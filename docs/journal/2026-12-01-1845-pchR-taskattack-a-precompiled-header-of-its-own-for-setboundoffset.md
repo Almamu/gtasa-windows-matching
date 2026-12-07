@@ -6,7 +6,7 @@ copies. Ours came out with ColModel.h's other copies, where the unit reads ColMo
 Entity.h), long before WeaponInfo.h (`rw2`, sa_modern#4475 7291252282: "a precompiled ColModel.h in that window").
 
 A precompiled inline's copy comes out where the unit's own IL passes the inline's offset in the `.pch`
-(docs/symptoms/2026-11-25-1428-*). So ColModel.h has to be precompiled at an offset between the unit's GetReloadAnim and
+(the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). So ColModel.h has to be precompiled at an offset between the unit's GetReloadAnim and
 GetAttackRange. Moving a header the unit reads ahead of WeaponInfo.h into the `.pch` does two things: it lowers the unit's
 offsets by that header's IL, and, if it comes ahead of ColModel.h in the list, it raises ColModel.h's offset by the same
 amount.

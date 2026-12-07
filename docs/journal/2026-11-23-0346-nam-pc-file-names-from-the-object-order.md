@@ -49,4 +49,4 @@ counts are the same after (843 of 11810 in 147 of 470; COMDATs 7 of 16173; `.tex
 **Learned:** an object can be nothing but its header constants: a file that includes Camera.h and defines nothing
 still has the constants' copies, their initialisers and their guard, and those place it in every data section, while
 the code of the unit they were filed under is elsewhere
-([symptom](../symptoms/2026-11-23-0346-a-header-constant-only-object-is-placed-by-its-data-not-by-the-unit-its-constants-are-filed-under.md)).
+([symptom](../symptoms/README.md)).

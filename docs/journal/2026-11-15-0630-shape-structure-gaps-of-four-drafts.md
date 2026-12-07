@@ -9,7 +9,7 @@ released by idadse 4.4 hours earlier).
   Ours can't pull because the arm's jump to the join goes through a register edge block (`mov ebx, [esp+14h]`,
   L52911 right before the join at `order regs`) that falls into it. So the gap is the allocation gap the draft's
   notes already describe. Android's arm order (`== WEAPONTYPE_UNARMED || ...` as the then-arm) gives the same order
-  and 3823 bytes against 3805. docs/symptoms/2026-11-15-0630-*.
+  and 3823 bytes against 3805. the symptom of 2026-11-15-0630 (docs/symptoms/README.md) *.
 - 5664a0 `CWorld::TestForBuildingsOnTopOfEachOther()` matches. Its extra walks in the sweep came from the draft of
   563950 inlined at both calls in NONMATCHING builds (early 43, weighted 53 < inlT 74). The original calls 563950, so
   its source gave weighted >= 74 there, about 20 more than the draft: a test for any 563950 candidate (which wasn't

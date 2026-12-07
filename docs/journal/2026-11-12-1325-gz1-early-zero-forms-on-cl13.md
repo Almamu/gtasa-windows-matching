@@ -14,7 +14,7 @@ FindObjectToSteal, 56dbd0). Under VC6 the same move changed the registers and th
 counter indexes the store. In the scratch file neither change moved a count between a register and a stack slot, as it
 did under VC6. In 48 of the 62 drafts with an early `xor`, ours already has it at the same instruction as the
 original. The other 14 differ for other reasons, and none of the free game drafts has a find-or-append. So no draft
-matched or got closer. Details are in docs/symptoms/2026-11-12-1325.
+matched or got closer. Details are in the symptom of 2026-11-12-1325 (docs/symptoms/README.md) .
 
 **Decided.** No source changes. Four of the 14 (58b180, 606ba0, 69ea30, 71a220), and FireSniper (73aac0), whose
 original zeroes bl where ours makes a call, are claimed by zsrv's game-pass3 agents for statement-level variant passes, which cover moving zero stores, so they were left alone.

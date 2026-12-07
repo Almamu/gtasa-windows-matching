@@ -5,7 +5,7 @@
 (4633b0, 4633d0), followed by CEntity::GetIsStatic (4633e0). Ours came out where the unit reads Pad.h, late.
 
 A precompiled inline's copy comes out where the unit's own IL passes the inline's offset in the `.pch`
-(docs/symptoms/2026-11-25-1428-*). EnableControlsScript is the last record of Pad.h's 12.2 KB of IL. So with Pad.h
+(the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). EnableControlsScript is the last record of Pad.h's 12.2 KB of IL. So with Pad.h
 precompiled, it lands right ahead of whatever comes next in the list.
 
 `cen12` put Pad.h at each of the 17 places in the short header's list and found no gain (sa_modern#4475): ahead of Timer.h, CTimer's

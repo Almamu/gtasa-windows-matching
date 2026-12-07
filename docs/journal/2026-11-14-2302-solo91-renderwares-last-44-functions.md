@@ -6,7 +6,7 @@
   `push eax` prologues and `fnstcw`/`fldcw` on `_rwdseg` data). None is in config/rewritten.csv. The seven drafts zsrv's
   idavc6r had claimed (75e5e0, 81edc0, 7578c0, 8001e0, 75eed0, 7f8640, 81ea70) were left alone.
 - Matched `_rwFreeListAllocReal` (801c30, sa_modern#366): `heap[i] |= mask;` and `if (freeEntry) break;` after the full-byte
-  if/else (docs/symptoms/2026-11-14-2244-*).
+  if/else (the symptom of 2026-11-14-2244 (docs/symptoms/README.md) *).
 - Swept single-statement forms over the other free drafts with a scratch mutator scored by `tools/rank-drafts.py`
   (compound assignments and back, operands of compares and commutative ops turned round, `!x` and `x == NULL`, `++`
   forms, if/else inverted, adjacent statements swapped, a trailing `break`/`return` test moved after its if/else). No

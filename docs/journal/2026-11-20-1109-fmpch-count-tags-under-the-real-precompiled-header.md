@@ -57,7 +57,7 @@ src/Game/precompiled.h (sa_modern#3573). Each was tried on d77c29aaa with `try-f
   ones (sa_modern#2167, sa_modern#2316, gtasa-windows-matching#3, sa_modern#2547, gtasa-windows-matching#11, gtasa-windows-matching#13) are all in C files, which get none of the precompiled header, so
   nothing changed for them and they weren't retried.
 
-**Learned** (docs/symptoms/2026-11-20-1109-*): apart from 42f3c0, the pieces don't follow the unit's symbol serial at
+**Learned** (the symptom of 2026-11-20-1109 (docs/symptoms/README.md) *): apart from 42f3c0, the pieces don't follow the unit's symbol serial at
 all. Top-of-file `extern int` pads of 250, 500, 1000, 2000, 4000, 8000, 16000 and 32000 left the plain form's bytes
 exactly as they were in these:
 - 457410 (sa_modern#3091);

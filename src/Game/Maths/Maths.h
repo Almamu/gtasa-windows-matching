@@ -80,7 +80,7 @@ public:
 // Defined after the class, where the original's line table has their code: Sqrt's sqrtf at Maths.h:186, RecipSqrt's at
 // 191, Abs's fabsf at 210:9, Min's `<` and `return v1` at 215:9 and 216:3 (an if and an else, eight lines from 213),
 // Max's at 223:9 and 224:3, Clamp's at 235-238 and Eq's `-` and `<` at 246:18 and 246:26, the in-class ones being on
-// 48-69 (docs/symptoms/2026-11-14-0741-cmaths-min-*)
+// 48-69 (the symptom of 2026-11-14-0741 (docs/decompiling.md; listed in docs/symptoms/README.md)*)
 inline float CMaths::Sqrt(float f)
 {
     return sqrtf(f);

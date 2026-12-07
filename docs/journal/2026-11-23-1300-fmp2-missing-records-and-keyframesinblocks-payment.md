@@ -1,7 +1,7 @@
 # 2026-11-23: fmp2, the tags a missing inlined record decided, and KeyFramesInBlock's payment
 
 **Job:** (1) every FAKEMATCH tag that rejected an accessor only because libGTASA's DWARF has no inlined record for it,
-checked with the r15c both-ways object diff (docs/symptoms/2026-11-23-1130-*); (2) the FAKEMATCH issues last commented
+checked with the r15c both-ways object diff (the symptom of 2026-11-23-1130 (docs/symptoms/README.md) *); (2) the FAKEMATCH issues last commented
 before 2026-11-22; (3) sa_modern#3258's KeyFramesInBlock, which needs a +1 next to AnimBlendSequence.h in the precompiled header.
 
 ## Notes as I go
@@ -52,7 +52,7 @@ files restored):
 ### 3. KeyFramesInBlock (sa_modern#3258)
 
 What declarations cost, measured with il-dump on PedGroup.cpp, is in the symptom
-[11-23-1300](../symptoms/2026-11-23-1300-a-declaration-costs-one-plus-its-parameters-named-or-not-and-keyframesinblocks-plus-one-fits-anywhere-ahead-of-weather-h.md).
+[11-23-1300](../symptoms/README.md).
 With the declaration gone (-1), a scratch `extern int` after each include of precompiled.h keeps every count-fragile
 function from Timer.h through pointlights.h and breaks 4e6f60 from weather.h on. So the +1 can go anywhere ahead of
 weather.h in the precompiled header, not only next to AnimBlendSequence.h.
@@ -76,7 +76,7 @@ fmp wrote down stays ready.
 
 ## Learned
 
-- [11-23-1300](../symptoms/2026-11-23-1300-a-declaration-costs-one-plus-its-parameters-named-or-not-and-keyframesinblocks-plus-one-fits-anywhere-ahead-of-weather-h.md):
+- [11-23-1300](../symptoms/README.md):
   a declaration costs 1 plus 1 per parameter, names free; a redeclaration pays again; a friend of an undeclared class
   only moves the class's symbol; KeyFramesInBlock's +1 fits anywhere ahead of weather.h.
 - fmp's both-ways diff cuts both ways: for an accessor whose code is a test the caller's branch absorbs

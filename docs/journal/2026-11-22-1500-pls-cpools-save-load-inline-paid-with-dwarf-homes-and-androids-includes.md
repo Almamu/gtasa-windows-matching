@@ -62,7 +62,7 @@ try-func --all); the windows weren't re-mapped.
    key. Neither did a scan of the in-class bodies ours has and Android's headers lack: each one has a PC copy noted
    for it.
 3. **A class-home and include diff** against Android's headers and the DWARF found what header-pool can't see
-   ([symptom](../symptoms/2026-11-22-1500-androids-header-includes-and-dwarf-homes-are-a-backed-pool-and-header-payments-need-try-func-not-the-shift-map.md)).
+   ([symptom](../symptoms/README.md)).
    Ahead of PedGroup's key, Android's PedGroup.cpp reads 17 game headers that ours doesn't, so it isn't "Android's set
    plus one". Among them are clothes.h, Pad.h, TaskAnims.h, TaskCar.h and TaskGoTo.h, mostly through Events.h's
    includes. Android's RW and OS headers aren't counted here. I measured 18 candidates with il-dump on every fragile

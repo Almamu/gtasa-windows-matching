@@ -7,7 +7,7 @@ inlined, and cl called it at `early=weighted=79` against `inlT=74`.
 gives `weighted = early` and only the callee's cost can move it. That cost is taken with the constant argument folded
 in, and each `||` term of `GetWeapon`'s test on `pPed` is worth 4: written as an if chain the test costs 71, the call
 inlines, and `GetWeapon`'s own bytes (540180) stay the original's
-(docs/symptoms/2026-11-13-0846-each-or-term-of-a-test-on-a-constant-argument-costs-the-inliner-four.md).
+(docs/decompiling.md (symptom 2026-11-13-0846, listed in docs/symptoms/README.md)).
 
 **Decided:** the chain is a FAKEMATCH (sa_modern#2194): it's there for the inliner, there's no Android source for either
 function, and `WeaponJustDown` (which also matches with the chain) keeps its single test. `ResetAverageWeapon`'s

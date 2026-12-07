@@ -2,7 +2,7 @@
 
 **Done:** tried 13 forms for the per-vertex pointer reassignment in `CSprite::Set4Vertices2D` (70e1c0, 70e2d0) and
 `sub_710d50` (710d50). Recorded them in
-[symptoms/11-18-2151](../symptoms/2026-11-18-2151-an-index-variable-stepped-per-vertex-gives-the-same-edges-as-a-pointer-set-again.md).
+[symptoms/11-18-2151](../symptoms/README.md).
 The code is unchanged.
 
 **Learned:** an index local stepped per vertex (`&maVertices[n]`, `n++`) gives the same scheduler edges as setting the

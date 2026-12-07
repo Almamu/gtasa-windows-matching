@@ -3,7 +3,7 @@
 **Done**
 - Took both files off `config/renderware-cl13.txt` (sa_modern#1832). The frame pointer the original keeps came back once the
   matrices are `__declspec(align(16)) D3DXMATRIX`, as `d3dx9math.h` only aligns `D3DXMATRIXA16` for VC7 and later
-  (`docs/symptoms/2026-11-11-2333-vc6-drops-d3dxmatrixa16s-alignment-and-its-frame.md`).
+  (`docs/decompiling.md (symptom 2026-11-11-2333, listed in docs/symptoms/README.md)`).
 - Accepted three drafts that then match: `_rwD3D9VSGetWorldMultiplyTransposeMatrix` (764960),
   `_rwD3D9VSGetWorldNormalizedMultiplyTransposeMatrix` (764a70) and `_rwD3D9VSGetWorldNormalizedTransposeMatrix` (764c60).
   Their notes said cl 13 folds the one-bit identity test into `test` where the original has `and`/`cmp`: VC6 gives the

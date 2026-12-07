@@ -12,7 +12,7 @@ with it `CWeaponInfo::GetAnimLoopEnd`'s out-of-line copy (608f20, 32 bytes), whi
   (55a780, 3 bytes), `CPedGroupDefaultTaskAllocatorChat::AllocateDefaultTask` (5f8180, 9 bytes) and
   `CEventHandler::ComputePotentialPedCollideResponse` (4c2610, 4 bytes). Camera.cpp's `gHCM` pin holds.
 
-**Learned** (docs/symptoms/2026-11-13-0558-*): which of a flag's two outcomes stays in line follows the flag's default,
+**Learned** (the symptom of 2026-11-13-0558 (docs/symptoms/README.md) *): which of a flag's two outcomes stays in line follows the flag's default,
 so a set path's body after the epilogue means the flag started true.
 
 **Decided:** tagged, though the form reads no worse than Android's: nothing but the layout says which was written. The

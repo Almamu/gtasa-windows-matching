@@ -5,17 +5,17 @@ pay2 sa_modern#3528, dwt3 sa_modern#3530, p3c sa_modern#3534, dst sa_modern#3535
 agents' own files (crB sa_modern#3525, crA sa_modern#3526, crC sa_modern#3527, crD sa_modern#3531, crE sa_modern#3532), and wrote up the ones not covered from the
 merged diffs and the passes' result tables:
 
-- [prelude shims scoped to our body, our file or one function, and a rewritten definition header](../symptoms/2026-11-20-0306-a-prelude-shim-can-reach-only-our-body-our-file-or-one-function-and-our-definition-header-can-be-rewritten.md) (p3a, p3b, p3c);
-- [8-bit text and RwRGBA brace-init shims, and the sed'ed symlink tree](../symptoms/2026-11-20-0306-pcs-8-bit-text-and-rwrgba-brace-inits-compile-in-androids-files-through-templates-a-body-only-struct-and-a-sed-ed-symlink-tree.md) (p3b, p3c, dwt3);
-- [a DWARF `CRGBA` local stays tagged while PC's constructor is out of line](../symptoms/2026-11-20-0306-a-dwarf-crgba-local-where-pc-stores-the-four-bytes-stays-tagged-as-pcs-crgba-constructor-is-out-of-line.md) (sa_modern#3534);
-- [an unused bool with const 1 had no initialiser](../symptoms/2026-11-20-0306-an-unused-bool-the-dwarf-gives-const-1-was-declared-without-an-initialiser.md) (sa_modern#3530);
-- [a loop-top row at each pass is a `while`, not a do-while](../symptoms/2026-11-20-0306-a-loop-top-row-repeated-at-each-pass-is-a-while-on-a-flag-set-first-not-a-do-while.md) (sa_modern#3530);
-- [a constant range after the declarations with a line-0 row is a statement](../symptoms/2026-11-20-0306-a-constant-range-that-starts-after-the-declarations-with-a-line-0-row-is-a-statement-not-initialisers.md) (sa_modern#3535);
-- [paying by going round to +64, and Camera's sums after Camera.h](../symptoms/2026-11-20-0306-a-count-fragile-unit-with-no-room-is-paid-by-going-round-to-64-and-camera-follows-the-sum-after-camera-h.md) (sa_modern#3528);
+- [prelude shims scoped to our body, our file or one function, and a rewritten definition header](../symptoms/README.md) (p3a, p3b, p3c);
+- [8-bit text and RwRGBA brace-init shims, and the sed'ed symlink tree](../symptoms/README.md) (p3b, p3c, dwt3);
+- [a DWARF `CRGBA` local stays tagged while PC's constructor is out of line](../symptoms/README.md) (sa_modern#3534);
+- [an unused bool with const 1 had no initialiser](../symptoms/README.md) (sa_modern#3530);
+- [a loop-top row at each pass is a `while`, not a do-while](../symptoms/README.md) (sa_modern#3530);
+- [a constant range after the declarations with a line-0 row is a statement](../symptoms/README.md) (sa_modern#3535);
+- [paying by going round to +64, and Camera's sums after Camera.h](../symptoms/README.md) (sa_modern#3528);
 - and two extensions of files that already had the rule: dwt2's `GetAnimSequences` copy (4d1350) in
-  [the out-of-line copy file](../symptoms/2026-11-19-1233-a-change-that-removes-an-inlines-last-use-in-a-file-drops-its-out-of-line-copy-even-where-it-was-inlined.md),
+  [the out-of-line copy file](../symptoms/README.md),
   and dwt2's unused `orien` moving PreRender, a later function, in
-  [the macro-cast file](../symptoms/2026-11-19-2311-a-macros-cast-is-one-symbol-from-its-site-on-so-it-reaches-only-the-fragile-functions-after-it.md).
+  [the macro-cast file](../symptoms/README.md).
 
 **Learned:** dwt2 read "X isn't in <file>" as "PC called it there", but the out-of-line copy file says cl emits the copy
 wherever the accessor is used, inlined or not, so the extension says PC's text *used* the accessor in that file.
@@ -28,13 +28,13 @@ camgrid0.txt shows Camera's sums are necessary, not enough: 18 of 576 pad pairs 
   (PlaceObject, PlaceFurniture, GetTileCentre);
 - re-running `count-windows.py --reads` after every merge, checking a candidate isn't a PC function under another name,
   `defsites.py` from a scratch directory and the `PAY_N`/`padn.h` pad (pay):
-  [11-19-2311's count-payment file](../symptoms/2026-11-19-2311-a-count-payment-is-a-declaration-libgtasas-dwarf-has-and-no-libgtasa-unit-defines.md);
+  [11-19-2311's count-payment file](../symptoms/README.md);
 - a dispatch macro round a macro argument taking the outer column (p3a):
-  [11-19-1233](../symptoms/2026-11-19-1233-clang-puts-every-token-of-a-nested-macro-at-the-outermost-expansions-column.md)
+  [11-19-1233](../symptoms/README.md)
   (linked from the prelude file);
 - an initialiser starting the range at the declaration, and a const_value showing only a value that never changes
-  (dst): [11-15-1519](../symptoms/2026-11-15-1519-what-libgtasas-location-lists-settle-and-what-they-dont.md);
+  (dst): [11-15-1519](../symptoms/README.md);
 - a declaration costing 1 + 1 per parameter (pay2): crB's
-  [11-20-0038](../symptoms/2026-11-20-0038-parameter-names-cost-no-symbols-and-what-a-function-bodys-statements-cost.md).
+  [11-20-0038](../symptoms/README.md).
 
 **Next:** fold these with the rest when the folder next passes ~20 files.

@@ -786,7 +786,7 @@ void CPacketTrainUpdate::Extract(CVehicle *pVehicle, float Interpolation)
 // read at 45ced0, a 5-byte push 0 at 45cefd, a near jmp at 45cf8f). With the flag set after SetStatus, the ped flags'
 // or takes ecx as the original's does. Kept above CreatePlayerPed, which only matches with this compiled above it.
 // Not dual (solo32, 2026-11-14): Steam's 461500 tests the pool index's sign (`test eax, eax; js`) before GetSlot's
-// flag read, a test 1.0 has nowhere, so Steam's pool getter isn't 1.0's (docs/symptoms/2026-11-14-0645).
+// flag read, a test 1.0 has nowhere, so Steam's pool getter isn't 1.0's (the symptom of 2026-11-14-0645 (docs/symptoms/README.md) ).
 CPed *CReplay::DealWithNewPedPacket(CPacketNewPed *pPacket, bool bPlayer, CPacketPlayerClothes *pClothes)
 {
     CPed *pPed = CPools::GetPedPool().GetSlot(m_PedPoolConversion[pPacket->field_1]);
@@ -963,7 +963,7 @@ void CReplay::MarkEverythingAsNew()
 // Equivalent: the only difference is the padding before the loop, three nops where cl has lea ecx, [ecx] (45d4bd). The
 // function is moved in the cracked exe, so those are rewritten bytes (docs/decompiling.md, moved functions).
 // Not dual (solo32, 2026-11-14): in Steam's 461a70 the inlined FindSizeOfPacket has 0x5c where 1.0 has 0x58, and its
-// blocks in another order, so Steam's FindSizeOfPacket isn't 1.0's (docs/symptoms/2026-11-14-0645).
+// blocks in another order, so Steam's FindSizeOfPacket isn't 1.0's (the symptom of 2026-11-14-0645 (docs/symptoms/README.md) ).
 void CReplay::StreamAllNecessaryCarsAndPeds()
 {
     for (int32 i = 0; i < REPLAY_NUM_BUFFERS; i++)
@@ -1125,7 +1125,7 @@ void CReplay::FindFirstFocusCoordinate(CVector *pCoors)
 // past the test (`retarget known`) and Min's 15.0 store is dead under Max's. The 15.0 arm then ends in its own `jmp`
 // to the join, with Max's test between it and the join, so the late layout pass (10761e35) pulls the test and the
 // join up behind Min's other arm's `jmp`, and the 15.0 arm goes down behind the ternary's `jmp`
-// (docs/symptoms/2026-11-15-0711-the-late-layout-pass-pulls-*). Every one-if form keeps the 15.0 arm right before
+// (the symptom of 2026-11-15-0711 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Every one-if form keeps the 15.0 arm right before
 // the join. The notes below are from before this change; the clamp forms they list are superseded.
 // (shape, 2026-11-15) The 15.0 arm in block terms (dump.py's `regs` dump with the logging compiler): ours is
 // [the `< 15.0` test jp L85749][the `> 3.0` test je L85751][`fstp st(0); fld 3.0` jmp L85751][L85749: `fld 15.0`]
@@ -1325,7 +1325,7 @@ bool CReplay::IsThisPedUsedInRecording(int32 Index)
 // and pPacket in esi, and Index ahead of the switch's value). Each vehicle packet type has its own case with its own
 // test, as FindSizeOfPacket has a return for each type: registers are allocated before cross-jumping, so the six
 // copies count six times for the buffer, Offset and Index and not at all for pPacket, and cross-jumping then leaves
-// the one copy the listing shows (docs/symptoms/2026-11-13-1204-a-register-priority-*). The bytes decide the count:
+// the one copy the listing shows (the symptom of 2026-11-13-1204 (docs/decompiling.md; listed in docs/symptoms/README.md)*). The bytes decide the count:
 // one body under six labels leaves the registers permuted (29 bytes), as do 1+5 and 2+4 (23), and three, four or
 // five bodies, grouped any way tried, are 155 bytes off. The cases' order changes nothing. Case 4 reads through pPacket;
 // through pBuffer[Offset] it's 90 bytes off.
@@ -1775,7 +1775,7 @@ void CReplay::EmptyReplayBuffer()
 // and 4601cd) where cl uses 3a, and a 6-byte jne at 460259 where cl's short one fits. The function is moved in the
 // cracked exe, so these are rewritten bytes.
 // Not dual (solo32, 2026-11-14): Steam's 464970 calls 75a5f0 straight after EndSnapShot's counterpart (74e180), a call
-// 1.0 doesn't have; the rest is VC10's instruction for instruction (docs/symptoms/2026-11-12-1223).
+// 1.0 doesn't have; the rest is VC10's instruction for instruction (the symptom of 2026-11-12-1223 (docs/symptoms/README.md) ).
 void CReplay::TriggerPlayback(uint8 CamMode, float CamX, float CamY, float CamZ, bool bDontLoadScene)
 {
     if (Mode != REPLAY_MODE_RECORD)
@@ -2151,7 +2151,7 @@ void CReplay::Update()
 // Reversed from the asm (Android's replay.cpp is empty), with every case in the original's order and the same calls.
 // The placement news take the pool handle from a variable, as DealWithNewPedPacket's PedRef does: the front end saves a
 // placement argument for the unwind funclet only when it's a variable or has a call in it, and works a plain expression
-// out again inside the funclet (docs/symptoms/2026-11-15-2035-eh-state-numbers-stores-and-funclet-order.md). The camera's
+// out again inside the funclet (docs/decompiling.md (symptom 2026-11-15-2035, listed in docs/symptoms/README.md)). The camera's
 // RwMatrix stores through `RwFrameGetMatrix(pFrame)` each time fold every offset into [frame + k] as the original does,
 // where a `RwMatrix *` local is worked out with `add eax, 10h`. cl 13 can't inline ScaleAll in case 5 by its own
 // scores: with the inliner's loop term (s45, inl_score_site 10771671) it weighs 111 there against inlT 74, and its other

@@ -12,7 +12,7 @@
   - `CBoat::IsSectorAffectedByWake` (6f0e80): `< fRadius + SemiSize` at each test, Android's, for `fRadius += SemiSize;`.
   - `CBoat::ProcessControl` (6f1770): the scorched buoyancy test and drain as Android has them,
     `m_fMass * 0.008f * 100.0f / 125.0f` and `+= m_fMass * -0.001f * 0.008f`, for bracketed constants (cl folds the
-    chain, [11-14-1921](../symptoms/2026-11-14-1921-cl-folds-a-float-constant-chain-only-with-the-variable-first.md)).
+    chain, [11-14-1921](../symptoms/README.md)).
   - `CWeapon::Fire` (742300): the first-person heading `* 180.0f / PI`, Android's, for `* RADTODEG`; line-diff's split
     hunk there goes away.
   - `CPedIntelligence::FlushImmediately` (601640): `GetTaskSecondaryFacialComplex()`, `AddTaskSecondaryPartialAnim` and

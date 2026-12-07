@@ -6,7 +6,7 @@
   FAKEMATCH sa_modern#1891. Their cl 13 notes are gone.
 
 **Learned**
-- docs/symptoms/2026-11-12-0145-vc6-orders-a-returned-or-chain-its-own-way.md: returned as one expression, VC6 picks
+- docs/decompiling.md (symptom 2026-11-12-0145, listed in docs/symptoms/README.md): returned as one expression, VC6 picks
   the ORs' order itself; assigned to a local, or with each byte cast to `RwUInt32`, it follows the source.
 
 **Next**

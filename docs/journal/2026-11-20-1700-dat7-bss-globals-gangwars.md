@@ -6,7 +6,7 @@
   `gbLARiots_NoPoliceCars`, `gbBigWhiteDebugLightSwitchedOn`, the two road-group flags, `gbDebugStuffInRelease` and
   `gGameCracked1`/`gGameCracked2`, in Android's order to the byte. Its `.data` is the two `1.0f` floats at 8cd060
   (`gfLaRiotsLightMult`, `gfTommyFatness`). The `.bss` is in definition order, not reversed, so every global there
-  carries an initialiser of zero ([2026-11-20-1342](../symptoms/2026-11-20-1342-under-the-precompiled-header-zero-initialised-globals-follow-the-plain-ones-in-definition-order.md)).
+  carries an initialiser of zero ([2026-11-20-1342](../symptoms/README.md)).
   The unit has an empty `config/data/Game/Core/Globals.csv`, as Menus.cpp's did, so build.py links it before
   data-rows.py places anything.
 - **gangwars.cpp** (96ab28-96abd4): Android's 27 definitions, in Android's order. The original is the plain ones

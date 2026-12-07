@@ -9,7 +9,7 @@ function's compiled bytes and relocations, and ran the full build whenever a dra
 
 Five header changes help some drafts and move no matched function (six drafts closer in all; re-measured after merging main, where a sixth, `GetLengthFromStart`, stopped helping once sa_modern#1813's train.h brackets were in). None of them alone
 matches a draft. The big movers, `DotProduct` and `MagnitudeSqr`, break matched functions: their brackets act like wrapping
-every call site, and the matched code wants them at only some sites (docs/symptoms/2026-11-11-2133-*). The one
+every call site, and the matched code wants them at only some sites (the symptom of 2026-11-11-2133 (docs/symptoms/README.md) *). The one
 match they showed, `CGlass::BreakGlassPhysically`, is taken with two call-site wraps instead (FAKEMATCH sa_modern#1829).
 
 Leads (drafts that rose most under the rejected `DotProduct`/`MagnitudeSqr` brackets, so worth trying call-site wraps):

@@ -3,7 +3,7 @@
 **Done:** of the 19 .text COMDATs `link7.py --compare` said LINK 7.0 would take from another object than the original's
 (main 739c0a5c1), 12 now come from the object whose run holds them. No byte changed, and no fragile function moved.
 Each change is backed by the copy's place in the original and one more thing
-([symptom](../symptoms/2026-11-22-2211-an-inline-copy-in-the-wrong-object-is-a-use-written-out-or-a-use-the-original-didnt-have.md)):
+([symptom](../symptoms/README.md)):
 
 | Copy | Home | Change |
 |-|-|-|

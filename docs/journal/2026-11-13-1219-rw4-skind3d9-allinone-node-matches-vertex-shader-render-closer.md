@@ -8,7 +8,7 @@ Task: the drafts rw3's triage puts down to order. Claimed on sa_modern#341.
   the instancing call (as `D3D9AtomicAllInOneNode` has it); the dynamic buffer's offset in a local, divided by the
   stride once ahead of the meshes' loop; and the CPU path's resource entry in a local with the header's offset added
   once behind the two arms, which was the whole ebx/ebp swap
-  (docs/symptoms/2026-11-13-1219-vc6-an-offset-added-once-*).
+  (the symptom of 2026-11-13-1219 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - `_rpD3D9SkinVertexShaderAtomicRender` (7c8060) stays a draft: 350 instructions of 468 off to 59 of 452, with the
   original's frame and blocks. What was read off the code is in its comment; the two symptom files
   -vc6-a-value-worked-out-once-* and -vc6-a-load-ahead-of-a-tests-jump-* have the mechanisms.

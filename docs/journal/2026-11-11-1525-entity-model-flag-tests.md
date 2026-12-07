@@ -17,7 +17,7 @@ locals and through `tan`/`tanf`).
 
 **Also done** (#25): `CPathFind::FindNodeCoorsForScript(CNodeAddress, bool *)` (4505e0) matches with the Width test's
 `return` on its own and an `else` round the rest, as in
-[the else symptom](../symptoms/2026-11-11-1230-an-else-after-the-first-return-keeps-its-copy-of-the-shared-return.md):
+[the else symptom](../symptoms/README.md):
 the `||` of the Width and NumberAdjNodes tests kept one copy, and `else if` for the second test matches too. The other
 overload (450780) is still its one Width compare (`mov al` and `cmp al, bl` against `cmp byte ptr [esi + 16h], bl`);
 an `else` and the positive test didn't change it.

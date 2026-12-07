@@ -29,7 +29,7 @@ under a class the maintainer has already accepted (gtasa-windows-matching#16, 20
 not only by Android's text: only `pGlobalVar`'s range covers the case's block (32b8ee-32b8f8). dwcmp can't show this,
 as it compares location shapes. sa_modern#2165's `alpha` is still contradicted: the for's `i` is missing from libGTASA's DWARF
 too, but an r15c splice keeps a body local. Both are in
-[2026-11-20-1846](../symptoms/2026-11-20-1846-which-local-a-merged-switch-case-used-is-in-the-location-list-ranges-not-dwcmps-shapes.md).
+[2026-11-20-1846](../symptoms/README.md).
 The grading of the R and N issues that are still open is on gtasa-windows-matching#16.
 
 **Gates:** see the pull request.

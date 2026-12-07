@@ -18,7 +18,7 @@ and `sub_5DDB60` are left in asm.
 - `ReloadConfig` copies zero `CVector`s, which cl builds once on the stack, and sets the list links through the arrays
   (FAKEMATCH sa_modern#636).
 - `CPlantMgr::Initialise` calls the static `loadGrassModelSet` with registers, so it has to be compiled with it, in
-  `PC_PlantsMgr.cpp` (sa_modern#228) (`docs/symptoms/2026-11-07-0053-...`).
+  `PC_PlantsMgr.cpp` (sa_modern#228) (`the symptom of 2026-11-07-0053 (docs/symptoms/README.md) ...`).
 
 **Decided:** `sub_5DDB60` returns false and nothing calls it. Android has no function like it here, so it has no name and
 is left alone.

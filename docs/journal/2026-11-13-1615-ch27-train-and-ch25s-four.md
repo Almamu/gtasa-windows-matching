@@ -20,7 +20,7 @@
   (result local, early return, `?:`) match on their own and don't change the draft. Note on the tool: cam4's sd.py
   doesn't normalise a scaled index's displacement (`[ecx*4 + 0x804]`), which counts 29 relocations in its 338.
 
-**Learned** (docs/symptoms/2026-11-13-1606-*, two files)
+**Learned** (the symptom of 2026-11-13-1606 (docs/symptoms/README.md) *, two files)
 
 - The rear loop entry's `xor edx, edx` ahead of `mov dx` comes and goes with one scheduler node in that block: a
   bracketed getter adds it. A small test shows the same with two constant stores against three.

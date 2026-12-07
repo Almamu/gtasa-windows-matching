@@ -13,22 +13,22 @@ of ours I cite is as it is on main dfa9bbb28.
 
 New files:
 
-- [11-23-2320, every C-style or named cast costs one symbol](../symptoms/2026-11-23-2320-every-c-style-or-named-cast-costs-its-unit-one-symbol-wherever-its-parsed-a-functional-cast-costs-none-and-libgtasas-conversion-column-shows-whether-the-cast-was-written.md)
+- [11-23-2320, every C-style or named cast costs one symbol](../symptoms/README.md)
   (tools): cpy's measured cast table, crX's `is_cast()` gap, the conversion-column test, CHandShaker's payment, and the
   General.h lead.
-- [11-23-2320, a merged if-chain against a switch](../symptoms/2026-11-23-2320-a-merged-if-chain-keeps-its-first-compare-with-the-operands-load-at-the-conditions-column-a-switch-splits-the-two-and-line-0-for-the-later-compares-shows-neither.md)
+- [11-23-2320, a merged if-chain against a switch](../symptoms/README.md)
   (flow): lds20's rule as swm corrected it, rvs's `||` jump table at the first `||`, and swm's three layout leads.
-- [11-23-2320, an RV note whose premise is a form](../symptoms/2026-11-23-2320-an-rv-note-whose-premise-is-a-statement-form-holds-only-for-the-forms-tried-so-re-splice-it-with-the-dwarfs-type-and-both-senses-of-a-select.md)
+- [11-23-2320, an RV note whose premise is a form](../symptoms/README.md)
   (flow): rvs's five removed notes, the select register, and the three that held.
-- [11-23-2320, r15c can test a cheap `&&`'s second side first](../symptoms/2026-11-23-2320-r15c-can-test-the-second-side-of-a-cheap-and-first-so-read-the-source-order-from-the-and-columns-not-the-instructions.md)
+- [11-23-2320, r15c can test a cheap `&&`'s second side first](../symptoms/README.md)
   (order): CGameLogic::Update.
-- [11-23-2320, constants through a constant local](../symptoms/2026-11-23-2320-cl-13-orders-a-float-expressions-constants-differently-when-one-comes-through-a-constant-local-so-a-backed-local-that-moves-them-is-a-tag-not-an-rv-note.md)
+- [11-23-2320, constants through a constant local](../symptoms/README.md)
   (floats): lds20's Multiplier tag in CCam::Process.
-- [11-23-2320, a parameter's location list](../symptoms/2026-11-23-2320-a-parameters-location-list-says-whether-the-original-reassigned-it-copied-it-or-only-reused-its-register.md)
+- [11-23-2320, a parameter's location list](../symptoms/README.md)
   (locals): pvl's and pvl2's parameter rules.
-- [11-23-2320, a sum before an inlined Sqrt](../symptoms/2026-11-23-2320-a-local-whose-range-starts-on-a-sum-just-before-an-inlined-sqrt-is-assigned-the-sum-and-then-its-root.md)
+- [11-23-2320, a sum before an inlined Sqrt](../symptoms/README.md)
   (locals): pvl2's two PlaceMarkers.
-- [11-23-2320, two same-name DIEs](../symptoms/2026-11-23-2320-two-same-name-dies-one-of-them-in-an-inner-block-whose-row-sits-at-a-declarations-columns-are-a-shadowing-block-declaration.md)
+- [11-23-2320, two same-name DIEs](../symptoms/README.md)
   (locals): flt's AddPedAtAttractor and ControlSubTask.
 
 Extended:

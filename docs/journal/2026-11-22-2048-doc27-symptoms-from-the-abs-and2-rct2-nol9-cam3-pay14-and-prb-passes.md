@@ -9,7 +9,7 @@ location-less `upgrade` (7983) with `GetUpgradeId` inlined at call line 7983.
 
 New file:
 
-- order: [a merged chained store's row column sits on one member's `=`](../symptoms/2026-11-22-2018-a-merged-chained-stores-row-column-sits-on-one-members-equals-so-the-rows-tell-a-chain-from-one-store-a-line.md)
+- order: [a merged chained store's row column sits on one member's `=`](../symptoms/README.md)
   covers rct2's JetPack and CHeli forms with aud25's FxSys caveat, and chn's sa_modern#3835 sweep, which applied it. A
   correction line now sits in 11-20-1526's chained-assignment bullet, whose old reading was wrong.
 

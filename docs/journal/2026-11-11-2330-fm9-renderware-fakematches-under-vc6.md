@@ -12,7 +12,7 @@
   sa_modern#685 while this was under way; this branch was rebased onto it.
 
 **Learned**
-- See docs/symptoms/2026-11-11-2330-vc6-needs-no-argument-copies-do-whiles-or-extern-file-statics.md. VC6 reuses an
+- See docs/decompiling.md (symptom 2026-11-11-2330, listed in docs/symptoms/README.md). VC6 reuses an
   argument's slot by itself, keeps constant-count loops as loops, reloads file statics as the SDK's objects need, and
   inlines a plain function wherever it's defined in the file. It still doesn't inline `_rwD3D9LightDirectionalEnable`
   without `__forceinline`.

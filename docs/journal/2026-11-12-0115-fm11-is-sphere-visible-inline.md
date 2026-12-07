@@ -18,7 +18,7 @@
 
 ## Learned
 
-- docs/symptoms/2026-11-12-0115: score every call site of an inline before writing it out; one site can be the reason.
+- the symptom of 2026-11-12-0115 (docs/symptoms/README.md) : score every call site of an inline before writing it out; one site can be the reason.
 - sa_modern#533: `extern "C"` linkage is a source-level way to get no EH round a `new` under `/GX` (cl's `/EHsc` assumes a C
   function never throws), commented on the issue, not taken.
 

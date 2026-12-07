@@ -1,7 +1,7 @@
 # 2026-11-11: what keeps the last files on config/renderware-cl13.txt
 
 **Done**
-- Corrected `docs/symptoms/2026-11-11-2318-vc6-ob1-keeps-calls-the-sdk-objects-keep.md`: `babinwor.c` is no evidence for
+- Corrected `docs/decompiling.md (symptom 2026-11-11-2318, listed in docs/symptoms/README.md)`: `babinwor.c` is no evidence for
   `/Ob1` (its only `/Ob2` failure is a draft, and the SDK inlines a static there), so only `d3d9vertexdeclaration.c` and
   `d3d9vertexbuffer.c` point to it.
 

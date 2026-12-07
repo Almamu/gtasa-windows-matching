@@ -3,7 +3,7 @@
 **Done**
 - Read VC6's (C2.DLL 9044) inliner in an IDA copy: the budget (`10740f87`), the call list (`107389ac`), the walk
   (`107388f3`), the verdict (`1075cdd1`), the charge (`1075ceda`) and the walk of a callee's copy (`1075cf8a`). The rule is
-  in docs/decompiling.md#vc6s-inliner and docs/symptoms/2026-11-14-1107-*.
+  in docs/decompiling.md#vc6s-inliner and the symptom of 2026-11-14-1107 (docs/symptoms/README.md) *.
 - The size C2 compares is the front end's, read from the IL, so its costs were measured with the logging compiler on
   about 170 one-line functions; the table is in the symptom. Functions built to a predicted size (40, 41, 65, 67, 91, 92,
   100) logged exactly that size.

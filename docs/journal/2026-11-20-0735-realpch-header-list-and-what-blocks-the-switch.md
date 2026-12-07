@@ -3,7 +3,7 @@
 **Done:** steps 1-3 of adopting the original's real precompiled header landed or are open: sa_modern#3552 (one SinTabel body),
 sa_modern#3553 (the stand-in classes), sa_modern#3556 (UserTracks.cpp's and TexturePool.cpp's clashes). Then the list was chosen and the
 fragile functions were measured under it. Nothing in the build changes here: this entry and its symptom
-(docs/symptoms/2026-11-20-0735-*) are the results.
+(the symptom of 2026-11-20-0735 (docs/symptoms/README.md) *) are the results.
 
 **Learned:**
 - **The list:** pchbss's 19 headers and ColStore.h. ColStore.h's three sa_modern#3382 bodies go back in the class with ColStore.cpp's

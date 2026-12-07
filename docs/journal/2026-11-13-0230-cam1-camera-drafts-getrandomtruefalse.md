@@ -6,9 +6,9 @@
 
 - `Process_DW_PlaneSpotterCam` (51c250) and `Process_DW_HeliChaseCam` (51a740) match. Both stored a random bool where
   the original goes through al; General.h's `CGeneral::GetRandomTrueFalse` as an if and else gives that
-  (docs/symptoms/2026-11-13-0230-getrandomtruefalse-*). HeliChaseCam then takes Android's branch order (the invalid case
+  (the symptom of 2026-11-13-0230 (docs/decompiling.md; listed in docs/symptoms/README.md)*). HeliChaseCam then takes Android's branch order (the invalid case
   first, then the two random bools), keeps the bracket round src.x's lerp, and needs gHCM's `extern` ahead of
-  `AvoidTheGeometry`'s statics for its symbol number (docs/symptoms/2026-11-13-0230-process-dw-helichasecam-*).
+  `AvoidTheGeometry`'s statics for its symbol number (the symptom of 2026-11-13-0230 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - The body change makes `CCarCtrl::ChoosePoliceCarModel` and `InteriorGroup_c::SetupHousePeds` test the bool again, so
   their ternaries are if/else now. Those, the bracket and gHCM's place are FAKEMATCH sa_modern#2103.
 - The PedGroup.cpp pad (sa_modern#1602) flips: with 36 declarations instead of 38 it matches (of 30-41 only 36 did). Left at 38 for

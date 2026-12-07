@@ -64,7 +64,7 @@ last: `CAEPedAudioEntity::Service` (4e2ee0), `CAEVehicleAudioEntity::ProcessPlay
 `GetMass()`, 17 to 13). Most of these are `m_pRwObject` against `GetRwObject()`. Some of the moves may be the
 swap reading another class's member of the same name rather than the count: they weren't read one by one.
 
-**Learned** (docs/symptoms/2026-11-13-1428-*, two files)
+**Learned** (the symptom of 2026-11-13-1428 (docs/symptoms/README.md) *, two files)
 
 - Turning every comparison round, one at a time, finds the `if`s over loops whose spelling the kept entry tests show,
   and only a sequence diff sees it: by bytes the three right changes to 56ba00 look 50% worse.

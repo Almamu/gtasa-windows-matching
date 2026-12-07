@@ -4,7 +4,7 @@
 was 76 bytes off, every one a stack offset.
 
 **Learned:** `frame-model.py original` put each local at its offset in the original, and the table had two shapes
-in it (docs/symptoms/2026-11-13-0912-a-local-in-two-slots-is-two-variables-and-two-locals-in-one-slot-can-be-one.md):
+in it (docs/decompiling.md (symptom 2026-11-13-0912, listed in docs/symptoms/README.md)):
 `X`, `Y` and `Index` were each at two offsets, one per loop nest, so each nest declares its own (46 bytes left);
 and `DiffX`/`DiffX2` and `DiffY`/`DiffY2` were each at one offset, so the second differences go back into `DiffX`
 and `DiffY` (matches). Not needed: Android's `DotP2`, and any order of the sums.

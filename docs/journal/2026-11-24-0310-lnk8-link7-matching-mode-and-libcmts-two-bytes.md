@@ -42,7 +42,7 @@ two `+0x0` rows (MD5Init, `__rxD3D9VertexShaderConstants`) are the first names o
     machine. Nothing was changed for it.
 - *event.cpp's `.bss` (asm/'s c8cdbc).* `bss-order.py` under the precompiled header gives MIN, 1_50, 100_3_6, GA,
   G_fGravity, GV. The original has GA, MIN, 1_50, 100_3_6, GV, G_fGravity at c8cdcc-c8cde4, which is crS's order
-  without the precompiled header (docs/symptoms/2026-11-21-0831-*). The build has no per-file setting for that, and
+  without the precompiled header (the symptom of 2026-11-21-0831 (docs/symptoms/README.md) *). The build has no per-file setting for that, and
   it won't get one. `LastFiveKeyPresses[5]` would fill c8cdb8-c8cdcc. It can't move alone, though: it would be in
   event.obj's one `.bss` section with the constants, which ld places through config/aliases into asm/'s file. So it
   stays as it is.

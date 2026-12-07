@@ -19,7 +19,7 @@
   whose asm label is `RwLightStreamWrite`, and the name check only trusts recorded names of matching functions.
 - `RpClumpStreamGetSize` is the cleanest case of the drafts that push registers on entry: everything but the prologue
   matches. No flag or source shape gave both the entry pushes and an epilogue per return
-  (`docs/symptoms/2026-11-11-1048-cl-sinks-pushes-past-a-straight-early-return.md`).
+  (`docs/decompiling.md (symptom 2026-11-11-1048, listed in docs/symptoms/README.md)`).
 
 ## Next
 

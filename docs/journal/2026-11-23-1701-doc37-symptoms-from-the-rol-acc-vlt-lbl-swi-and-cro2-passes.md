@@ -27,17 +27,17 @@ lbl's splice objects (`fm/lbl/cc/rows_*.txt`) give the line-0 and real-line stor
 
 New files:
 
-- [11-23-1635, same-typed locals swapped by Android's drafting](../symptoms/2026-11-23-1635-same-typed-locals-androids-drafting-swapped-show-only-in-their-location-lists-so-vote-by-the-def-and-use-rows-lines-and-by-column-only-at-an-arithmetic-operator.md)
+- [11-23-1635, same-typed locals swapped by Android's drafting](../symptoms/README.md)
   (locals) covers rol's def/use method. It says to vote by line, and by column only at an arithmetic operator. It also
   covers settling `a = b` pairs by def rows, and notes that parameters can't swap.
-- [11-23-1635, a reference accessor of a global object](../symptoms/2026-11-23-1635-a-reference-accessor-of-a-global-object-leaves-no-inlined-record-so-only-the-columns-shift-shows-it.md)
+- [11-23-1635, a reference accessor of a global object](../symptoms/README.md)
   (calls) covers acc's column arithmetic. It notes that Android's friend comments are wrong at those sites, and that
   RenderFogEffect's member read from folded 11-14-2039 was taken back.
-- [11-23-1635, ranges, rows and DIE orders give a local's statement shape](../symptoms/2026-11-23-1635-libgtasas-ranges-rows-and-die-orders-give-a-locals-statement-shape-a-separate-assignment-the-order-first-set-a-copy-in-an-else-arm-or-an-if-not-a-ternary.md)
+- [11-23-1635, ranges, rows and DIE orders give a local's statement shape](../symptoms/README.md)
   (locals) holds vlt's four rules.
-- [11-23-1635, clang 5 emits no label DIEs](../symptoms/2026-11-23-1635-clang-5-emits-no-label-dies-so-libgtasas-dwarf-cant-back-or-rule-out-a-goto-but-a-splice-tells-a-goto-from-a-duplicated-tail-by-its-line-0-row.md)
+- [11-23-1635, clang 5 emits no label DIEs](../symptoms/README.md)
   (flow) is lbl's.
-- [11-23-1635, a compare at the switch keyword's column](../symptoms/2026-11-23-1635-a-compare-at-the-switch-keywords-column-is-a-one-case-switch-when-the-operands-load-or-the-case-bodys-row-three-lines-down-confirms-it-a-braced-arms-closing-brace-puts-a-locals-select-there-too.md)
+- [11-23-1635, a compare at the switch keyword's column](../symptoms/README.md)
   (flow) holds swi's sweep and its rules: if-conversion, the body row, chance pairs, and switch to if.
 
 Extended:

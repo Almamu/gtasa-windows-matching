@@ -5,7 +5,7 @@
 compiled file that already emits a copy with the same bytes under one name, next to the copy. Nothing in `asm/` refers to
 them.
 
-**Decided:** the same filters as part 1 ([symptoms](../symptoms/2026-11-11-0641-unreferenced-copies-found-by-their-bytes.md)).
+**Decided:** the same filters as part 1 ([symptoms](../symptoms/README.md)).
 
 **Next:** the 63 candidates with no emitter nearby could be looked at one by one, by what the file next to each would
 emit once more of it is translated.

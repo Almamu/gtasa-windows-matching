@@ -23,7 +23,7 @@ pick is set by the other units' windows.
 **Not landed:** CPools::Save and Load inline in Pools.h keep their bytes, but the move costs 4 ahead of PedGroup.cpp's
 key, which sits at the top of its window. Paying it would need 55-60 backed symbols ahead of that key, or a backed
 removal of 4-9, and neither is in the pool
-([symptom](../symptoms/2026-11-22-0900-cpools-save-and-load-inline-cost-pedgroups-key-4-and-nothing-backed-pays-55.md)).
+([symptom](../symptoms/README.md)).
 The bank loaders weren't moved. Their evidence says one object, and its alphabetical slot is AEPCBankLoader.cpp's,
 not AEBankLoader.cpp's
-([symptom](../symptoms/2026-11-22-0700-the-bank-loader-object-sorts-where-aepcbankloader-cpp-would-not-where-aebankloader-cpp-would.md)).
+([symptom](../symptoms/README.md)).

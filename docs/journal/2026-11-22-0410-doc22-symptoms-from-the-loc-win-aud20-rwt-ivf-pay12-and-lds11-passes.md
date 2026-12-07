@@ -14,13 +14,13 @@ checked by hand.
 
 New files:
 
-- tools: [VC6's symbol count includes type declarations](../symptoms/2026-11-22-0402-vc6s-symbol-count-includes-type-declarations-so-check-the-dwarf-for-types-our-file-merged-before-calling-a-placement-count-blocked.md)
+- tools: [VC6's symbol count includes type declarations](../symptoms/README.md)
   (rwt, RpClumpClone's two extension types);
-- calls: [a VC6 inline helper whose only job is a local's scope is a bare block](../symptoms/2026-11-22-0402-under-vc6-an-inline-helper-whose-only-job-is-a-locals-scope-gives-the-same-bytes-as-a-bare-block-with-that-local.md)
+- calls: [a VC6 inline helper whose only job is a local's scope is a bare block](../symptoms/README.md)
   (rwt, sa_modern#2547's 7c78a0 helper);
-- classes: [a mobile class that drops members keeps its neighbours' order](../symptoms/2026-11-22-0402-a-mobile-class-that-drops-a-run-of-members-keeps-its-neighbours-order-so-a-placeholder-beside-a-named-member-used-as-androids-text-uses-the-dwarf-name-takes-it.md)
+- classes: [a mobile class that drops members keeps its neighbours' order](../symptoms/README.md)
   (ivf, five CMenuManager members);
-- tools: [an extern that only gives a global its number early is an unbacked count key](../symptoms/2026-11-22-0402-an-extern-that-only-gives-a-global-its-symbol-number-early-is-an-unbacked-count-key-so-check-cwbases-decl-site-and-removing-it-is-a-fix.md)
+- tools: [an extern that only gives a global its number early is an unbacked count key](../symptoms/README.md)
   (pay12, gHCM and sa_modern#3622).
 
 Extended rather than duplicated:

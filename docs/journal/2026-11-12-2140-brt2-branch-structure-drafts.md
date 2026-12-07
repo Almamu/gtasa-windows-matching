@@ -23,6 +23,6 @@ The drafts `nearmiss/branch-only.txt` (sa_modern#2064) lists as off only in bran
 - `sub_710d50` (710d50, 326 bytes): not branch structure (store scheduling); the helpers' statement orders were worse.
 
 **Learned**
-- docs/symptoms/2026-11-12-2138-merged-cases-still-set-which-copy-a-third-case-keeps.md
-- docs/symptoms/2026-11-12-2139-a-flag-checked-once-orders-the-two-returns.md
+- docs/decompiling.md (symptom 2026-11-12-2138, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-2139, listed in docs/symptoms/README.md)
 - Variant runner: `/home/owner/.cache/gtasa-pc/helpers/brt2/` (helpers/brt/var.py repointed, and the variant files used here).

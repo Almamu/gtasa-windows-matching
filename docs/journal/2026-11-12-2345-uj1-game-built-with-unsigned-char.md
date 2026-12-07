@@ -6,7 +6,7 @@ on VC6 without it) onto main and made the build match with it.
 - The one difference `/J` made was `CEventHandler::ComputePotentialPedCollideResponse` (4c2610; the build's 0xc1bd4 is a
   file offset, 4c27d4): its `"CompPotPedCollResp"` literal moved from 47 to 57 mod 64, into the 55-63 window that swaps
   its two task pointer loads. The +10 is XUTILITY's `const char *` `lexicographical_compare`, which only `_CHAR_UNSIGNED`
-  declares, read through PedAttractor.h's `<vector>` (docs/symptoms/2026-11-12-2326-*).
+  declares, read through PedAttractor.h's `<vector>` (the symptom of 2026-11-12-2326 (docs/symptoms/README.md) *).
 - Fix: `#include "../Audio/PC/GlobalSpeechContexts.h"` right after `EventHandler.h`, where Android's EventHandler.cpp has
   it, and the speech contexts by name as Android writes them (they were numbers with the names in comments). The
   literal is at 49 mod 64 on main after sa_modern#2088: 5 symbols of room up, 49 down. No pad.

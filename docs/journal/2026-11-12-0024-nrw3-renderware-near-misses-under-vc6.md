@@ -14,7 +14,7 @@
   compiled. `RwMatrixScale` (7f22c0) is 12 bytes off (was 40), `RwTextureCreate` (7f37c0) 4 (was 11).
 
 **Learned**
-- docs/symptoms/2026-11-12-0024-*: VC6 follows the SDK macros' brackets; folds `x / c` into the reciprocal at full
+- the symptom of 2026-11-12-0024 (docs/symptoms/README.md) *: VC6 follows the SDK macros' brackets; folds `x / c` into the reciprocal at full
   precision; merges a cached-state setter written in each branch; can need a called draft's definition above the caller;
   and places loads by a statement's place. The early-return file (2318) has four more cases.
 - `SortVertsByMaterialCB` (75e230) matches under VC6 but is a static whose only caller is a draft

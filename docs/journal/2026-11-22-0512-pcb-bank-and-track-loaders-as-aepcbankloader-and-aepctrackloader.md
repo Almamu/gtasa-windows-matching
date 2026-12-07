@@ -2,7 +2,7 @@
 
 **Done:** AEBankLoader.cpp and AEMP3BankLoader.cpp are now AEPCBankLoader.cpp and AEPCTrackLoader.cpp, as the
 maintainer approved after inl3's evidence
-([symptom](../symptoms/2026-11-22-0700-the-bank-loader-object-sorts-where-aepcbankloader-cpp-would-not-where-aebankloader-cpp-would.md)).
+([symptom](../symptoms/README.md)).
 - AEPCBankLoader.cpp has all 21 CAEBankLoader and CAEMP3BankLoader functions in address order. cl 13 emits them in the
   original's order (4dfb10 to 4e08f0), with Initialise held back to last as the original has it. `reorder.py` finds 0
   of 21 out of place. The file doesn't include Camera.h, as the bank object has no header constant.
@@ -17,7 +17,7 @@ definition in the same file, a `for` there lets cl inline it (`weighted=56` agai
 4e01b0. The `while` and a `do`/`while` both keep the call. The old `for` and four variants of it inlined it: nested `if`s, a
 pointer local, the first test split into two, and `!m_bInitialised` merged into the first test. The loop is PC-only, so
 the comment is a plain note (classes T and P1) and needs no FAKEMATCH
-([symptom](../symptoms/2026-11-22-0512-a-for-loop-ahead-of-a-call-can-make-it-inline-where-the-same-loop-as-a-while-keeps-the-call.md)).
+([symptom](../symptoms/README.md)).
 
 `link7.py --compare` on main 7da0de65e, before and after:
 - COMDATs from another object: 138 to 127;

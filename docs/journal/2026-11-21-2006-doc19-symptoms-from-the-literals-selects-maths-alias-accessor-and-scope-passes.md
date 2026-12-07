@@ -8,19 +8,19 @@ rows for FindSector (278:4 four lines after the test at 274).
 
 New files:
 
-- flow: [a select's row and column give its source shape](../symptoms/2026-11-21-1958-a-selects-row-and-column-give-the-source-shape-ternary-if-else-braced-or-not-init-then-if-or-switch.md)
+- flow: [a select's row and column give its source shape](../symptoms/README.md)
   (lds9's braced returns and sel's table of r15c placements, with StartFrenzy's switch);
-- calls: [expand MIN/MAX before counting helper records](../symptoms/2026-11-21-1958-expand-min-and-max-before-counting-a-functions-inlined-helper-records-as-a-macro-names-each-argument-twice.md)
+- calls: [expand MIN/MAX before counting helper records](../symptoms/README.md)
   (mth, SetupSuspensionLines, and Camera's CMaths RV notes);
-- floats: [a Sqrt record with no Magnitude record is a 2D sum](../symptoms/2026-11-21-1958-a-sqrt-record-with-no-magnitude-record-and-no-row-for-z-is-a-2d-sum-written-out.md)
+- floats: [a Sqrt record with no Magnitude record is a 2D sum](../symptoms/README.md)
   (GrabPhone; the boats' Magnitude the other way);
-- floats: [a predicated store of 0.0 is a conditional zero store](../symptoms/2026-11-21-1958-a-predicated-store-of-0-0-with-no-record-is-a-conditional-zero-store-so-libgtasas-dist2d-zeroes-z-and-calls-magnitude.md)
+- floats: [a predicated store of 0.0 is a conditional zero store](../symptoms/README.md)
   (World's two Dist2D sector lists, RV);
-- tools: [an alias row is used only through a relocation in a kept section](../symptoms/2026-11-21-1958-an-alias-row-is-used-only-when-a-relocation-in-a-kept-section-names-it-and-each-data-placement-leaves-its-units-local-rows-stale.md)
+- tools: [an alias row is used only through a relocation in a kept section](../symptoms/README.md)
   (als; re-run its stale.py after each sa_modern#2746 placement);
-- tools: [alias rows that must stay](../symptoms/2026-11-21-1958-alias-rows-that-must-stay-though-their-unit-doesnt-use-them-contested-names-a-librarys-string-and-constants-into-another-units-data.md)
+- tools: [alias rows that must stay](../symptoms/README.md)
   (contested names, LIBCMT's `(null)`, constants, and the data rows `record()` re-adds);
-- locals: [reordering plain declarations is byte-neutral](../symptoms/2026-11-21-1958-reordering-plain-local-declarations-is-byte-neutral-under-cl-13-so-declare-where-the-dwarf-does-and-leave-the-assignment-in-place.md)
+- locals: [reordering plain declarations is byte-neutral](../symptoms/README.md)
   (scp; the two initialiser swaps and watercannon's `= false`).
 
 Extended rather than duplicated:

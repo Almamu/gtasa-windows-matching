@@ -12,7 +12,7 @@
 
 Only then come the unit's own functions, starting with AnimManagerReturnZero (4d38d0).
 
-A precompiled inline's copy comes out where the unit's own IL passes the inline's offset in the `.pch` (docs/symptoms/2026-11-25-1428-*). Without the AtomicModelInfo.h line, under the old list, AnimManagerReturnZero (U 30067) comes ahead of the last five records (CAnimBlendAssociation's and CAnimBlock's, P ~32000-33500): 6 copies out, 0 own out (rt2b measured the same).
+A precompiled inline's copy comes out where the unit's own IL passes the inline's offset in the `.pch` (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *). Without the AtomicModelInfo.h line, under the old list, AnimManagerReturnZero (U 30067) comes ahead of the last five records (CAnimBlendAssociation's and CAnimBlock's, P ~32000-33500): 6 copies out, 0 own out (rt2b measured the same).
 
 Draw.h and matrix.h sat ahead of the animation headers in the list. Taking them out has two effects:
 - every record after them sits lower;

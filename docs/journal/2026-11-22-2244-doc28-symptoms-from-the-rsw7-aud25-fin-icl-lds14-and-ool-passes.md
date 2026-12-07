@@ -9,12 +9,12 @@ rows, PC's exe and libGTASA's DWARF dump. In PC's exe, 6b5a10 calls 4afcf0 twice
 
 New files:
 
-- locals: [a constructor costs a call only outside its own unit](../symptoms/2026-11-22-2235-a-constructor-costs-a-call-only-outside-its-own-unit-and-config-matcheds-ctor-rows-include-header-inline-copies.md).
+- locals: [a constructor costs a call only outside its own unit](../symptoms/README.md).
   It has aud25's and ool's rules in one place: COMDAT copies in config/matched's constructor rows, CRGBA's inline
   default constructor, the per-unit rule (GetMouseSetUp, and EditCodesForControls' GetPad), and scanning by type. It
   also covers ool's eleven notes and the other-direction check. 11-22-1800 now links to it and says the same about
   inline constructors, so the two agree.
-- tools: [libGTASA's inlined-call lines place statements line-diff can't](../symptoms/2026-11-22-2235-libgtasas-inlined-call-lines-place-statements-line-diff-cant-and-icls-kit-compares-them-for-every-function.md).
+- tools: [libGTASA's inlined-call lines place statements line-diff can't](../symptoms/README.md).
   It covers icl's kit, what each script does, its output paths and the kinds of mismatch, with counts.
 
 Extended rather than duplicated:

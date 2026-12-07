@@ -17,7 +17,7 @@
 
 **Learned**
 - A `sa_modern#615` between two fmuls competes with the integer loads that follow a call, and a load carries the memory-read
-  flag's 32 height units, so the bracket's node almost never wins (docs/symptoms/2026-11-16-1734-...).
+  flag's 32 height units, so the bracket's node almost never wins (the symptom of 2026-11-16-1734 (docs/symptoms/README.md) ...).
 - `try-func --accept` wrote four bogus CRT alias rows (`__ftol2,__floor_pentium4 + 272`, `__CIpow`, `__CIasin`,
   `__CIacos`) since the CRT comes from LIBCMT (sa_modern#2877); no other unit has such rows, so they were dropped and the
   build still matches.

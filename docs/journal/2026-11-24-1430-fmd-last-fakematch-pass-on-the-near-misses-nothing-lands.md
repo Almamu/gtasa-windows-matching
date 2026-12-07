@@ -18,14 +18,14 @@ of lines.
     change nothing, or move all four numbers by the same amount.
   - **The one odd step.** With D3DCOLOR's conversions in named locals, UBYTE4N comes out in the SDK object's order. But
     then D3DCOLOR's remainder reads its bytes from the locals, where the object loads them from dst.
-  - Symptom: [2026-11-24-1430 (parity)](../symptoms/2026-11-24-1430-vc6-statement-shapes-move-a-functions-address-temporaries-together-so-their-parity-holds.md).
+  - Symptom: [2026-11-24-1430 (parity)](../symptoms/README.md).
 - **sa_modern#2547** (_rwD3D9DecompressDXT1 81e720). The flag form is still 10 lines off.
   - **Labels.** The SDK object's `$L` labels match ours whether the helper is written out or not, so they are no
     evidence either way.
   - **The col_2/col_3 swap** is a priority tie decided by first reference. The helper's call refers to its arguments
     right to left, so col_3 comes first. Written out, col_2 does.
   - **Reorders.** Making col_3 come first by reordering the arms or the interpolations is 122 or 141 lines off.
-  - Symptom: [2026-11-24-1430 (right to left)](../symptoms/2026-11-24-1430-vc6-an-inlined-call-refers-to-its-pointer-arguments-right-to-left.md).
+  - Symptom: [2026-11-24-1430 (right to left)](../symptoms/README.md).
     I didn't re-try d3d9convrt.c's helper: written out, its early return from a nested loop needs a goto or a flag.
 - **sa_modern#2291** (bacamera.c).
   - **The SDK macros.** rwplcore.h's `RwV3dScale` and `RwV3dIncrementScaled`, used as they are, are 9 and 14 lines

@@ -1,7 +1,7 @@
 # 2026-11-29: sa_modern#3750 (own4) the last four own functions in place by three accepted FAKEMATCH forms
 
 **Asked (maintainer, 2026-11-29):** the user accepted the three forms that own4's
-[earlier entry](2026-11-29-0500-own4-the-last-four-own-functions-out-of-place-no-backed-form-three-invented-ones-measured-and-one-cause-for-taskanims-and-pathfind.md)
+[earlier entry](2026-11-29-0500-own4-the-last-four-own-functions-out-of-place-no-backed-form-three-invented.md)
 (sa_modern#4364) measured as FAKEMATCH: T (Timer), A (TaskAnims) and S (StencilShadows). The job was to land them, each tagged under
 a cleanup issue of its own, and to confirm that `link7.py --compare` shows 0 own functions out of place.
 

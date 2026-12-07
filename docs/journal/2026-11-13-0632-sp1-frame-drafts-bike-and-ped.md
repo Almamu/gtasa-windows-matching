@@ -23,7 +23,7 @@ variable holding both values is both moves at once.
 **Learned**
 - A local in the wrong slot can be a local the original doesn't have: the value is kept in another one that's in scope.
   The sign is a variable that would need more references than its own statements can give it
-  (docs/symptoms/2026-11-13-0632-*).
+  (the symptom of 2026-11-13-0632 (docs/symptoms/README.md) *).
 - Android's source has the same declarations in both places (`float fAdhesiveScalar, fAdhesiveLimit;` ahead of the steer
   block that doesn't use the second; `fHitGround` declared with the hurt speeds, long before its first use there), so a
   declaration that looks early is worth a look.

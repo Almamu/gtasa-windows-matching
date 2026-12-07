@@ -30,7 +30,7 @@ decision).
   `png_set_sRGB_gAMA_and_cHRM` (7d2220), `png_set_rgb_to_gray` (7d6030), `png_init_read_transformations` (7d61a0),
   `png_build_gamma_table` (7da080), `png_write_gAMA` (7db190) and `png_write_cHRM` (7dbcb0). RenderWare's copy of libpng
   converts every `double` cast to an int with rwplcore.h's `int32fromreal`, so no flag of the release's source gives their
-  bytes ([symptom](../symptoms/2026-11-16-1307-renderware-s-libpng-converts-floats-with-int32fromreal.md)).
+  bytes ([symptom](../symptoms/README.md)).
 - The linker kept the members' sections in their order and dropped the unused ones. compress.c, gzio.c, uncompr.c,
   pngpread.c, pngvcrd.c and pnggccrd.c have nothing in the exe.
 - In ld's map, a COFF name shows without its leading underscore. So the CRT's `_free`, `_malloc`, `_calloc`, `_strtod`,

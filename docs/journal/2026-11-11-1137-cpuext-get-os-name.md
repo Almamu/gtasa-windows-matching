@@ -11,7 +11,7 @@
 ## Learned
 
 - A `memset` of a large local struct, followed by a call, makes cl 13 align the frame in most shapes tried
-  (docs/symptoms/2026-11-11-1137-a-memset-local-can-align-the-frame.md).
+  (docs/decompiling.md (symptom 2026-11-11-1137, listed in docs/symptoms/README.md)).
 
 ## Left
 

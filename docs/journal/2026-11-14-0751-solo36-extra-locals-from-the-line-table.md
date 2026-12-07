@@ -6,7 +6,7 @@ as they sit on CMaths::Min/MIN, which solo31 and solo38 are changing. sa_modern#
 ## What was done
 
 Seven locals are gone, each replaced by what the original's DWARF and line table show
-(docs/symptoms/2026-11-14-0751-*). The whole build still matches:
+(the symptom of 2026-11-14-0751 (docs/symptoms/README.md) *). The whole build still matches:
 
 | Site | Now |
 |---|---|

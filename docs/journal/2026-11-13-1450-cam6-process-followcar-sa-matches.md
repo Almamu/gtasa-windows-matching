@@ -13,7 +13,7 @@ bytes as the asm has them, so it's a plain accept.
   pVehicle->GetMatrix().GetForward())`). With the draft's forms of those three statements no count from 1 to 8 does.
 - The three locals are Android's: `dA` and `dB` for the two tolerance tests, and `bTopCast`, which Android sets beside
   `gTopSphereCastTest` and reads in mobile-only code. `dA` and `dB` without it leave the 4 bytes, `bTopCast` alone 8
-  (docs/symptoms/2026-11-13-1448-*).
+  (the symptom of 2026-11-13-1448 (docs/symptoms/README.md) *).
 - An inline getter returning an `int` (`GetVehicleType()`) leaves one symbol per call in that count and one returning
   an `int16` (`GetModelIndex()`) none; an unused getter call and a bare declaration leave none either.
 

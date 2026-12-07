@@ -8,7 +8,7 @@ variants of it (a store copy per outer test, the Width arm left by `goto` to the
 to the else store) and 13 toys (tail merges with fallen-into and jumped-into copies, `sunk`, a switch, loops with
 `continue` arms and an else store, register edge blocks). I also reran hd21's J mode at the earlier sites.
 
-**Learned** (docs/symptoms/2026-11-18-0230-*):
+**Learned** (the symptom of 2026-11-18-0230 (docs/symptoms/README.md) *):
 - Between register allocation and the late pass, new jump tuples come from only two places. One is register
   allocation's edge blocks: a block that isn't next to its target ends in a `jmp` to it, and the block that used to fall
   into the target gets a `jmp` there. The other is the tail call (`jmp f`) made between `1075632d(0)` and `(1)`. On the

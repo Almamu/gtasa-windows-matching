@@ -18,6 +18,6 @@ partner tasks' `m_taskType = GetTaskType();` (sa_modern#4269).
   text has 1; differences of +1 and +2 lines are common in that unit. SetDefaultPreferences' controller case has 6
   (2667-2672) right ahead of SetUpAndDownInverted's call_line 2673. Neither function's Android text calls them.
 
-**Learned:** docs/symptoms/2026-11-27-1738-*. Kit: `~/.cache/gtasa-pc/fm/evi/`.
+**Learned:** the symptom of 2026-11-27-1738 (docs/symptoms/README.md) *. Kit: `~/.cache/gtasa-pc/fm/evi/`.
 
 **Next:** the Android side of sa_modern#4269 (its constructors could read the same way) is an issue on gtasa-android-matching.

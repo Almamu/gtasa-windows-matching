@@ -23,22 +23,22 @@ sa_modern#3607, aud8 sa_modern#3609, hdl sa_modern#3610, cic (no PR) and lds4 sa
 
 New files:
 
-- order: [a store's place is where its location list's range starts](../symptoms/2026-11-20-1704-a-stores-place-is-where-its-location-lists-range-starts-so-a-range-starting-at-a-tests-row-puts-it-before-the-test.md) (aud7),
-  [AddThisOne's StepMatrix stores were free](../symptoms/2026-11-20-1709-cl-13-left-addthisones-stepmatrix-member-stores-free-to-take-libgtasas-row-order.md) (lhd2);
-- flow: [a null test's spelling from the load's column](../symptoms/2026-11-20-1705-a-null-tests-spelling-shows-in-where-the-pointers-load-sits-on-the-if-line.md) (aud7, lds4),
-  [arms ordered by the inlined records' call lines](../symptoms/2026-11-20-1708-two-arms-that-inline-the-same-callee-are-ordered-by-the-inlined-records-call-lines.md),
-  [a sister function's equal columns give the spelling](../symptoms/2026-11-20-1708-the-same-condition-columns-in-a-sister-function-mean-the-same-text-so-read-the-sisters-spelling.md) and
-  [equal-length names: the column gives the operand](../symptoms/2026-11-20-1708-with-two-equal-length-names-a-compares-column-tells-its-operand-and-its-constant-tells-the-name-not-the-compare-order.md) (aud8);
-- data: [a function-local static's declaration line places it](../symptoms/2026-11-20-1706-a-function-local-statics-declaration-line-places-it-and-one-after-a-tests-row-is-inside-that-tests-block.md) (aud7, lds4),
-  [a global moved in as a static needs its own data row](../symptoms/2026-11-20-1706-a-file-scope-global-moved-into-its-function-as-a-static-keeps-cl-13s-bytes-but-needs-its-own-data-row.md) (lds4),
-  [a two-valued static in `.data` has a non-constant store](../symptoms/2026-11-20-1707-a-two-valued-static-libgtasa-keeps-in-data-with-its-value-has-a-non-constant-store.md) (aud8);
-- locals: [a pointer declared at the DWARF's line took another slot](../symptoms/2026-11-20-1709-a-pointer-declared-at-the-dwarfs-later-line-instead-of-the-top-took-another-frame-slot-in-findweaponlockontarget.md) (lhd2),
-  [a DWARF local PC's reloads rule out](../symptoms/2026-11-20-1711-a-dwarf-pointer-local-is-ruled-out-where-pc-reloads-the-member-at-every-use-after-calls.md) (lds4),
-  [a no-code local's block is the enclosing if's body](../symptoms/2026-11-20-1712-a-no-code-locals-dwarf-block-starting-at-the-next-tests-first-instruction-is-the-enclosing-ifs-body.md) (lds3);
-- loops: [InsertNumberInString's while, count first](../symptoms/2026-11-20-1710-insertnumberinstrings-length-loop-is-a-while-with-the-count-first-which-cl-matches-as-it-did-the-for.md) (lhd2);
-- tools: [63 headers in another case, and line-diff's two exact compares](../symptoms/2026-11-20-1710-libgtasa-spells-63-headers-in-another-case-and-line-diffs-two-exact-name-compares-miss-them.md) (hdl, cic), a finding for the maintainer.
+- order: [a store's place is where its location list's range starts](../symptoms/README.md) (aud7),
+  [AddThisOne's StepMatrix stores were free](../symptoms/README.md) (lhd2);
+- flow: [a null test's spelling from the load's column](../symptoms/README.md) (aud7, lds4),
+  [arms ordered by the inlined records' call lines](../symptoms/README.md),
+  [a sister function's equal columns give the spelling](../symptoms/README.md) and
+  [equal-length names: the column gives the operand](../symptoms/README.md) (aud8);
+- data: [a function-local static's declaration line places it](../symptoms/README.md) (aud7, lds4),
+  [a global moved in as a static needs its own data row](../symptoms/README.md) (lds4),
+  [a two-valued static in `.data` has a non-constant store](../symptoms/README.md) (aud8);
+- locals: [a pointer declared at the DWARF's line took another slot](../symptoms/README.md) (lhd2),
+  [a DWARF local PC's reloads rule out](../symptoms/README.md) (lds4),
+  [a no-code local's block is the enclosing if's body](../symptoms/README.md) (lds3);
+- loops: [InsertNumberInString's while, count first](../symptoms/README.md) (lhd2);
+- tools: [63 headers in another case, and line-diff's two exact compares](../symptoms/README.md) (hdl, cic), a finding for the maintainer.
 
-Corrected: [11-20-0715](../symptoms/2026-11-20-0715-a-no-location-dwarf-variable-listed-before-the-parameters-is-a-function-local-static-whose-scope-the-dwarf-cant-show.md)
+Corrected: [11-20-0715](../symptoms/README.md)
 said the DWARF can't say where a static was declared; its DIE's parent can't, its declaration line can.
 
 **Learned:** the audits keep paying. Of the pieces aud7 and aud8 read, almost all were backed, but each found a few
@@ -51,15 +51,15 @@ only line-diff and found nothing new.
 **Decided:** not written:
 
 - `return c ? true : false;` against `if (c) return true; return false;` (hdl's MakeAbortable) is already in
-  [11-20-0714](../symptoms/2026-11-20-0714-cl-13-gives-the-same-bytes-for-a-returned-comparison-and-if-return-true-false.md),
-  ternary included, and the ret at the brace in [11-19-1233](../symptoms/2026-11-19-1233-a-ret-row-at-the-closing-brace-is-a-return-per-path-a-return-var-has-a-row-of-its-own.md);
+  [11-20-0714](../symptoms/README.md),
+  ternary included, and the ret at the brace in [11-19-1233](../symptoms/README.md);
 - a 4-case char switch as a jump table (GetHitLevel, 71 bytes) is
-  [11-20-1530](../symptoms/2026-11-20-1530-libgtasas-jump-table-for-a-small-switch-is-a-compare-chain-on-pc-that-cl-wont-give-from-a-switch.md)'s case;
+  [11-20-1530](../symptoms/README.md)'s case;
 - a new block renumbering later statics (StartTransition's `?DG@` to `?DJ@`) is
-  [11-16-2352](../symptoms/2026-11-16-2352-a-new-block-renumbers-a-functions-static-locals-and-only-the-full-link-sees-it.md), cited from the data-row file;
+  [11-16-2352](../symptoms/README.md), cited from the data-row file;
 - loop-body `if` columns pinning each depth with mixed `if(`/`if (` (lds3) is
-  [11-20-1526](../symptoms/2026-11-20-1526-most-line-diff-hunks-are-shared-mobile-or-pairing-noise-and-no-large-row-backed-class-is-left.md)'s
-  one-character `kw` offset and [11-16-1042](../symptoms/2026-11-16-1042-a-columns-depth-is-settled-by-a-neighbouring-call-and-a-loads-line-by-where-the-global-is-read.md).
+  [11-20-1526](../symptoms/README.md)'s
+  one-character `kw` offset and [11-16-1042](../symptoms/README.md).
 
 **Next:** the folder has well over ~20 unfolded files (doc7, doc8 and these 14), so a `foldsymptoms.py` run is due.
 The line-diff case fix is the maintainer's to make.

@@ -7,7 +7,7 @@
 - `CCarCtrl::UpdateCarOnRails` (436540): 648 -> 110 bytes, 24 -> 13 in rank-drafts' count, the same size as the original. The wobble is GetIndex()
   with an `(Int32)` cast on each y sum. The asm's `sar` needs a signed sum, and the signed add stays apart from the x
   line's unsigned one. The cast's place comes from the line table's columns
-  (symptoms/2026-11-14-1347). Left: Interp's fstp (a scheduler order), and DirVec2's sums taking the link before the
+  (the symptom of 2026-11-14-1347 (docs/symptoms/README.md) ). Left: Interp's fstp (a scheduler order), and DirVec2's sums taking the link before the
   seed. The commute log ranks those by C2 temporaries (link2 tv1097 over the seed's tv1084). The seed first would need
   about 61-73 temporaries fewer ahead of the wobble, and nothing natural gives that.
 - `CAutomobile::ProcessBuoyancy` (6a8c00): read under the EH alias rule. `frame-model.py original` gives the

@@ -17,7 +17,7 @@
   the flag cleared at its declaration, the rest of `MakeAbortable` in an `else` after the first return, an early return
   in `ControlDuckMove`, positive tests where the original's then-block comes first, equality tests for the box anim
   groups, and a test order taken from the compares (`m_nShotWhizzingCounter > -1` before `pEvent`).
-- PC's `ControlSubTask` takes `Abs` of a comparison, not of a difference: docs/symptoms/2026-11-11-1415-*.
+- PC's `ControlSubTask` takes `Abs` of a comparison, not of a difference: the symptom of 2026-11-11-1415 (docs/symptoms/README.md) *.
 
 **Left:** `DeleteDuckAnimCB` (692550) matches up to its jump tables, which functions.csv splits off as `nullsub_102`
 (69259d), so it can't be accepted as one function: a tools/config question. `CTaskSimpleFacial::ProcessPed` (692e80)

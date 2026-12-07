@@ -6,13 +6,13 @@ SDK objects (`2026-11-21-0652-*`), so they aren't repeated here.
 
 New files:
 
-- locals: [`const` on a local or by-value parameter is byte-neutral, and not in the decorated name](../symptoms/2026-11-21-0714-const-on-a-local-or-a-by-value-parameter-is-byte-neutral-under-cl-13-and-doesnt-change-the-decorated-name.md) (qul);
-- flow: [one shared call for several case labels doesn't back writing them out apart](../symptoms/2026-11-21-0714-one-shared-call-that-several-case-labels-reach-doesnt-back-writing-them-out-apart-so-a-form-cl-needs-that-way-is-a-lever.md) (aud14, sa_modern#3675);
-- data: [a global after a header constant, or among function statics, was a function static](../symptoms/2026-11-21-0714-a-file-scope-global-the-exe-puts-after-a-header-constant-or-among-function-statics-in-function-order-was-a-function-static.md) (datG),
-  [a folded CVector constructor lands after the file's plain .data](../symptoms/2026-11-21-0714-cl-folds-an-inline-cvector-constructor-with-constant-arguments-into-data-after-the-files-plain-data.md) (datG);
-- tools: [header inlines already have libGTASA's names, spellings and qualifiers](../symptoms/2026-11-21-0714-header-inlines-already-have-libgtasas-names-typedef-spellings-and-qualifiers-so-sweep-cpp-bodies-for-them.md) (hty),
-  [check a merge changed no file main didn't touch](../symptoms/2026-11-21-0714-after-merging-origin-main-check-the-merge-changed-no-file-main-didnt-touch-as-a-stale-file-merge-reverts-silently.md) (aud14),
-  [a one-line inline fools a brace-balance end search](../symptoms/2026-11-21-0714-a-one-line-inline-just-above-a-header-function-fools-a-brace-balance-end-search-so-map-both-ends-through-the-diff.md) (rsw3).
+- locals: [`const` on a local or by-value parameter is byte-neutral, and not in the decorated name](../symptoms/README.md) (qul);
+- flow: [one shared call for several case labels doesn't back writing them out apart](../symptoms/README.md) (aud14, sa_modern#3675);
+- data: [a global after a header constant, or among function statics, was a function static](../symptoms/README.md) (datG),
+  [a folded CVector constructor lands after the file's plain .data](../symptoms/README.md) (datG);
+- tools: [header inlines already have libGTASA's names, spellings and qualifiers](../symptoms/README.md) (hty),
+  [check a merge changed no file main didn't touch](../symptoms/README.md) (aud14),
+  [a one-line inline fools a brace-balance end search](../symptoms/README.md) (rsw3).
 
 Extended rather than duplicated:
 

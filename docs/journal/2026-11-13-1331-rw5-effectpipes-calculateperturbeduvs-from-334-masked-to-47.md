@@ -7,7 +7,7 @@ Task: carry on rw3's and rw4's pass over RenderWare's drafts, starting with what
   registers and slots masked to 47, 1099 unmasked to 325, the first differing byte from +2 to +27, and the original's
   frame (0x1f0). Nothing is tagged, as it isn't accepted; the forms and what in the asm shows each are in its comment.
 - Five things read off the original, four of them new mechanisms with a symptom file each
-  (docs/symptoms/2026-11-13-1331-vc6-*):
+  (the symptom of 2026-11-13-1331 (docs/decompiling.md; listed in docs/symptoms/README.md)*):
   - the light search's NULL test, which VC6 drops for a pointer it has read through, is kept when the type is read
     through the link macro again;
   - `normal` and `tangent` are each block's own (offsets differ between the blocks; the triangles' scaled tangent is

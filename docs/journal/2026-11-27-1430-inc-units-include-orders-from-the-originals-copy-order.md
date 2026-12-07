@@ -28,7 +28,7 @@ copies. Own functions must not move, and no count window may break.
     are units whose own header includes others mid-file, and bodies defined in another header.
   - A plain copy is one that isn't a template, precompiled, held or implicit. This follows cl 13's rule from cp4's,
     cpo's and aud102's test units: a copy comes out where its body is parsed
-    ([11-27-0958](../symptoms/2026-11-27-0958-cl-13-writes-an-inlines-copy-where-its-body-is-parsed-so-definition-order-decides-and-every-called-inline-gets-one.md)).
+    ([11-27-0958](../symptoms/README.md)).
 - **The search** (`opt.py units`). For each unit, it makes greedy single moves of its include lines. The score is
   the head-region copies out of the original's order, by a longest increasing run on the reference link's addresses.
   Instant.

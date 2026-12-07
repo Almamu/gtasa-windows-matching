@@ -8,7 +8,7 @@ found, so the helper and its tag stay, and `link7.py --emulate-order` still shif
 
 Base: both walks written out, the target with a `parent` local (cp6's best, 101 bytes in rwD3D9RasterCopyQuad, 4caae0).
 `_RwD3D9CurrentRasterTarget`'s range is weight 4, prio 23; the original's needs 8 and 33 or more (cp6,
-docs/symptoms/2026-11-24-1032). Only references that last until register colouring count. Every one of these is removed
+the symptom of 2026-11-24-1032 (docs/symptoms/README.md) ). Only references that last until register colouring count. Every one of these is removed
 earlier and leaves weight 4 and 101 bytes:
 
 - reads into an unused local or array, `(void)` reads, a self-assignment of the global, `x ? G : G` and `(G, G)`;

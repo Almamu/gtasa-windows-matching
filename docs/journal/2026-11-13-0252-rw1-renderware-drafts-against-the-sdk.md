@@ -114,7 +114,7 @@
     through a new alias row.
   - d3d9dxttex.c: `DecodeAlpha3BitLinear` is static and placed after `_rwD3D9DecompressDXT5`, as in the SDK's object, and
     the three helpers the decompressors inline are `__inline` rather than `__forceinline`; the decompressors are compiled
-    in the matching build. VC6 then gives the SDK object's shape (docs/symptoms/2026-11-13-0252-*). The drafts' diffs are
+    in the matching build. VC6 then gives the SDK object's shape (the symptom of 2026-11-13-0252 (docs/symptoms/README.md) *). The drafts' diffs are
     unchanged (DXT1 232, DXT3 15, DXT5 49).
 - Left with what was tried (not committed, nothing moved): `RwFreeListForAllUsed`'s sum signed (the 2049 mechanism) in
   eight forms; `SortPolygons` with Android's NULL arms for the rasters; `RpClumpClone`'s no-frame arm with the status set or

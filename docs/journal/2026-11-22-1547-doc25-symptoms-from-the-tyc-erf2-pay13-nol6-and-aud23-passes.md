@@ -13,11 +13,11 @@ files, was recounted from sa_modern#3814's diff (its first commit's message says
 
 New files:
 
-- locals: [Android's RWMBR RenderWare includes are mobile's source build, so they're no backed count payment for PC](../symptoms/2026-11-22-1527-androids-rwmbr-renderware-includes-are-mobiles-source-build-so-theyre-no-backed-count-payment-for-pc.md)
+- locals: [Android's RWMBR RenderWare includes are mobile's source build, so they're no backed count payment for PC](../symptoms/README.md)
   (pay13's +94 and aud23's correction together);
-- locals: [a DWARF local with a constant our text lacks entirely is byte-neutral almost always; sort a scan's hits by Android's use count](../symptoms/2026-11-22-1543-a-dwarf-local-with-a-constant-that-our-text-lacks-entirely-is-byte-neutral-almost-always-so-sort-a-scans-hits-by-androids-use-count.md)
+- locals: [a DWARF local with a constant our text lacks entirely is byte-neutral almost always; sort a scan's hits by Android's use count](../symptoms/README.md)
   (nol6's scan, 59 of 60, m_fSpread the exception);
-- locals: [a located DWARF local holding a call result our text indexes with directly is a named copy PC folded](../symptoms/2026-11-22-1543-a-located-dwarf-local-holding-a-call-result-our-text-indexes-with-directly-is-a-named-copy-pc-folded.md)
+- locals: [a located DWARF local holding a call result our text indexes with directly is a named copy PC folded](../symptoms/README.md)
   (streaming's `level`).
 
 Extended rather than duplicated:

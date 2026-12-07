@@ -6,9 +6,9 @@ key. The units got Camera.h and/or handlingMgr.h where their block needs one. `b
 included, with no `$S` guard row to move.
 
 **Learned:** the initialiser after a block can belong to a file with no block of its own: pedplacement, not BoneNode, owns
-`8519b0` (docs/symptoms/2026-11-09-0449-a-header-block-is-inside-its-files-bss.md). The surest owner is a vtable or other
+`8519b0` (docs/decompiling.md (symptom 2026-11-09-0449, listed in docs/symptoms/README.md)). The surest owner is a vtable or other
 `.rdata` right after the block's constants, then elimination between neighbours that already have their block. Within a
-folder, files link in ASCII order, capitals first (docs/symptoms/2026-11-09-0449-link-order-within-a-folder-is-ascii.md),
+folder, files link in ASCII order, capitals first (docs/decompiling.md (symptom 2026-11-09-0449, listed in docs/symptoms/README.md)),
 which names the file between two placed neighbours. Init_overlay's two extra initialisers are distances PC names where
 Android's `CCamera::Init` has literals; nothing reads the two results.
 

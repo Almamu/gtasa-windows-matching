@@ -10,10 +10,10 @@
 - baworobj.c: `RwCameraForAllSectorsInFrustum` (751660) matches with `return camera` in the loop where Android breaks.
 
 **Learned**
-- docs/symptoms/2026-11-12-0048-vc6-pushes-a-calls-arguments-in-each-branch-when-each-branch-has-the-call.md.
+- docs/decompiling.md (symptom 2026-11-12-0048, listed in docs/symptoms/README.md).
 - `RwCameraForAllSectorsInFrustum`'s two epilogues (the callback's failure loads `camera` from its own slot) are an early
   return in the loop under VC6; `break` gives one, as
-  docs/symptoms/2026-11-11-2318-vc6-gives-an-early-null-return-its-own-epilogue.md found for `return NULL`.
+  docs/decompiling.md (symptom 2026-11-11-2318, listed in docs/symptoms/README.md) found for `return NULL`.
 
 **Left**
 - `RwFreeListForAllUsed` (801e90), 8 bytes: the aligned entry's sum is `(alignment + link) + heapEntries + 7` in the

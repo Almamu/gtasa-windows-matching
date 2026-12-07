@@ -5,7 +5,7 @@
 - By `.bss` (a file's plain globals come before its block): AudioFileQT.cpp's `84cb50` (right after `g_quickTimeLoaded`),
   and `8544d0`, whose store follows CPlantSurfPropMgr's statics, so it's Android's VU/CustomGrassPipe/PlantSurfPropMgr.cpp,
   new and code-less (the class's functions and statics are in PC_PlantsMgr_overlay.cpp here). PtrList.cpp's six
-  (`84e3e0`-`84e480`), as docs/symptoms/2026-11-11-0730-* had worked out.
+  (`84e3e0`-`84e480`), as the symptom of 2026-11-11-0730 (docs/symptoms/README.md) * had worked out.
 - By `.rdata` (a file's header constants start its own): AEMP3BankLoader.cpp's six (`84c600`-`84c6a0`, between
   AEBankLoader's strings and its own), UserTracks.cpp's `84cd40` (after AETwinLoopSoundManager's vtable, before its GUIDs),
   and AERadioTrackManager.cpp's five (`84cb70`-`84cbf0`): their `3.6, 50` sit right before its `0.005` (`85f394`), so the

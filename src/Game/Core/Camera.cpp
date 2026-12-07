@@ -2,7 +2,7 @@
 // matrix.h, PedModelInfo.h and TaskManager.h included; then the PC-only headers. With Android's train.h and Boat.h
 // (Android's Camera.cpp:89 and :83) ProcessArrestCamOne (518500) matches at almost every TheText number with "BUSTED" at
 // 61 (symptom 2026-11-17-1009); Boat.h moves every key of this file by 103 symbols, which, with the declarations sa_modern#2103's
-// RetAxes move was paid with, put them in the windows' +54..+63 then (docs/symptoms/2026-11-21-0720-*). Since sa_modern#3774's
+// RetAxes move was paid with, put them in the windows' +54..+63 then (the symptom of 2026-11-21-0720 (docs/symptoms/README.md) *). Since sa_modern#3774's
 // reorder and pay12's changes (script.h's m_nMenuIndex, sa_modern#3622's definitions at Android's places, no extern gHCM), crU's
 // cwprobe on main b7eaa7033 with them gives Camera's joint room -6..+6 (518500 -31..+18, 51a740 -6..+6, 51b120
 // -16..+26, 51b850 -11..+25; --own the same) with the keys at TheText 33, TheCamera 41, gHandShaker 37, gHCM 13 and
@@ -2036,7 +2036,7 @@ void CCam::Process_1rstPersonPedOnPC(const CVector &ThisCamsTarget, float Target
 // z where the three paths meet, which is a copy written member by member; cl drops the `+ 0.0f`, and Android, which
 // can't, adds a zero vector there (its `TargetCoors = Source; TargetCoors += CVector(0.0f, 0.0f, 0.0f);` copies through
 // a pointer here, 260 bytes). With that arm's stores the same as the other's, cl copies the position in each arm of
-// GetPosition's test by itself (docs/symptoms/2026-11-13-1211-a-position-copied-*)
+// GetPosition's test by itself (the symptom of 2026-11-13-1211 (docs/decompiling.md; listed in docs/symptoms/README.md)*)
 void CCam::Process_Editor(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
 {
     float Distance = 7.0f;
@@ -2404,7 +2404,7 @@ void CCam::Process_FollowPedWithMouse(const CVector &ThisCamsTarget, float Targe
 // BetaSpeed; StickAlphaOffset = AlphaSpeed;`): the copy into StickBetaOffset then sits inside tv2194's (the new
 // alpha's) life, so tv2190 under it dies there while it's live (a crossing that can't be repaired) and
 // StickBetaOffset's stack range is defined above it and outlives its last use, both refusals of the x87 allocator,
-// and tv2194 is spilled (`fst [esp+60h]; fstp AlphaSpeed; fld [esp+60h]`, docs/symptoms/2026-11-14-1515-*); the near-clip test's
+// and tv2194 is spilled (`fst [esp+60h]; fstp AlphaSpeed; fld [esp+60h]`, the symptom of 2026-11-14-1515 (docs/symptoms/README.md) *); the near-clip test's
 // angle as DEGTORAD(35.0f) (0x3f1c61aa where 0.610865295f rounds to ...ab); and the wheel zoom-out's product
 // bracketed instead of the whole quotient (`((Abs(wheel) * RATE) + 10000.0f) / 10000.0f`), which loads TargetFOV
 // ahead of 1/10000 as the original does and keeps the bracket count the bump's products need.
@@ -2418,7 +2418,7 @@ void CCam::Process_FollowPedWithMouse(const CVector &ThisCamsTarget, float Targe
 // mouse settings; with the mouse and no lock-on target the angles are kept on reset; two PC-only statics are cleared
 // with the others; the sniper FOV is clamped with ifs (to 3 or 15, both FOV and the target); the mouse wheel and zoom
 // keys scale by products; and the 1.2 alpha limit is tested from its negative.
-// (cam4, 2026-11-13) 3673 bytes off to 147, the original's length and frame (docs/symptoms/2026-11-13-1241-*).
+// (cam4, 2026-11-13) 3673 bytes off to 147, the original's length and frame (the symptom of 2026-11-13-1241 (docs/symptoms/README.md) *).
 // What it took, each read off the asm:
 // - Android's order in the zoom arms (FOVSpeed cleared ahead of `TargetFOV = FOV`, which is what makes cl read FOV
 //   back) and Process_Rocket's input form: the read in one if/else, the offsets in a second one on bUsingMouse, with
@@ -2477,7 +2477,7 @@ void CCam::Process_FollowPedWithMouse(const CVector &ThisCamsTarget, float Targe
 // sensitivities, and the count is right without them. Four plain dummy locals instead fix the beta blend and the Vert
 // product but leave the Horz product (5 instructions): the sensitivities also move m_fCamBumpedHorz's temporary to 0
 // mod 4. (crJ, 2026-11-20) bZoomOut is declared as the DWARF has it (5967, a call row on its line): same code, and
-// it is one of the declarations that keep gHCM in its window (docs/symptoms/2026-11-20-1313-*).
+// it is one of the declarations that keep gHCM in its window (the symptom of 2026-11-20-1313 (docs/symptoms/README.md) *).
 // (loc16, 2026-11-16) Android's `(FOV / 80.0f)` for the four `(FOV * 0.0125f)`: cl 13 makes the division the same
 // multiply, and either arm's pair alone keeps the bytes, but all four turn the bump's product round (13 bytes differ).
 void CCam::Process_M16_1stPerson(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
@@ -3929,7 +3929,7 @@ void CCam::Process_Cam_TwoPlayer_CalcSource(float Beta, CVector *pSource, CVecto
 // for both it keeps the matrix pointer in a register and picks with lea/jne, 20 instructions; the heading read through
 // the player instead matches as well). With that, Android's plain `pVehicle` declaration, its test of the driver against
 // `CWorld::Players[0].pPed` and its function-level TempSource are right, and the draft's pPlayer0 and the block round
-// TempSource went (docs/symptoms/2026-11-13-1257-*)
+// TempSource went (the symptom of 2026-11-13-1257 (docs/symptoms/README.md) *)
 void CCam::Process_Cam_TwoPlayer_InCarAndShooting()
 {
     float RotateCam;
@@ -10549,7 +10549,7 @@ bool CCam::LookBehind()
         Source = Source * MAX(0.6f, TheCamera.m_fPedZoomSmoothed + extraPedLookBackDist) + TargetCoors;
 
         // the DWARF's unused TestTarget and TempSource (1466, 1468). Each costs C2 two numbers, which on their own turn the
-        // ground normal's DotProduct above round; DistanceInFront's uses pay for them (docs/symptoms/2026-11-20-1313-*)
+        // ground normal's DotProduct above round; DistanceInFront's uses pay for them (the symptom of 2026-11-20-1313 (docs/symptoms/README.md) *)
         CVector TestTarget;
 
         CVector TempSource;
@@ -10758,7 +10758,7 @@ bool CCam::LookRight(bool bIsRight)
 // vector when TEST_POSITION_AIM_CAM_USING_CAM is off.
 // What it took (cam3, cam4, 2026-11-13): Android's unused vecIdealSource and its fAspectR, which PC assigns, for the
 // frame; and Android's DEGTORAD in the melee arm, whose brackets are what holds fAimAngleAlpha's store back behind the
-// `test` of ResetStatics at the join (docs/symptoms/2026-11-13-1158-a-joins-float-store-*)
+// `test` of ResetStatics at the join (the symptom of 2026-11-13-1158 (docs/decompiling.md; listed in docs/symptoms/README.md)*)
 void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                              float SpeedVarDesired)
 {
@@ -11378,7 +11378,7 @@ bool CIdleCam::Process()
 // ClipBeta is `inline`, as Android declares it: cl then knows nothing of the registers it uses when it compiles this
 // function, so nothing is kept in a scratch register across the call. Without the keyword the constant 0 lived in edx from
 // the BetaSpeed blend to the end of the mouse code, across ClipBeta, where the original stores immediates until the mouse's
-// alpha arm (docs/symptoms/2026-11-13-1511-*). HEADING_TOWARD_PLAYER_BETA_LIMIT is DEGTORAD(170.0f), one bit above
+// alpha arm (the symptom of 2026-11-13-1511 (docs/symptoms/README.md) *). HEADING_TOWARD_PLAYER_BETA_LIMIT is DEGTORAD(170.0f), one bit above
 // Android's decimal.
 // PC's differs from Android's: no touch or joypad code (the mouse, scaled by the horizontal mouse acceleration, or else the
 // pad), no -2.6/1.95 stick scales or jetpack hover test, a swim always forces beta, FOV eases at AIMWEAPON_FOV_ZOOM_RATE,
@@ -11933,7 +11933,7 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
 // operand order and GetMatrix() in the heli shift and in both dot products, its `dA` and `dB` for the tolerance tests,
 // and `bTopCast`, which it sets and (on PC) never reads. Each named local is one more symbol, and with three of them
 // (any three initialised locals, anywhere in the function) the temporaries come out as the original's
-// (docs/symptoms/2026-11-13-1448-*). The beta swing's fDiffMult is MIN, the macro: with CMaths::Min the first product
+// (the symptom of 2026-11-13-1448 (docs/symptoms/README.md) *). The beta swing's fDiffMult is MIN, the macro: with CMaths::Min the first product
 // has one use, C2 forwards it into the MIN and works it out after the magnitude; the macro's two uses make it a live
 // range of its own, kept on the x87 stack under the difference vector as the original has it.
 // PC differs from Android in: no NULL test of the target, the Hydra in hover counting as

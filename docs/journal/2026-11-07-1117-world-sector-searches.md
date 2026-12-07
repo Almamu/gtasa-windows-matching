@@ -16,8 +16,8 @@ The `CameraToIgnoreThisObject` label had no class, so the name check failed for 
 the five asm files that use it.
 
 Learned: a `Dist2D` choice between two inlined magnitudes reorders the 3D sum (FAKEMATCH sa_modern#949,
-`docs/symptoms/2026-11-07-1117-2d-and-3d-magnitude-inlined-together.md`), and `ProcessVerticalLine` has a rewritten compare
-(`docs/symptoms/2026-11-07-1117-nop-before-a-short-word-compare.md`). `TestCoors = CVector(x, y, z)` builds a temporary
+`docs/decompiling.md (symptom 2026-11-07-1117, listed in docs/symptoms/README.md)`), and `ProcessVerticalLine` has a rewritten compare
+(`docs/decompiling.md (symptom 2026-11-07-1117, listed in docs/symptoms/README.md)`). `TestCoors = CVector(x, y, z)` builds a temporary
 that the original doesn't have, as known; member assignments match.
 
 Drafts: `ProcessVerticalLineSectorList_FillGlobeColPoints` (x87 scheduling of two `fcomp`/`fnstsw`),

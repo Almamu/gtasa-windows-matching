@@ -13,7 +13,7 @@ stack slots.
   both). What's left is the frame: VC6 gives the inlined RwErrors slots of their own.
 
 **Learned**
-- docs/symptoms/2026-11-12-1334-vc6-a-zero-stored-ahead-of-the-first-test-and-a-flag-set-true-at-its-declaration.md
+- docs/decompiling.md (symptom 2026-11-12-1334, listed in docs/symptoms/README.md)
 
 **Left, tried without a change**
 - `_rwFreeListAllocReal` (801c30): heapEntries and link initialised at their declarations.

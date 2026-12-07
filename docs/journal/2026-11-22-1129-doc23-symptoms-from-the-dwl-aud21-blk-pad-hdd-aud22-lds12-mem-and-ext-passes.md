@@ -12,17 +12,17 @@ Two of dwl's rules were tested by compiling Android's text with r15c (`fm/vdep/a
 
 New files:
 
-- locals: [clang puts a constructor's or destructor's body in a block of its own](../symptoms/2026-11-22-1124-clang-puts-a-constructors-or-destructors-body-in-a-lexical-block-of-its-own-so-a-local-in-that-block-was-declared-at-function-scope.md)
+- locals: [clang puts a constructor's or destructor's body in a block of its own](../symptoms/README.md)
   (dwl; 0 of 182 C2/D2 DIEs have a top-level variable, and Android's CEntityScanner gives the same block under r15c);
-- locals: [an inline-only DIE keeps its locals' scope depth](../symptoms/2026-11-22-1124-an-inline-only-dwarf-subprogram-keeps-its-locals-scope-depth-under-r15c-so-a-flat-abstract-tree-is-the-originals-text.md)
+- locals: [an inline-only DIE keeps its locals' scope depth](../symptoms/README.md)
   (corrects dwl's triage of particleProduceFootSplash);
-- tools: [an in-function pad moves its own C2 numbers and its locals count for later functions](../symptoms/2026-11-22-1124-an-in-function-pad-moves-its-own-functions-c2-numbers-and-its-locals-also-count-for-the-later-functions-of-the-unit.md)
+- tools: [an in-function pad moves its own C2 numbers and its locals count for later functions](../symptoms/README.md)
   (pad, gtasa-windows-matching#1);
-- game: [an inlined call our text lacks can be a mobile statement](../symptoms/2026-11-22-1124-a-libgtasa-inlined-call-our-text-lacks-can-be-a-statement-mobile-added-so-check-pcs-bytes-before-calling-it-a-payment.md)
+- game: [an inlined call our text lacks can be a mobile statement](../symptoms/README.md)
   (pad, COMMAND_CREATE_SWAT_ROPE);
-- tools: [a header-inline local costs a symbol in every reader](../symptoms/2026-11-22-1124-a-local-in-a-header-inline-costs-one-count-symbol-in-every-unit-that-reads-the-header-called-or-not.md)
+- tools: [a header-inline local costs a symbol in every reader](../symptoms/README.md)
   (lds12, glass.h and VehicleAnimGroupData.h);
-- flow: [a DWARF block under an `if` doesn't brace PC's body against the early-return layout](../symptoms/2026-11-22-1124-a-dwarf-block-under-an-if-doesnt-brace-pcs-body-when-the-exe-has-the-early-return-layout.md)
+- flow: [a DWARF block under an `if` doesn't brace PC's body against the early-return layout](../symptoms/README.md)
   (aud21's lead, lds12's measurement).
 
 Extended rather than duplicated:

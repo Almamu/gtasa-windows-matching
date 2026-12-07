@@ -7,7 +7,7 @@ lines: two sphere-loop SIB swaps and center's `lea`), matches with four libGTASA
 FAKEMATCH sa_modern#3005. `CCarCtrl::PickNextNodeRandomly` (42de80) was read (207 masked, 62 with registers masked) and left.
 
 **Learned:** the SIB swaps were a mod-4 question on the array load's pointer temporary, not the induction's mod-1024
-rank (docs/symptoms/2026-11-17-0516-*). The `lea` was a scheduler region edge two nodes off, which the LengthProj
+rank (the symptom of 2026-11-17-0516 (docs/symptoms/README.md) *). The `lea` was a scheduler region edge two nodes off, which the LengthProj
 brackets supply. libGTASA's columns read with the tab-as-one-column rule found all four brackets.
 
 **Next:** sa_modern#3005's two parts need rows that libGTASA doesn't have (384-388, 514-520).

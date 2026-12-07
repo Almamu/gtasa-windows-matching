@@ -10,7 +10,7 @@ selection "no duplicates", or a static) or an inline copy (selection "any"). A s
 is that file's; a slot between the last definition of one file and the first of the next is the next file's, as cl
 puts an object's copies ahead of its own functions, and 2,264 of the matched copies in such gaps are the next file's to
 43 the previous one's (those 43 being vtable-made destructors and constructors; none of these slots is referenced, so
-none is a virtual) ([symptom](../symptoms/2026-11-14-0438-a-copy-between-two-files-is-the-second-files.md)). Then every
+none is a virtual) ([symptom](../symptoms/README.md)). Then every
 object in build/src was searched for an unplaced function with the slot's bytes, relocations masked.
 
 **Done:**
@@ -21,7 +21,7 @@ object in build/src was searched for an unplaced function with the slot's bytes,
   the original Bmx.cpp didn't).
 - config/functions.csv: 99 units corrected, listed in the PR. 91 are copies by the rule above; 84f9a0-84fa40 are
   NetworkPC.cpp's and 84e110 ModelIndices.cpp's header-constant initialisers
-  ([symptom](../symptoms/2026-11-14-0438-a-header-constant-set-between-two-sets-is-the-file-between.md)); 856c90 is the
+  ([symptom](../symptoms/README.md)); 856c90 is the
   C runtime's (the destructor `std::_Nomemory` (8212ed) hands `atexit` for its static `bad_alloc`, at unk_c9abec, then
   the section's end padding).
 - Two slots stay as they are because the file they'd go to has no unit of its own: 452f90 (pedpath.cpp's head) and

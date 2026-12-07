@@ -5,7 +5,7 @@ InteriorShop.cpp, which now include Camera.h and handlingMgr.h as InteriorKitche
 NetMessages.cpp, which already got them through its headers.
 
 **Learned:** in `.bss` a file's plain globals come before its header block and its function statics after it, in
-sections of their own ([symptoms](../symptoms/2026-11-11-0730-plain-globals-come-before-a-files-header-block-in-bss.md)).
+sections of their own ([symptoms](../symptoms/README.md)).
 That puts `84e3e0` in PtrList.cpp and says the block recorded under Placeable.cpp (`84e220`-`84e2c0`) is Physical.cpp's.
 
 **Decided:** the two blocks between InteriorManager.cpp's and EulerAng.cpp's `.rdata` are InteriorOffice.cpp's and

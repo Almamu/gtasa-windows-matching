@@ -5844,7 +5844,7 @@ bool CTaskSimpleGangDriveBy::ProcessPed(CPed *pPed)
 // switch's anims are if/else, as libGTASA's rows have them.
 // The original keeps DRIVEBY_FIXED_RHS's own `mov al, 3; jmp` right after the table jump, which needs its jump to be
 // the first in the switch end's jump list, ahead of START_FROM_RHS's and the AI_SIDE `nChooseLR == 1` arm's copies,
-// with FIXED_LHS's copy merged before it (docs/symptoms/2026-11-14-2316-*, 2026-11-15-2022-*): see gtasa-windows-matching#5.
+// with FIXED_LHS's copy merged before it (the symptom of 2026-11-14-2316 (docs/symptoms/README.md) *, 2026-11-15-2022-*): see gtasa-windows-matching#5.
 void CTaskSimpleGangDriveBy::LookForTarget(CPed *pPed)
 {
     float GANG_DRIVEBY_RANGE = m_pWeaponInfo->GetWeaponRange();

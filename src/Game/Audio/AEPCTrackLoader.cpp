@@ -1,6 +1,6 @@
 // PC's stream track loader file, named after libGTASA's PC-only, code-less AEPCTrackLoader.cpp. Its code (4e0930-4e0e80)
 // and .rdata (85f178-85f1cc) come right after AEPCBankLoader.cpp's, where that unit sorts among the folder's objects
-// (sa_modern#3751, docs/symptoms/2026-11-22-0700-*). The class keeps this tree's name, as PC's isn't known: Android's build has
+// (sa_modern#3751, the symptom of 2026-11-22-0700 (docs/symptoms/README.md) *). The class keeps this tree's name, as PC's isn't known: Android's build has
 // CAEMP3TrackLoader in its place.
 #include "AETrackLoader.h"
 #include "../Core/FileMgr.h"

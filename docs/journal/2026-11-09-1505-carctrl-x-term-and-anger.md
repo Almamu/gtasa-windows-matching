@@ -8,7 +8,7 @@ the original, with register allocation (CurrentNode in esi instead of ebp) and o
 
 **Learned:** the x-term swap is decided by the whole function (an unused statement anywhere flips it) and by the form of
 `GetPosition()`; a survey of 529 drafts with an if/return `GetPosition()` fixed 7 and broke 6 matched functions
-(docs/symptoms/2026-11-09-1505-...). Adding any member to `CCarPathLink` (pathfind.h) moves 4c27d4, so its out-of-line
+(the symptom of 2026-11-09-1505 (docs/symptoms/README.md) ...). Adding any member to `CCarPathLink` (pathfind.h) moves 4c27d4, so its out-of-line
 `GetCoors()` is declared only under `NONMATCHING` for the draft.
 
 **Next:** `GenerateOneRandomCar` (with 421110 and 421120, its inline copies), the `PickNextNode*` functions,

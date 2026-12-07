@@ -7,7 +7,7 @@ count-fragile function of the unit (518500, 51a740, 51b120, 51b850) kept its byt
 after counts of `link7.py --compare` are in the pull request.
 
 **Learned:** ord's order (72 out of place) flipped Process_DW_HeliChaseCam; this one, found by a narrower search
-([symptom](../symptoms/2026-11-22-0113-the-order-search-takes-seconds-when-seeded-and-limited-to-a-functions-neighbours.md),
+([symptom](../symptoms/README.md),
 in ord2a's pull request), doesn't. So it was the particular order, which functions end up ahead of the pinned symbols,
 not moving definitions as such. A guard's `?$Sn` number changes with the order and its scope part doesn't, so the
 rows can be renamed by the part after the first `@`.

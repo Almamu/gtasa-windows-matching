@@ -8,7 +8,7 @@ by other registers than the original's.
 blood pool's position is copied the original subtracts 2000 from `TimeSinceDeath` in place (`sub edx, 7D0h` and a
 store back to the slot it was loaded from) and uses the variable from then on, where Android writes
 `TimeSinceDeath - 2000` four times. Shared, that difference was a temporary in ebp, and everything else moved round
-it (docs/symptoms/2026-11-13-0903-a-difference-stored-back-into-its-variables-slot-is-a-compound-assignment.md).
+it (docs/decompiling.md (symptom 2026-11-13-0903, listed in docs/symptoms/README.md)).
 
 **Decided:** `TimeSinceDeath -= 2000;` isn't a FAKEMATCH: the store back to the variable's slot is in the binary.
 The PR says where it differs from Android's source.

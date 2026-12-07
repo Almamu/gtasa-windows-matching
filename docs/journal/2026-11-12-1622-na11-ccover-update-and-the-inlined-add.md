@@ -8,7 +8,7 @@ scored at all in a caller with no EH, and the original has none. Given an EH loc
 the probe threshold exactly where it was (22 with that local, with or without Add). So the inlined Add isn't the
 missing count, and the written-out node, as the draft has it, is what gives the original's bytes there.
 
-**Learned:** the /FAs listing shows the mechanism (docs/symptoms/2026-11-12-1622). C2's temporaries start at tv819 for 0
+**Learned:** the /FAs listing shows the mechanism (the symptom of 2026-11-12-1622 (docs/symptoms/README.md) ). C2's temporaries start at tv819 for 0
 to 25 probes and at tv851 for 26 to 57, and they go on up by 32 for every 32 probes. Only the 819 band gives the wrong
 order: at 851 and above it's right up to 224 probes, and so is a copy without the object loop (tv670). The draft is
 6 symbols short of the next step. What counts: dead locals anywhere in the body, and in an inline's body. What doesn't:

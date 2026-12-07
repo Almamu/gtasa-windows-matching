@@ -11,7 +11,7 @@ ordered before the next vertex's accesses: rhw -> the next U/V stores, vertex 1'
 Memory edges alone got the replay to 37 of 81 nodes, which ruled out frame and parameter aliasing. With one pointer
 definition, C2 gives no edge between accesses at different constant offsets. With a new definition per vertex it gives
 edges between every vertex's accesses. The first source variant built on that matched.
-See docs/symptoms/2026-11-16-1147-a-pointer-set-again-per-group-gives-the-groups-memory-edges.md.
+See docs/decompiling.md (symptom 2026-11-16-1147, listed in docs/symptoms/README.md).
 
 **Next:** other drafts whose stores through one pointer come out interleaved across groups (vertex buffers, arrays of
 structs written member by member) may take the same form, also tagged under sa_modern#2826.

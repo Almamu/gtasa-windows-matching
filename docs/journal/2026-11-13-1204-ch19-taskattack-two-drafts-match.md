@@ -12,7 +12,7 @@
 - Not changed: `CTaskSimpleFight::ProcessPed` (629920), `CTaskSimpleStealthKill::ProcessPed` (62e540) and
   `CTaskSimpleFight::FightStrike` (6240b0); only read.
 
-**Learned** (docs/symptoms/2026-11-13-1204-*): register allocation runs before cross-jumping, so an arm the source has
+**Learned** (the symptom of 2026-11-13-1204 (docs/symptoms/README.md) *): register allocation runs before cross-jumping, so an arm the source has
 twice counts twice for every range it refers to and leaves one copy in the code: a priority or a constant's weight
 that's one reference short, with nothing missing in the code, can be that. And the rule cross-jumping merges by, read
 in `C2.DLL`: a copy that starts after a jump always merges, one that's fallen into only above a cost of 20.

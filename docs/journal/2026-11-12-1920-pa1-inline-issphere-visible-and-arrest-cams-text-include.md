@@ -1,6 +1,6 @@
 # 2026-11-12: pa1, the inline IsSphereVisible and ProcessArrestCamOne's text.h (taken over by pa2, 2026-11-13)
 
-**Done.** na14's header change (docs/symptoms/2026-11-12-1651) on fresh main: the three-argument
+**Done.** na14's header change (the symptom of 2026-11-12-1651 (docs/symptoms/README.md) ) on fresh main: the three-argument
 `CCamera::IsSphereVisible` is a Camera.h inline, Android's FRUSTUM enum is in CCamera, Camera.h includes Draw.h, Game.cpp's
 own CDraw is gone, and the 420bc0, 420bd0 and 420c40 rows are carctrl.cpp's.
 
@@ -11,7 +11,7 @@ own CDraw is gone, and the 420bc0, 420bd0 and 420c40 rows are carctrl.cpp's.
 - pa2: text.h is right after messages.h, Android's neighbour, and sa_modern#2062's tag is gone. There 518500 has room for 30 more
   symbols ahead of the include block and 7 fewer. The CHandShaker block (with sa_modern#2088's GetBoundRadius after it) moves up
   to just ahead of `CCamera::ProcessFOVLerp(float)`, which puts `gHandShaker` at bucket 42, with room for 21 more and
-  21 fewer for 51b120. Measured in docs/symptoms/2026-11-13-0054.
+  21 fewer for 51b120. Measured in the symptom of 2026-11-13-0054 (docs/symptoms/README.md) .
 - Against main's build, only two functions differ: `CPedGroupDefaultTaskAllocatorChat::AllocateDefaultTasks` (sa_modern#1602,
   re-tuned locally to 38 PedGroupPads from 40) and `CTrain::AddNearbyPedAsRandomPassenger` (6f8170, one declaration at
   train.cpp's sa_modern#1204 pad spot fixes it). Stats (sa_modern#1259) no longer flips. Neither re-tune is committed.

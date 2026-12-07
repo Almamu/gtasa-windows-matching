@@ -11,7 +11,7 @@
 - `LoadAllCollision` requests the models with no flags. Its SIB byte was gone once the rest of the file had matched.
 - `SetCollisionRequired`'s only difference was the CVector2D's `mov [esp], ecx` and `lea eax, [esp]`, which cl writes with
   a zero displacement and the crack's reassembly without.
-- The loop form and the condition form are in symptoms/2026-11-09-2112.
+- The loop form and the condition form are in the symptom of 2026-11-09-2112 (docs/symptoms/README.md) .
 
 **Next:** in this file, `Shutdown`, `AddColSlot` and `GetBoundingBox` are still in `#ifdef NONMATCHING`, and
 `LoadCollision` needs `CMissionCleanup`.

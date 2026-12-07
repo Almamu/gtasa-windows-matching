@@ -10,7 +10,7 @@ the DWARF's locals.
 
 **Removed (Android's or the DWARF's form matches):**
 - `CCheat::MayhemCheat` (439b20) `j`: the DWARF's one `i`, declared in the `for` and assigned again for the pool loop
-  (docs/symptoms/2026-11-14-0434-a-for-counter-*). Android's text declares a second `int i` (115 bytes off).
+  (the symptom of 2026-11-14-0434 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Android's text declares a second `int i` (115 bytes off).
 - `CTrailer::ProcessEntityCollision` (6cffd0) `i2`: a second `for (int i = 0; ...)`, as the DWARF's two blocks have.
 - `CGangWars::StartOffensiveGangWar` (446050) `pZoneInfo`: Android's static throughout.
 - `CRenderer::RenderEverythingBarRoads` (553aa0) `camMode`: Android's test, reading the camera's mode each time.
@@ -38,7 +38,7 @@ CCoronas::Render's `SizeY` 10, ParseToken's three products 10, AimGun's `fFrontA
 
 **Learned:** solo17's scan matched locals by name, so a DWARF local under another name, at a block's top or in another
 role (`pString`, `TempCorruptedMessage`, `pOldInfoNode`, `heading`) read as "not in the DWARF": read the whole listing
-before calling one a workaround (docs/symptoms/2026-11-14-0434-a-local-the-asm-needs-*). Several comments were stale:
+before calling one a workaround (the symptom of 2026-11-14-0434 (docs/decompiling.md; listed in docs/symptoms/README.md)*). Several comments were stale:
 four of the locals had no reason left. An inline Max with a named local in its body matches GenerateHeli with Android's
 text, but that body for CMaths::Max and Min makes 237 matched functions differ.
 

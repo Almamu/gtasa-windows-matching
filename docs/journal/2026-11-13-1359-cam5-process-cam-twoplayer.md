@@ -13,13 +13,13 @@ matches and is accepted (#26). `PEDCAM_SET`'s two limits are `DEGTORAD(45.0f)` a
   `< 6`; the swing's clamp is `MIN(1.0f, x)`; and case 1 hands the target back to player 0 in each arm of its
   if/else, not once after it (the three hand-backs load `Players[0].pPed` into ecx, edx and eax in turn, where one
   statement after the if/else gives two of them the same register:
-  docs/symptoms/2026-11-13-0350-identical-case-bodies-* and 2026-11-07-1212-a-store-both-arms-share-kept-twice).
+  the symptom of 2026-11-13-0350 (docs/decompiling.md; listed in docs/symptoms/README.md)* and 2026-11-07-1212-a-store-both-arms-share-kept-twice).
 - Its data check then failed on `PEDCAM_SET` (`data at 8cc548 differs`, with the first sixteen bytes the same): the
   down limit is 0x3fbde44f, `DEGTORAD(85.0f)`, where Android's `1.4835298f` is 0x3fbde44e. Process_FollowPed_SA's
   draft had the same line in its output. Same finding as TryToStartNewCamMode's angles
-  (docs/symptoms/2026-11-13-1344-a-float-one-bit-off-*).
+  (the symptom of 2026-11-13-1344 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - Process_M16_1stPerson: a probe with initialised dummy locals separates its three differences
-  (docs/symptoms/2026-11-13-1359-a-count-probe-*): the beta blend is the count, four more referenced symbols ahead of
+  (the symptom of 2026-11-13-1359 (docs/decompiling.md; listed in docs/symptoms/README.md)*): the beta blend is the count, four more referenced symbols ahead of
   it; the alpha blend's spill and the bump's first product aren't. The two chained assignments written as four
   statements give the same code.
 

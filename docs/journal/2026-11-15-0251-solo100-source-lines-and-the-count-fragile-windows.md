@@ -1,11 +1,11 @@
 # 2026-11-15: do source lines move the count-fragile windows? (solo100)
 
-**Question:** solo95 (sa_modern#2556, docs/symptoms/2026-11-15-0106-*) found that two comment lines in Vehicle.h, with the
+**Question:** solo95 (sa_modern#2556, the symptom of 2026-11-15-0106 (docs/symptoms/README.md) *) found that two comment lines in Vehicle.h, with the
 getter's `& 0xF`, made 51a740 fail at shift 1, with no symbol moved. Was something other than symbol numbers deciding
 the windows, such as line numbers?
 
 **Answer: no.** Neither lines nor the `& 0xF` move anything. The edges came from cache entries left by parallel `try-func`
-runs (docs/symptoms/2026-11-15-0251-*). Compiled fresh, each on its own into a private folder with no cache, the 64-shift
+runs (the symptom of 2026-11-15-0251 (docs/symptoms/README.md) *). Compiled fresh, each on its own into a private folder with no cache, the 64-shift
 maps of solo95's three trees (97f43e295, 829aaaaee with the comments, f0ce13963 without them) are the same for 518500,
 51a740 and 51b120. The shared cache holds wrong objects for 97f43e295 at shifts 12 and 24, and for 829aaaaee at 1, 14
 and 28. Those are the edges solo95 reported. The build passes no `/Zi`, `/Z7` or `/Zd`. C2 has line numbers from the IL

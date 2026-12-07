@@ -46,7 +46,7 @@ public:
     // operators are declared here (38-42) and defined after the class, where their inlined copies' rows are (+= at 129,
     // -= 138, *=(float) 147, /= 165; nothing is inlined from 156, the gap operator*=(const CVector &) fits). Under the
     // DWARF's MagnitudeSqr (after the class) these members are what GetControllerSettingTextKeyBoard and
-    // CTaskSimpleFight::FightStrike need (docs/symptoms/2026-11-14-1226-*)
+    // CTaskSimpleFight::FightStrike need (the symptom of 2026-11-14-1226 (docs/symptoms/README.md) *)
     CVector &operator+=(const CVector &v);
     CVector &operator-=(const CVector &v);
     CVector &operator*=(const CVector &v);
@@ -184,7 +184,7 @@ inline CVector &CVector::operator/=(float f)
 }
 
 // The sum is in parentheses: VC10 gives the Steam exe's Magnitude callers (4619c0) only with them here and none
-// round MagnitudeSqr() in Magnitude, and cl 13 gives 1.0's with them too (docs/symptoms/2026-11-14-1034-*)
+// round MagnitudeSqr() in Magnitude, and cl 13 gives 1.0's with them too (the symptom of 2026-11-14-1034 (docs/symptoms/README.md) *)
 inline float CVector::MagnitudeSqr() const
 {
     return (x * x + y * y + z * z);

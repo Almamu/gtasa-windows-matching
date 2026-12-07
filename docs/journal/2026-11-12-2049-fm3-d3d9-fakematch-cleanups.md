@@ -21,6 +21,6 @@
     bytes off.
 
 **Learned**
-- docs/symptoms/2026-11-12-2049-vc6-reassociates-a-signed-or-chain-and-keeps-an-unsigned-ones-order.md
+- docs/decompiling.md (symptom 2026-11-12-2049, listed in docs/symptoms/README.md)
 - A load of a field after a call, where the source's local would have been kept, is the source reading the field
   again: the same argument settles any "re-read" tag whose re-read sits after a call.

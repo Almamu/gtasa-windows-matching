@@ -12,7 +12,7 @@ ColAccel.cpp's `.CRT$XCU` entry (8a4e40, 0x18 bytes of asm/data). Two asm files 
 | ColAccel.cpp | bc4090-bc40d8 | Android's definitions, `= 0` on seven; sa_modern#3017's static is a dead `new[]` |
 
 **The tool (dat7's lead 1):** `.bss` starts at 8e3ee0, not at 8e4000
-([2026-11-20-1513](../symptoms/2026-11-20-1513-the-bss-starts-at-8e3ee0-inside-the-data-sections-file-bytes.md)).
+([2026-11-20-1513](../symptoms/README.md)).
 Microsoft's linker puts it at the end of `.data`, and the exe's file has its first 0x120 bytes, as zeros, up to
 `.data`'s file alignment. So:
 - data-coverage.py takes the zeros at the end of a section's raw bytes as uninitialised;

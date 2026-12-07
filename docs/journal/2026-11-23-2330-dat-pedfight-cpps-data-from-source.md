@@ -24,6 +24,6 @@ the data ahead of them), and every `.data` input after 8d21f8 was 4 to 0x10 byte
 d3d9vertexshaderutils.c's and D3DX's d3dxvec3.obj's were alignment-phase shifts of that.
 
 **Learned:** cl 13 aligns a global array to 8, so `int a[17]; int b[17];` has 4 bytes between them, and a section
-holding an array is 8-aligned ([symptom](../symptoms/2026-11-23-2330-cl-aligns-a-global-array-to-8-so-two-arrays-back-to-back-have-padding-between-them.md)).
+holding an array is 8-aligned ([symptom](../symptoms/README.md)).
 
 **Gates:** all passed (build.py `matches`, original 23343eaae1b8ec10, patched equal, try-func --all 0 failed, --nonmatching --link-only built, check-relocation 0 unexplained, link7.py --nonmatching --check exit 0, gen-ide.py --check, check-build-tools.py 0 problems).

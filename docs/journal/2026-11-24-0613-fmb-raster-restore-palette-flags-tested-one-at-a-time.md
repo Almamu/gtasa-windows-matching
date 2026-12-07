@@ -10,7 +10,7 @@ RwInt32 format = RwRasterGetFormat(raster);
 if (!(format & rwRASTERFORMATPAL4) && !(format & rwRASTERFORMATPAL8))
 ```
 
-The join was there so the demanded-bits pass never saw the test with the shift (symptoms/2026-11-15-1257) and kept
+The join was there so the demanded-bits pass never saw the test with the shift (the symptom of 2026-11-15-1257 (docs/symptoms/README.md) ) and kept
 `xor eax, eax; mov ah`. The two single-bit tests keep it too (why wasn't measured; the `&&` puts a branch between the
 two tests). The function's notes list two single-bit tests among the forms tried before; with the format in a local
 they match. Tried and off: the plain `!(format & (PAL4 | PAL8))`, `== 0`, and the test's value in an

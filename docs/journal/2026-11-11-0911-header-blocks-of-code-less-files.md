@@ -10,7 +10,7 @@
 
 ## Learned
 
-- [symptom](../symptoms/2026-11-11-0911-a-block-between-two-files-is-a-code-less-file-in-androids-order.md): Android's
+- [symptom](../symptoms/README.md): Android's
   file order names a block's file when only one file sits between its neighbours there, and Android's include graph
   is a fair guide to which files have a block at all.
 

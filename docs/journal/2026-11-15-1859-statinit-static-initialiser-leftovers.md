@@ -3,7 +3,7 @@
 **Done:** 84d330, Camera.h's MIN_HORIZONTAL_ACCEL, matches in AEWaterCannonAudioEntity.cpp (it now includes Camera.h).
 The 0.005 at 862de4 and the store at b6badc fit it or AEWaveDecoder.cpp; libGTASA's per-unit header lists put it with
 the audio entities, which all have blocks, and AEWaveDecoder.cpp with the decoders, which have none
-(docs/symptoms/2026-11-15-1859-*). functions.csv files it under "Game/Static initializers"; it belongs under
+(the symptom of 2026-11-15-1859 (docs/symptoms/README.md) *). functions.csv files it under "Game/Static initializers"; it belongs under
 Game/Audio/AEWaterCannonAudioEntity.cpp.
 
 Rescanned every function with no row (2027 in Game and RenderWare) against a fresh full build's objects with

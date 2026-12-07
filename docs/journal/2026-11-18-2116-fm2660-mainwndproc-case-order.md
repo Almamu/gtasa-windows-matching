@@ -15,7 +15,7 @@ gates pass (build `matches`, `try-func.py --all` 0 failed, `--nonmatching` build
   WM_CLOSE's body is laid out after WM_KILLFOCUS and WM_SETFOCUS, still among the first jump table's cases;
 - WM_SIZE through WM_SETFOCUS all at the end: matches;
 - WM_DESTROY/WM_CLOSE, WM_KILLFOCUS, WM_SETFOCUS at the end: matches. This one is kept, since it moves the fewest cases.
-See docs/symptoms/2026-11-18-2116-*.
+See the symptom of 2026-11-18-2116 (docs/symptoms/README.md) *.
 
 **Decided:** a case order is ordinary source, so the tag goes and only a note remains. Nothing shows what the original
 order was beyond these bytes. MainWndProc is PC-only, and neither Android nor Steam has a copy.

@@ -13,8 +13,8 @@ cl 13 instead.
   matrixWeightsMap stepped in its increments gives the original's prologue and loop foot.
 
 **Learned**
-- docs/symptoms/2026-11-12-1215-vc6-a-pointer-worked-out-again-into-its-slot-is-a-reassignment-in-the-source.md
-- docs/symptoms/2026-11-12-1215-vc6-a-cl13-do-while-behind-a-test-is-a-for-loop.md
+- docs/decompiling.md (symptom 2026-11-12-1215, listed in docs/symptoms/README.md)
+- docs/decompiling.md (symptom 2026-11-12-1215, listed in docs/symptoms/README.md)
 
 **Left**
 - `_rpD3D9SkinGenericMatrixBlend2Weights`: 90 instructions off, the float sums' term and operand order, and vertices

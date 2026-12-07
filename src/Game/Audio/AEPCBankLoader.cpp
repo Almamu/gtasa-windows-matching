@@ -4,7 +4,7 @@
 // between AEGlobalWeaponAudioEntity.cpp's and AEPedAudioEntity.cpp's, where those two units sort, and AEBankLoader.cpp's
 // own slot, after AEAudioUtility.cpp's, is empty. The one object interleaves what Android splits between
 // AEBankLoader.cpp and AEMP3BankLoader.cpp, so all those functions are here, in the original's order (sa_modern#3751,
-// docs/symptoms/2026-11-22-0700-*). The class names are Android's, as PC's aren't known: the PC units have no code, and
+// the symptom of 2026-11-22-0700 (docs/symptoms/README.md) *). The class names are Android's, as PC's aren't known: the PC units have no code, and
 // the exe names no loader class.
 #include <string.h>
 
@@ -509,7 +509,7 @@ void CAEBankLoader::UpdateVirtualChannels(tVirtualChannelSettings *pSettings, In
                         // edi, edi; push edi`), so the doubled value was LoopStartOffset's def, read again after the
                         // call: with nothing reading it, `*= 2` is a scratch temporary, `lea edx, [edi + edi]`, whose
                         // pick also turns the pSoundLengths/pLoopTimes reloads' edx and ecx round
-                        // (docs/symptoms/2026-11-16-0048-*). Nothing in the binary reads it there, so that later
+                        // (the symptom of 2026-11-16-0048 (docs/symptoms/README.md) *). Nothing in the binary reads it there, so that later
                         // reference left no code; this store, overwritten below with no call between, stands in for it
                         // (dbg, 2026-11-26: without it the 72 differing bytes are only the lea, those reloads and the
                         // branch displacements the lea's extra byte moves, from +38)

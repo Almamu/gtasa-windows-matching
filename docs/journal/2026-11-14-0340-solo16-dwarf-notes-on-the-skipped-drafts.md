@@ -12,7 +12,7 @@ Audio, WaterLevel, Sprite, Events and script drafts, ranked by the masked diff. 
 - `CAEPedSpeechAudioEntity::AddSayEvent`: no CurrentContext local in the DWARF, but Android's ternary is worse.
 - `CSprite::Set4Vertices2D` (70e1c0): `const float` locals compile the same.
 - `CWaterLevel::RenderWakeSegment`: the Floor calls are a statement of their own. That compiles the same.
-- Comments on sa_modern#1118 and sa_modern#1273 with what the location lists show (docs/symptoms/2026-11-14-0340-*).
+- Comments on sa_modern#1118 and sa_modern#1273 with what the location lists show (the symptom of 2026-11-14-0340 (docs/symptoms/README.md) *).
 
 **Learned:** location lists identify the variable in merged code. For drafts whose PC code has no Android
 counterpart (StencilShadows.cpp's three, AEBankLoader's two, AEWMADecoder, AudioFileQT's GetMovieMedia), this method

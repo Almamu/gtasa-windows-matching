@@ -18,7 +18,7 @@ pathfind.cpp, comes out ahead of `CPathFind::Init`, not there, so nothing names 
   the inline operators reach them. A direct mention of `StartCoors.z` fixes it; it's a dead store to Android's unused
   `NodeCoors` (FAKEMATCH sa_modern#2182).
 
-**Learned:** the three docs/symptoms/2026-11-13-0801-* files: the weight formula and the frequency table, late-numbered
+**Learned:** the three the symptom of 2026-11-13-0801 (docs/symptoms/README.md) * files: the weight formula and the frequency table, late-numbered
 members, and the failing return laid out last.
 
 **Decided:** tag the `while` loops and the dead store, as neither reads better than Android's; leave the `Done`

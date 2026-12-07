@@ -7,7 +7,7 @@ and ColModel.h only for its IL, tagged FAKEMATCH sa_modern#4958 under the user's
 **Why there:** the original's run puts `CColLine()` (4119c0) between the precompiled `CMaths::Sqr` and
 `operator/(const CVector &, float)`, then the precompiled CVector and CMatrix copies (411a00-411a80), then ColModel.h's
 CCollisionData accessors (411af0 on). A copy of a precompiled inline comes out where the unit's own IL passes its `.pch`
-offset (docs/symptoms/2026-11-25-1428-*):
+offset (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *):
 - `CColLine()`'s record (0x3ce7) is already between `CVector()` (`.pch` 0x33f1, which it inlines) and `operator/`
   (0x41e1), so nothing has to change ahead of ColLine.h;
 - ColModel.h's records start at 0x44d6, ahead of `operator/=` (0x4710), `CMatrix()` (0x48be) and `CMatrix::operator*=`

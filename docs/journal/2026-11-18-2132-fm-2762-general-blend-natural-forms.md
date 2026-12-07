@@ -8,7 +8,7 @@ function and its FAKEMATCH tag are unchanged.
 normal's y and z reads are address temporaries made after the matrix row's, which outrank them mod 4. The SDK's own
 `RwV3dDotProduct` on a matrix row (`(const RwV3d *)&m->_r1`) gets to 130 bytes with the tagged points. That's the
 closest natural form, but it puts the matrix first in every product, whichever argument comes first. The table is in
-[symptoms/2026-11-18-2132](../symptoms/2026-11-18-2132-vc6-general-skin-blends-normal-y-and-z-lines-need-the-normals-operand-first-and-no-natural-text-gives-it.md).
+[the symptom of 2026-11-18-2132 (docs/symptoms/README.md) ](../symptoms/README.md).
 
 **Decided:** notes only (Refs sa_modern#2762). None of the forms gives the object's operand order in the normal y and z lines
 without volatile reads.

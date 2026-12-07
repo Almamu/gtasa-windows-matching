@@ -1,7 +1,7 @@
 // The functions are defined in the order of their decl_lines in Android's DWARF, the original's (the exe's order is the
 // compiler's, callees first). GetControllerSettingTextKeyBoard (52fe10) keeps its symbol numbers mod 64 in this order
 // (its literals move by 256): it matched while they moved between 8 fewer and 10 more
-// (docs/symptoms/2026-11-14-1955-*); its room is -7..+11 with AnimBlendAssociation.h read first (gtasa-windows-matching#30, gtasa-windows-matching#34, count-windows; its
+// (the symptom of 2026-11-14-1955 (docs/symptoms/README.md) *); its room is -7..+11 with AnimBlendAssociation.h read first (gtasa-windows-matching#30, gtasa-windows-matching#34, count-windows; its
 // TheText key and its literals move apart only with text.h's place or this file's own text)
 // FAKEMATCH (gtasa-windows-matching#30): AnimBlendAssociation.h is read here only for its symbols. Ped.h stopped including it, as Android's and
 // libGTASA's DWARF Ped.h don't, which took 299 symbols from ahead of GetControllerSettingTextKeyBoard's (52fe10) keys;
@@ -2610,7 +2610,7 @@ Int32 CControllerConfigManager::GetMouseButtonAssociatedWithAction(e_ControllerA
 }
 
 // Equivalent: One byte: the original has [ecx + eax + 0xb70] where this gives [eax + ecx + 0xb70]. The cracked exe has a jmp inside this
-// function, so it's the rewritten code, and no source reaches it (docs/symptoms/2026-11-07-0433-...).
+// function, so it's the rewritten code, and no source reaches it (the symptom of 2026-11-07-0433 (docs/symptoms/README.md) ...).
 // Not dual (hd19, 2026-11-18): tools/securom/steam.csv has no row for it. The only Steam candidate, 53d870, has no callers and
 // CControllerConfigManager's members 8 bytes on: it tests +0xb78, +0xb80, +0xb88 and +0xb90 and stores at +0xb88 and
 // +0xb8c, where 1.0 tests +0xb70 to +0xb88 and stores at +0xb80 and +0xb84 (docs/steam.md), so Steam's class differs.

@@ -645,7 +645,7 @@ nCut(_rwPalQuantOctNode *root, _rwPalQuantLeafNode *whole, _rwPalQuantRGBABox *s
 }
 
 /* (rword, 2026-11-13) Not the function order (sa_modern#2285). VC6 emits a static only after its first caller, depth first in
-   definition order (docs/symptoms/2026-11-13-1535-*), so the object comes out in the binary's order with
+   definition order (the symptom of 2026-11-13-1535 (docs/symptoms/README.md) *), so the object comes out in the binary's order with
    LeafAddPixel defined ahead of AllocateToLeaf, RepresentativeColor ahead of assignindex and CountLeafs after
    CalcNodeWeights. In that order every matched function still matches and the four drafts are unchanged (1110, 2,
    398 and 919 bytes). The file is in that order since ord9 (2026-11-25, sa_modern#3750) */
@@ -767,7 +767,7 @@ static RwUInt8 GetIndex(_rwPalQuantOctNode *root, OctantMap Octs, RwInt32 depth)
 }
 
 /* (rword, 2026-11-13) Not the function order (sa_modern#2285). VC6 emits a static only after its first caller, depth first in
-   definition order (docs/symptoms/2026-11-13-1535-*), so the object comes out in the binary's order with
+   definition order (the symptom of 2026-11-13-1535 (docs/symptoms/README.md) *), so the object comes out in the binary's order with
    LeafAddPixel defined ahead of AllocateToLeaf, RepresentativeColor ahead of assignindex and CountLeafs after
    CalcNodeWeights. In that order every matched function still matches and the four drafts are unchanged (1110, 2,
    398 and 919 bytes). The file is in that order since ord9 (2026-11-25, sa_modern#3750) */

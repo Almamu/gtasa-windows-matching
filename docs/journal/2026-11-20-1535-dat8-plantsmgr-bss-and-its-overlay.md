@@ -5,7 +5,7 @@ c09174 are the original's and placed. Two asm/bss files are gone.
 
 **How (dat7's lead 7):** `tex_gras07Si` (c09174) comes after PC_PlantsMgr.cpp's function statics, which a definition in
 that file can't give. It's the overlay's first global instead
-([2026-11-20-1535](../symptoms/2026-11-20-1535-a-global-after-a-files-function-statics-is-the-next-files.md)):
+([2026-11-20-1535](../symptoms/README.md)):
 - CPlantMgr::Initialise, which writes it, is at 5dd910, after the overlay's ReloadConfig;
 - the static helpers it calls (ReadGrassClump, ReadGrassTexture, setGrassMaterial, setGrassMaterials,
   copyAtomicGeometry, setGeometryPreLitLum and loadGrassModelSet, 5dd040-5dd370) come right before the overlay's

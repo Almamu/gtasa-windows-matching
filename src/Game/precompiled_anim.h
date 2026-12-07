@@ -5,7 +5,7 @@
 // CQuaternion::Invert, CAnimBlendHierarchy's setters and link pointers, CAnimBlendStaticAssociation::SetFlag,
 // CAnimBlendAssociation's SetFlags and GetList, then CAnimBlock's two: the order of these headers read in this order
 // ahead of AnimManager.h's body, as `.pch` records (fpc, docs/journal/2026-11-30-*-fpc-*). A precompiled inline's copy
-// comes out where the unit's own IL passes the inline's offset in the .pch (docs/symptoms/2026-11-25-1428-*), and
+// comes out where the unit's own IL passes the inline's offset in the .pch (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), and
 // AnimManager.obj's own functions follow all ten: without Draw.h and matrix.h here the unit reads them itself and the
 // records above sit lower, so AnimManager.cpp needs no IL-only include line ahead of its own (FAKEMATCH sa_modern#4435, measured
 // in one-unit compiles, not a known original list). Its name is ours (the original's is unknown).

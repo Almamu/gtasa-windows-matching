@@ -204,7 +204,7 @@ void CPedPath::AddBuildingBlockadeSectorList(CPtrList &list, CPedPathNode (*aNod
 // The original calls PossiblyAddThisNode eight times, where cl inlines it unless each call weighs 74 or more: a call's
 // weight goes down as its block's estimated frequency goes up, everything after a `for` with an increment counts as
 // inside that loop, and a loop with two exit tests counts for less
-// (docs/symptoms/2026-11-13-0801-the-inline-weight-*). So the sector and aDistList loops can't be Android's `for`s,
+// (the symptom of 2026-11-13-0801 (docs/decompiling.md; listed in docs/symptoms/README.md)*). So the sector and aDistList loops can't be Android's `for`s,
 // while the node loop is one, as AdvanceCurrentScanCode is inlined after it.
 UInt8 CPedPath::CalcPedRoute(UInt8 Flag, CVector StartCoors, CVector TargetCoors, CVector *pCoorsList,
                              Int16 *pNumNodesGiven, Int16 NumNodesRequested)
@@ -267,7 +267,7 @@ UInt8 CPedPath::CalcPedRoute(UInt8 Flag, CVector StartCoors, CVector TargetCoors
     // increment or test on its header line), and with them no form of the search gets the calls under 1.48 without
     // four more tests ahead of them (docs/symptoms/2026-11-14-*-cl-13s-block-frequency-*), so something else kept
     // its eight calls out of line. No `for` with an increment avoids the leak: the front end always lays it out
-    // increment first (docs/symptoms/2026-11-14-1150-*)
+    // increment first (the symptom of 2026-11-14-1150 (docs/symptoms/README.md) *)
     if (Flag != PPFLG_CANJUMPCARS)
     {
         LoopY = nTop;

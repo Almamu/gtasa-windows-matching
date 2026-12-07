@@ -13,7 +13,7 @@
 - Every other draft got a note saying what the sweep found.
 
 **Learned**
-- docs/symptoms/2026-11-12-1823-mov-eax-for-a-short-return-means-a-local.md.
+- docs/decompiling.md (symptom 2026-11-12-1823, listed in docs/symptoms/README.md).
 - Most closer `move` variants changed meaning (a read moved before the call that sets it, an init moved to the end, a
   statement moved past `break`, calls reordered). The original's call order is fixed in the asm, so a move across a call
   is only worth trying when the asm has the store on that side.

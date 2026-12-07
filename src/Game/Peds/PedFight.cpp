@@ -183,7 +183,7 @@ uint8 CPed::IsPedHeadAbovePos(float fTestHeight)
 // swapped; a double 1.0 for the play speed; vecTrainMove * dot; the bike's scale as an if; the force's scalar product
 // ahead of vecImpact with no brackets. In the knocked-up arm the height the ped must rise to is kept in fVehicleTop and
 // the distance in fVehicleRear, where Android keeps them in fPedRelativeHeight and fVehicleFront: the original's stack
-// slots say so (docs/symptoms/2026-11-13-0726-a-local-*).
+// slots say so (the symptom of 2026-11-13-0726 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 // The share of the car's speed a run-over ped is carried with is a named constant at the top (fmb, 2026-11-24; was
 // FAKEMATCH sa_modern#2518's unused valued local): one symbol more there (1 or 2 match), or the run-over arm's distance loads
 // its factors the other way round. The knock-down arm's bAffectsPed is libGTASA's DWARF flag (declared in that arm's

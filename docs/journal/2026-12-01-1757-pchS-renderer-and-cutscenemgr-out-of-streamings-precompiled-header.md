@@ -14,7 +14,7 @@ ClumpModelInfo.h's copies.
   (`gen-ide.py --check` passes).
 
 The lever is the `.pch` list: a precompiled inline's copy comes out where the unit's own IL passes its offset in the
-`.pch` (docs/symptoms/2026-11-25-1428-*), and lc3's search found no place in the list that put these four between
+`.pch` (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), and lc3's search found no place in the list that put these four between
 EmptyStreamingFunction3 and VehicleModelInfo.h's. Parsed by the unit itself, cl writes them where the include line is.
 cen12 found it with one-unit compiles (sa_modern#4475 7291920083); this lands it on main 679c12c5f:
 

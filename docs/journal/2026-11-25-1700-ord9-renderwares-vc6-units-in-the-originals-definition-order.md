@@ -11,7 +11,7 @@ Find what VC6 does and what text gives the original's order with the same code.
   `_rwImageOpen` at the end of the file, so it came out last.
 - A static is compiled after the first function that calls it out of line, depth first in definition order. Statics
   that are already called by the time their definition is reached come out where they're defined. This is the rule of
-  docs/symptoms/2026-11-13-1535-*.
+  the symptom of 2026-11-13-1535 (docs/symptoms/README.md) *.
 - What changes code is a static that VC6 inlines being defined after its caller. In batextur.c,
   `RwTexDictionaryFindNamedTexture` at its place, ahead of `StringCompare`, calls StringCompare out of line, and both
   it and `TextureDefaultFind` differ. With StringCompare moved too, just ahead of it, StringCompare is inlined

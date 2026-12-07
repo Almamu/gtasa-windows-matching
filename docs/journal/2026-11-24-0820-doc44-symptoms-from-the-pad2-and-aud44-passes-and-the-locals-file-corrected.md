@@ -12,11 +12,11 @@ in the new file are the DWARF's.
 
 New files (both `2026-11-24-0813-`):
 
-- [incremented pads and dead temporaries](../symptoms/2026-11-24-0813-an-incremented-local-pad-can-yield-to-one-used-bool-holding-a-compare-and-a-dead-temporary-or-dead-calls-to-a-few-used-locals.md)
+- [incremented pads and dead temporaries](../symptoms/README.md)
   (locals): pad2's one compare-shaped bool for Heli's five increments, the UInt32 sum in place of carctrl's increment,
   two locals for Physical's dead temporary and four for Ropes' dead calls, and the sites where it fell short
   (FlyingControl's frame, CreateRoadsignAtomicA's 39).
-- [a used-local payment can still be a pad](../symptoms/2026-11-24-0813-a-used-local-payment-is-still-a-pad-when-its-locals-are-there-only-to-be-counted-used-once-unknown-to-the-dwarf-and-noted-as-the-mechanism.md)
+- [a used-local payment can still be a pad](../symptoms/README.md)
   (locals): aud44's honesty test, the two re-tagged functions and the borderline ones left untagged.
 
 Extended:

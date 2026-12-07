@@ -13,7 +13,7 @@
 ## Learned
 
 - The inline weight of a call follows the control flow ahead of it as written, loops included, however far back:
-  `docs/symptoms/2026-11-11-1540-a-calls-inline-weight-follows-the-loops-and-branches-ahead-of-it.md`. It didn't carry
+  `docs/decompiling.md (symptom 2026-11-11-1540, listed in docs/symptoms/README.md)`. It didn't carry
   to `CProjectileInfo::Update`, whose `GetRandomNumberInRange(0, 100)` sits at 56 against 74 and only an extra test
   moved it.
 - `DoBulletImpact`'s listing shows cl packing the block locals into the slots of `this`, `pWeaponInfo` and

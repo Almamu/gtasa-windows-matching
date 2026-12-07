@@ -16,7 +16,7 @@
 
 ## Learned
 
-- `docs/symptoms/2026-11-11-1551`: drafts compiled in the matching build emit copies only they use, and how the
+- `the symptom of 2026-11-11-1551 (docs/symptoms/README.md) `: drafts compiled in the matching build emit copies only they use, and how the
   getters were tied to their files.
 - Most of these copies are listed in `functions.csv` under the file before the one that emits them, so the issue a copy
   is on can be someone else's chunk.

@@ -13,7 +13,7 @@ binary's own four copies are the evidence; Android's form is where it differs.
 wave's product, the product as a local or folded into the call, and the declarations moved ahead changed nothing;
 moving the store or bracketing the pitch's scalars is far worse. Its comment lists them.
 
-**Learned:** docs/symptoms/2026-11-12-1628.
+**Learned:** the symptom of 2026-11-12-1628 (docs/symptoms/README.md) .
 
 **Picked (na13's six, by measuring every draft outside Control/Vehicles/Objects, Peds/Task/Interiors/Event,
 FrontEnd/Renderer/Pipes, Audio, Collision and the RenderWare driver):** Process_DW_PlaneCam1 (68), CRope::Update

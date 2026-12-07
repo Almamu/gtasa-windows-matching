@@ -16,7 +16,7 @@ matches under it.
   - Camera.cpp: CWaterLevel::CreateSeaLifeForms (DWARF-only, Android's text, 4 symbols).
   - PedGroup.cpp: TaskGoTo.h goes ahead of TaskBasic.h. This puts CTaskComplexSequence's constructor at 1 of its 0-5.
 
-**Learned** (docs/symptoms/2026-11-20-0833-*):
+**Learned** (the symptom of 2026-11-20-0833 (docs/symptoms/README.md) *):
 - **UpdateCarAI's slots follow FindPlayerCoors's symbol number.** The number isn't the function's temporaries. A Sqrt
   distance's x-term commute rank adds the called function's symbol number in its low 16 bits. So whether the two
   GetPosition() pointers swap depends on how many symbols the unit has ahead of player.h's FindPlayerCoors.

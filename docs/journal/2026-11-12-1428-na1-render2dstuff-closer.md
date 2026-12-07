@@ -3,12 +3,12 @@
 **Done:** the draft `Render2dStuff` (53e230, Main.cpp, sa_modern#161) goes from 532 bytes off to 27. Two changes:
 
 - The screen scales are written `180.0f * (RsGlobal.screenHeight / 448.0f)`, the constant first and the scale in
-  brackets, as docs/symptoms/2026-11-07-1007 found for Frontend.cpp. The draft had `screenHeight * fScale * 180.0f`
+  brackets, as the symptom of 2026-11-07-1007 (docs/symptoms/README.md)  found for Frontend.cpp. The draft had `screenHeight * fScale * 180.0f`
   with volatile scales to keep cl from folding the two constants, which that form never needed.
 - Each of the four border rects is a `CRect(...)` temporary passed straight to `CSprite2d::DrawRect`, the sniper's and
   the camera's pairs each in their own branch. One rect assigned field by field was 62 bytes off after the first change;
   the temporaries give the original's slots, its stores of all four fields every time and its branch join
-  (docs/symptoms/2026-11-12-1418).
+  (the symptom of 2026-11-12-1418 (docs/symptoms/README.md) ).
 
 What's left is one `fiadd` in each of the three `screen / 2 + distance * scale` sums, which the original does before
 pushing DrawRect's arguments and cl after the first push. The sums the other way round, a cast of the half to float, and

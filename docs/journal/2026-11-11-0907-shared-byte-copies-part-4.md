@@ -10,7 +10,7 @@
 ## Learned
 
 - `try-func.py` says `matches` for a getter of any field of a global, as it reads the global's address back from the
-  asm ([symptom](../symptoms/2026-11-11-0907-try-func-matches-a-getter-of-any-field-of-the-same-global.md)).
+  asm ([symptom](../symptoms/README.md)).
 - The order of a file's copies in our objects is no reliable tie-breaker (279 of 3045 neighbouring pairs reversed).
 
 ## Next

@@ -7,7 +7,7 @@ each its six startup constants; nothing that already matched moved. Events.cpp's
 already compiled to the original's bytes, and nobody had recorded them.
 
 **Learned:** a file's header constants are the first thing in its `.rdata`, so the data after a block names its file
-([symptoms](../symptoms/2026-11-11-0614-header-constants-start-their-files-rdata.md)). The same evidence leaves seven
+([symptoms](../symptoms/README.md)). The same evidence leaves seven
 blocks with two or more candidates each, listed there.
 
 **Decided:** the blocks with two candidates stay in asm, as nothing in this binary picks one. Route.cpp gets the block

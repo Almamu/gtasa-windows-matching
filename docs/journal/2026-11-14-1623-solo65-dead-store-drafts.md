@@ -14,7 +14,7 @@
 
 **Learned**
 - Stores whose only reader is in a zero-trip loop are kept, and they don't cost the reload that a dead call forces
-  (docs/symptoms/2026-11-14-1623). So the original's reader was removed late. Its text is still unknown.
+  (the symptom of 2026-11-14-1623 (docs/symptoms/README.md) ). So the original's reader was removed late. Its text is still unknown.
 
 **Decided:** both stay drafts. The `while (0)` isn't the original's text, so it isn't kept.
 

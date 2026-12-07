@@ -30,7 +30,7 @@ has publics and section contributions only.
 - */Zi and /Zd.* `/Zi` gives the same orders and the same ssematbl code as `/Z7`. `/Zd` (line numbers only) gives the
   matching build's for both messages.cpp, Fire.cpp and ssematbl.c. Fire.cpp's symbol numbers are the same under `/Z7`
   (`il-dump.py`), so it isn't the count-fragile serials: full debug information changes when cl 13 emits a function or
-  an inline copy (the waiting of docs/symptoms/2026-11-21-2244-*), and only that.
+  an inline copy (the waiting of the symptom of 2026-11-21-2244 (docs/symptoms/README.md) *), and only that.
 - *What it does about it.* `reorder_sections` puts each of the 45 objects' section tables in the matching object's
   order (section headers and the symbols' section numbers only; each debug section after its parent), and
   `pdb_objects` compiles ssematbl.c with `/Zd` (its lines but no locals); a unit `/Zd` changed too would get the matching

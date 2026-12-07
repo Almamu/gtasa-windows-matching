@@ -8,7 +8,7 @@ Task: what rw4 didn't reach in bameshop.c. Claimed on sa_modern#346 (these two o
   switch. The asm shows it: each raster is kept in a register of its own past the format's load
   (`mov edi, [edx]; mov dl, [edi+23h]`), which takes the zero's register, and one read of the format reuses the
   texture's register instead. No FAKEMATCH tag; it differs from Android's text there, and where PC compares the
-  triangles' indices (docs/symptoms/2026-11-13-1342-vc6-a-loaded-pointer-in-the-zeros-register-*).
+  triangles' indices (the symptom of 2026-11-13-1342 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 - `TriStripStripTris` (759790, 2304 bytes) stays a draft: 63 instructions off with registers masked to 52, 205
   unmasked to 105, with the original's frame (0x4c). Four things read off the original, all different from Android's
   text and listed in its comment: bestSize is what each pass zeroes at its top (the slot the size tests read; the

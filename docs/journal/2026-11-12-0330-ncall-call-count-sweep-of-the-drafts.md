@@ -8,7 +8,7 @@
   the original calls and ours inlines or doesn't call, 26 the other way, 106 counts. The script is
   `/home/owner/.cache/gtasa-pc/helpers/callcmp.py <worktree> [--addr a,b --seq]`; `--seq` diffs the two call orders.
 - `loadGrassModelSet` (5dd220) matches: `setGeometryPreLitLum` takes a `CRGBA` by value, which keeps cl from inlining
-  it ([symptom](../symptoms/2026-11-12-0330-a-class-parameter-with-a-destructor-keeps-a-call-out-of-line.md)), and
+  it ([symptom](../symptoms/README.md)), and
   the flag mask clears normals and lighting, not `rpGEOMETRYPRELIT` (the draft cleared the flag the next call tests).
 - `CTaskComplexProstituteSolicit::ControlSubTask` (6669d0): Android's `CMaths::Max(CMaths::Min(...))` for the force
   gives the original's two out-of-line calls (166 differing instructions to 90, ignoring stack offsets).

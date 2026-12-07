@@ -20,7 +20,7 @@ log (sa_modern#2154).
   scheduled), `CHud::DrawRadar` (58a330: 114 of its 159 differing lines differ with offsets masked too).
 - Left for claims or size: 6a8c00 (Automobile.cpp), 5f5a30 (PedGeometryAnalyser.cpp), 527fa0 and 51b850 (Camera.cpp),
   5f0360, 70fae0, 566140, 5f8900 and 7002d0 (other frame sizes or instructions as well as slots; not read).
-- train.cpp's pad (sa_modern#1204): what ties, and what breaks the tie (docs/symptoms/2026-11-13-0710-a-frame-tie-*).
+- train.cpp's pad (sa_modern#1204): what ties, and what breaks the tie (the symptom of 2026-11-13-0710 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
   Stats.cpp's (sa_modern#1259) isn't the frame: over 13 counts `CStats::ConstructStatLine`'s frame log is the same, and what
   flips is ecx and edx for the two `PedsKilledOfThisType` loads of one sum.
 

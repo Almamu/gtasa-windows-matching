@@ -15,7 +15,7 @@ least one of them, and no DWARF-backed combination keeps them all.
 | 5bd830 | 0, 2-4, 6, 22-64 |
 | 52fe10 | 0, 2-10, the odd ones 13-25, 27-39, 44-45, 50-52, 56-64 |
 | 49b6a0 | all but 2 |
-| Camera's three | TheText 53, gHandShaker 38, gHCM 13, BUSTED 12. Joint map in docs/symptoms/2026-11-14-2140-* |
+| Camera's three | TheText 53, gHandShaker 38, gHCM 13, BUSTED 12. Joint map in the symptom of 2026-11-14-2140 (docs/symptoms/README.md) * |
 
 **Each held change alone**: its delta, then what flips.
 

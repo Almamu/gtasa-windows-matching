@@ -6,7 +6,7 @@ remove: about 15 texts of the real function with hd11's hooked C2 (orders at eve
 final layout), hd2's no-jump-optimiser copy for the code at `order regs`, hd3's ev.py and hd13's VC10 pairing.
 I also wrote three toy units and surveyed seven other game units for where `flags` fires.
 
-**Learned** (docs/symptoms/2026-11-17-2352-*):
+**Learned** (the symptom of 2026-11-17-2352 (docs/symptoms/README.md) *):
 - **`flags`** decides a jcc whose target's first real instruction is a jcc, from the two condition codes alone, and
   never asks which compare set the flags. **`over`** is a one-instruction diamond fold. Of the jumps that reach a bare jcc
   after `order regs`, the ones I saw were all made by `thread`, which skips code at a jump's target that repeats the

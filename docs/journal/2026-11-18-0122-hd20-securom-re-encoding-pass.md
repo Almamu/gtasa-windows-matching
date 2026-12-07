@@ -4,7 +4,7 @@ The user asked for a build step that makes SecuROM's modifications to the functi
 from source too, while the patched exe keeps building as it does without it.
 
 **Done:**
-- `tools/securom.py`: sr1's rules from sa_modern#2526 ([11-14-2207](../symptoms/2026-11-14-2207-securoms-re-encoding-is-a-deterministic-reassembly.md)),
+- `tools/securom.py`: sr1's rules from sa_modern#2526 ([11-14-2207](../symptoms/README.md)),
   written again as a tool, on capstone and nothing else. `rewrite()` re-encodes a moved function's cl code as a whole
   (base and index swapped, zero displacements dropped but an `ebp` base's, `cmp r8, r8` as `38`, `test r, r` turned
   round, 16-bit immediates as `66 83`, the padding a short `jmp` skips as nops, branches laid out again short where they

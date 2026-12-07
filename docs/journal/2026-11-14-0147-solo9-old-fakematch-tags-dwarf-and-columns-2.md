@@ -18,7 +18,7 @@
 **Learned.** A bit-field read's row can sit at the start of the whole member expression, not at the member's name:
 5354:21 is where `pPlayerPed->GetPlayerData()->m_bStoppedMoving` starts. Then its length up to the next `&&` checks the
 reading. A literal return is needed where the original's path reaches the constant exit and ours reloads a spilled
-local (docs/symptoms/2026-11-14-0147-*).
+local (the symptom of 2026-11-14-0147 (docs/symptoms/README.md) *).
 
 **Next.** The parenthesis tags (sa_modern#1622, the rest of sa_modern#1766) where Android's text is the same expression, and sa_modern#1208 and sa_modern#983
 (switches) with the line table.

@@ -9,7 +9,7 @@
 - line-diff and `lines.py --cols`: wherever libGTASA has rows for these lines, the FindLinkPointer, the byte's load, its
   conversion and the `* 0.01f` sit at the statement's first column, and only the outer `*` and the Invert member have
   their own. Android's unbracketed text gives the same hunk as ours. One column is a macro's expansion, so the original
-  wrote a macro, and the bracket cl needs is the macro body's (symptoms/2026-11-14-1418).
+  wrote a macro, and the bracket cl needs is the macro body's (the symptom of 2026-11-14-1418 (docs/symptoms/README.md) ).
 - `UNK_MACRO_422760(d)`, `((d) * 0.01f)`, file-local in carctrl.cpp, at all of them but GenerateOneRandomCar (held by
   zsrv's steam2). The five matched functions still match; the three drafts give byte-identical try-func diffs. All the
   structural hunks are gone (same-count spacing only). Without the macro body's brackets four of the five matched

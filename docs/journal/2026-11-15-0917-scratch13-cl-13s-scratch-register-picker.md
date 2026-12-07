@@ -4,7 +4,7 @@
 VC6's local assigner (sa_modern#2594): a walk after colouring (C2 `1075a204`, run from the pass `1075a093` that bytereg took for
 the frame layout) gives each temporary still without a register one at its definition, through the picker `1075b5ed`.
 A hook on the picker's common tail (`1075b6f8`) printed every pick with the round-robin pointer (`108955f8`), and a
-replay script checked them against the rule (docs/symptoms/2026-11-15-0912). Then I applied it to the drafts sa_modern#2588
+replay script checked them against the rule (the symptom of 2026-11-15-0912 (docs/symptoms/README.md) ). Then I applied it to the drafts sa_modern#2588
 names: `CPlayerPed::FindWeaponLockOnTarget` (60dc50) went from 126 to 93 bytes, and 745920, 6ee5a0 and 4c8e60 got
 diagnoses.
 

@@ -356,7 +356,7 @@ bool CGarage::SlideDoorClosed()
     return false;
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // `or ax, -1` is 66 83 C8 FF here, where cl gives 66 0D FF FF: nothing else differs
 Int16 CGarages::FindGarageIndex(char *pName)
@@ -1662,7 +1662,7 @@ bool CGarage::EntityHasASphereWayOutsideGarage(CEntity *pEntity, float Margin)
     return false;
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // the same instructions, with the base and index of three references swapped, a 2-byte loop padding, one `je` short where cl has it long, and junk after the last `ret`
 bool CGarage::IsAnyOtherCarTouchingGarage(CVehicle *pException)
@@ -1734,7 +1734,7 @@ void CGarage::ThrowCarsNearDoorOutOfGarage(CVehicle *pException)
     }
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // the same instructions, with the base and index of some references swapped, a 2-byte loop padding, one `je` short where cl has it long, and junk after the last `ret`
 bool CGarage::IsAnyOtherPedTouchingGarage(CPed *pException)
@@ -1767,7 +1767,7 @@ bool CGarage::IsAnyOtherPedTouchingGarage(CPed *pException)
     return false;
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // the pool flag read has its base and index the other way round from cl's: nothing else differs
 bool CGarage::IsAnyCarBlockingDoor()
@@ -1800,7 +1800,7 @@ bool CGarage::IsAnyCarBlockingDoor()
     return false;
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // a 3-byte `lea esp, [esp]` as the loop's padding, where cl has a 7-byte one, and junk after the last `ret`
 Int32 CGarage::CountCarsWithCenterPointWithinGarage(CEntity *pException)
@@ -1933,7 +1933,7 @@ void CGarage::BuildRotatedDoorMatrix(CEntity *pDoor, float RotationAmount)
     pDoor->GetMatrix().zz = UpVector.z;
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // the inlined strcmp's first `cmp al, bl` is 38 D8 here, where cl gives 3A C3: nothing else differs
 void CGarages::TriggerMessage(char *pMessageID, Int16 NumberInString, UInt16 Duration, Int16 NumberInString2)
@@ -2363,7 +2363,7 @@ void CGarage::NeatlyLineUpStoredCars(CStoredCar *aStoredCars)
     }
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // the second loop's padding is a 2-byte `lea ecx, [ecx]`, where cl has a 3-byte one, which moves what follows, and there's junk after the last `ret`
 bool CGarage::RestoreCarsForThisHideOut(CStoredCar *aStoredCars)
@@ -2459,7 +2459,7 @@ bool CGarages::CameraShouldBeOutside()
     return bCamShouldBeOutside;
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // `mov [eax + esi + 5a4h], 0` has its base and index the other way round from cl's
 void CGarages::GivePlayerDetonator()
@@ -2808,7 +2808,7 @@ void CGarages::CloseHideOutGaragesBeforeSave()
     }
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // a 2-byte `lea ecx, [ecx]` as the loop's padding, where cl has a 3-byte one
 Int32 CGarages::CountCarsInHideoutGarage(UInt8 Type)
@@ -2869,7 +2869,7 @@ bool CGarages::IsPointWithinHideOutGarage(CVector &Point)
     return false;
 }
 
-// Equivalent: the original looks rewritten after compiling (docs/symptoms/2026-11-06-2358-some-of-the-original-isnt-what-cl-emits.md),
+// Equivalent: the original looks rewritten after compiling (docs/decompiling.md (symptom 2026-11-06-2358, listed in docs/symptoms/README.md)),
 // and the cracked exe (deps/game/gta_sa.exe) starts this function with a jmp into .HOODLUM, so it is one of the moved ones:
 // the loop's padding is three `nop`s, where cl has a `lea ecx, [ecx]`
 bool CGarages::IsPointWithinAnyGarage(CVector &Point)

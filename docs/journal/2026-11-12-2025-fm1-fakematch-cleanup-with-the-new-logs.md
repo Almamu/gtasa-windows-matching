@@ -19,7 +19,7 @@
   sa_modern#2055, sa_modern#1622, sa_modern#1790.
 
 **Learned**
-- docs/symptoms/2026-11-12-2021-how-a-store-or-read-is-addressed-says-which-name-the-source-used.md
+- docs/decompiling.md (symptom 2026-11-12-2021, listed in docs/symptoms/README.md)
 - The allocator log settles "the store in both arms" kind of tag quickly: compare the two forms' `prio` lines, and the
   one block that differs is what the natural form has to supply.
 

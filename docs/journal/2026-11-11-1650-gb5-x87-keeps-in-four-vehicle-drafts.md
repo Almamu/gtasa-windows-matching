@@ -7,7 +7,7 @@
   original keeps it to the root) whatever the SF block's own code, the pads ahead of the function (0 to 63), where the
   function sits in the file or the compiler flags. What does move it is the main track's loop: with no operator- in its
   distance the SF loop comes out as the original's. Written up in
-  `docs/symptoms/2026-11-11-1646-whether-a-square-pops-its-operand-follows-an-earlier-operator-minus.md`.
+  `docs/decompiling.md (symptom 2026-11-11-1646, listed in docs/symptoms/README.md)`.
 - A few tries each, comments updated, still drafts: `CVehicle::UpdateTrailerLink` (6dfc50, the Max kept on the x87 stack),
   `CVehicle::ProcessWheel` (6d6c00, the second DotProduct's order), `CAutomobile::PlaceOnRoadProperly` (6af420, the rear
   HeightFound kept on the x87 stack).

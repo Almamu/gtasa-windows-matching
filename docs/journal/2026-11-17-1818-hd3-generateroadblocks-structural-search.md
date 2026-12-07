@@ -32,7 +32,7 @@ them by hand.
 - 381 variants kept the original's final CFG and bodies, and all 381 had the draft's pre-layout order. The only
   other order (111 of them) came from the script block's distance test inverted, which moves only that block's own
   pieces. So no spelling the front end maps to the same CFG and branch senses reaches the ordering differently
-  (docs/symptoms/2026-11-17-1818-*).
+  (the symptom of 2026-11-17-1818 (docs/symptoms/README.md) *).
 - None put a block reached from the outer tests after the Width arm. The 35 with a jump-only block there all kept the
   invented `if (!bGenerateDynamicRoadBlocks) goto` test (CFG different). The two float `Pick` gotos fold before the
   ordering: same CFG, same order.

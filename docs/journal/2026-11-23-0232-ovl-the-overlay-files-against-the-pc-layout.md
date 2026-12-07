@@ -10,7 +10,7 @@ with each run's neighbours; `order.py` takes each game unit's longest run as its
 names in plain ASCII and in case-insensitive order. Against libGTASA's config/units.csv (link order, code ranges and
 code-less units).
 
-**Found** ([symptom](../symptoms/2026-11-23-0232-the-overlay-files-are-their-own-objects-in-androids-overlay-group-not-in-their-main-units-run.md)):
+**Found** ([symptom](../symptoms/README.md)):
 every one of them is its own object. Their code, data, EH tables and `.text$yc` initialisers all lie in one group between
 Clothes/ and Pipes/ (5a8660-5d5970 in `.text`, 867218-86bb1c in `.rdata`), in libGTASA's link order for the same files
 (its units 510-520, 570-571). The main units (CutsceneMgr.cpp, FileLoader.cpp, AudioEngine.cpp, GenericGameStorage.cpp,

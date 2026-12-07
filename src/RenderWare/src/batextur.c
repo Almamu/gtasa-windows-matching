@@ -756,7 +756,7 @@ static RwTexture *TextureDefaultNormalRead(const RwChar *name, const RwChar *mas
    TextureImageReadAndSize, TextureDefaultMipmapRead, TextureRasterDefaultBuildMipmaps, TextureDefaultFind; Android's
    file has the helpers first). That order is what matches (s24, 2026-11-13): with PalettizeMipmaps' body above it,
    VC6 keeps the image (whose address goes to it) in esi and the zero in ebx, apparently from what it has seen of the
-   callee (cl 13 does the same, docs/symptoms/2026-11-13-0720-*); defined below it, the image stays in memory and the
+   callee (cl 13 does the same, the symptom of 2026-11-13-0720 (docs/symptoms/README.md) *); defined below it, the image stays in memory and the
    zero takes esi, as in the original (446 bytes -> match). The rwstrncpyChecked form of
    RwTextureSetName/SetMaskName (tri4) gives the inline budget that calls RwTextureSetMaskName for "". */
 RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName)

@@ -5,7 +5,7 @@ original. Probing RwD3D9SetRenderState's size shows the two callers want differe
 differ from the original as well; notes in Open's comment.
 
 **Learned**
-- docs/symptoms/2026-11-12-1142-vc6-padding-a-setter-measures-the-inline-budget.md
+- docs/decompiling.md (symptom 2026-11-12-1142, listed in docs/symptoms/README.md)
 
 **Left**
 - All three drafts (also `_rwD3D9RWSetRenderState`, 7fe420, not probed beyond the counts).

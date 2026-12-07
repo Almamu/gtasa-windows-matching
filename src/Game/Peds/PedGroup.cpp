@@ -9,7 +9,7 @@
 // under the real precompiled header (pay9, 2026-11-21; before it, TaskGoTo.h stood ahead of TaskBasic.h here for the
 // same reason), so a header change ahead of TaskBasic.h in this
 // unit had -4..+1 of room after pay9 and has -3..+2 by crU's cwprobe on main 85dc4753c after sa_modern#3777
-// (docs/symptoms/2026-11-17-0148). Ours names Android's MI_GANG_DRINK and MI_GANG_SMOKE otherwise: the two externs
+// (the symptom of 2026-11-17-0148 (docs/symptoms/README.md) ). Ours names Android's MI_GANG_DRINK and MI_GANG_SMOKE otherwise: the two externs
 // below stand in. VehicleModelInfo.h right after Events.h, where Vehicle.h brought it in before it stopped including
 // it (the original's copy order, cpo3): that keeps every symbol number the constructor's window depends on.
 // PedAttractor.h ahead of Events.h, where the original's layout places it: CPedTaskPair() (5f6150) is PedGroup.obj's
@@ -2907,7 +2907,7 @@ float CPedGroup::FindDistanceToNearestMember(CPed **ppNearestPed)
 // Android's definitions in Android's order. The original's .bss is the plain ones reversed (ScriptReferenceIndex at
 // c098d0, ms_activeGroups), then ms_bIsPlayerOnAMission and ms_iNoOfPlayerKills in definition order, then the header
 // constants and ms_groups. Those two's zero initialisers stand for that: under /Yu, a zero-initialised global comes
-// after the plain ones (docs/symptoms/2026-11-20-1342-*). Android's have none (K, gtasa-windows-matching#16).
+// after the plain ones (the symptom of 2026-11-20-1342 (docs/symptoms/README.md) *). Android's have none (K, gtasa-windows-matching#16).
 CPedGroup CPedGroups::ms_groups[MAX_NUM_GROUPS];
 bool CPedGroups::ms_activeGroups[MAX_NUM_GROUPS];
 UInt16 CPedGroups::ScriptReferenceIndex[MAX_NUM_GROUPS];

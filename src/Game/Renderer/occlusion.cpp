@@ -540,7 +540,7 @@ bool CActiveOccluder::IsPointBehindOccluder(CVector Pos, float Radius)
 // - Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH sa_modern#2244): the first corner's test is three arms setting
 //   bVisible, where Android has one `||` and one store. In the allocator's log one store puts bVisible at 48, behind
 //   the occluder's address (tv998, 50), and three at 64: registers are allocated before cross-jumping merges the three
-//   `mov bl, 1` into the original's one (docs/symptoms/2026-11-13-1204-a-register-priority-*). The bytes decide three
+//   `mov bl, 1` into the original's one (the symptom of 2026-11-13-1204 (docs/decompiling.md; listed in docs/symptoms/README.md)*). The bytes decide three
 //   (1+2 and 2+1 leave the 1055 bytes) but not where: three arms in the fifth corner's test instead, or four in the
 //   second's or the third's, match too.
 // - The second, third, fourth and sixth corners test bVisible in the same `||` as the three calls: the original's

@@ -23,7 +23,7 @@ by `d3dx9-references.csv` (1,130 rows). Done in three batches, each ending in `m
   `unk_8793c8-8` and the script says where that is.
 - `package-deps.py` already packs `deps/dx90bsdk/sdk`, Lib/ included, and `extract-deps.sh` unpacks it.
 
-**Learned** ([symptom](../symptoms/2026-11-16-1453-a-librarys-small-sections-match-in-dozens-of-places.md)):
+**Learned** ([symptom](../symptoms/README.md)):
 
 - The members are still one after another, but the archive's order isn't the link's, and the inline functions of the
   headers (`??0D3DXVECTOR2@@QAE@XZ`, `??0IUnknown@@QAE@XZ`) are COMDATs that many members have with the same bytes:

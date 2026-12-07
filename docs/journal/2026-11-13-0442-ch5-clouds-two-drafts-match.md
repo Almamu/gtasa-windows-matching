@@ -16,7 +16,7 @@
   poly.
 - `IsEnvirinmentMappingSupprted` (5d8980) wasn't touched: zsrv's blk2 holds it.
 
-**Learned:** the four files of `docs/symptoms/2026-11-13-0442-*`: an expression written at each use for a vector the
+**Learned:** the four files of `the symptom of 2026-11-13-0442 (docs/symptoms/README.md) *`: an expression written at each use for a vector the
 original keeps on the x87 stack; zero members of a constructor-built vector deciding which sums are shared; a branch
 that waits on a mismatch elsewhere in the function; and the scheduler's 82-node regions, with the `sa_modern#615` nodes that
 dropped float copies leave.

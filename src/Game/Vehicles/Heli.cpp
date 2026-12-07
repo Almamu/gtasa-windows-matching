@@ -975,7 +975,7 @@ void CHeli::RenderAllHeliSearchLights()
 
 // alphaTop's sum is in parentheses: without them, in the loop's vertex positions cl stores all six members first,
 // where the original loads posTop.x and subtracts position.x for stripVec between the stores of the top vertex's x and
-// y (docs/symptoms/2026-11-11-1525-*). PC's corona is at the light itself (Android's is 15 towards the camera), only
+// y (the symptom of 2026-11-11-1525 (docs/symptoms/README.md) *). PC's corona is at the light itself (Android's is 15 towards the camera), only
 // cornerVertices 2 and 3 are stored, as only they're read, and the cone's alpha uses CCustomBuildingDNPipeline's
 // balance where Android calls cbrGetDayNightBalanceParam.
 void CHeli::SearchLightCone(Int32 UniqueID, CVector position, CVector targetPos, float radius, float brightness,

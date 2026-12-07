@@ -13,7 +13,7 @@ renumbers that row. Six statements in the loop and 60 at the end gave the six su
 the 1024 wrap; not kept, as what's left (`add edi, edi` where cl writes an `lea`) didn't move. Both notes are in the
 drafts' comments.
 
-**Learned.** docs/symptoms/2026-11-16-0007-*: a dead block in an unrolled loop's body moves a later pool alone. The
+**Learned.** the symptom of 2026-11-16-0007 (docs/symptoms/README.md) *: a dead block in an unrolled loop's body moves a later pool alone. The
 commute lines' term hash (`h(n) = 32n ^ n >> 11`, `h(first) + 2 h(second) + 48`) gave the probes' orders, so a model
 of the sums from one log says which numbers to aim for before sweeping.
 

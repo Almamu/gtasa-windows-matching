@@ -794,7 +794,7 @@
          the units compiled with /FI and /Yu of MTIMER_PCH_HEADER, an eleventh precompiled header that holds TLATE_PCH_HEADER's
          headers with Timer.h right after matrix.h and shopping.h ahead of Streaming.h, made and used as EMPTY_PCH_HEADER is
          (#4475, standing approval (2)): a precompiled inline's copy comes out where the unit's own IL passes the inline's
-         offset in the .pch (docs/symptoms/2026-11-25-1428-*), so CTimer's records ahead of the other headers' put carai.obj's
+         offset in the .pch (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), so CTimer's records ahead of the other headers' put carai.obj's
          CEntity::SetStatus copy where the original's is, and shopping.h's ahead of Streaming.h's put shopping.obj's
          CShopping::GetPriceSectionName copy ahead of CStreaming's, as the original's run has them. Changing the tlate header
          itself instead costs AERadioTrackManager.obj a copy (0 to 1). .bss the same. The numbers are copies out of order
@@ -847,7 +847,7 @@
          the units compiled with /FI and /Yu of STREAMING_PCH_HEADER, a tenth precompiled header that holds precompiled.h's
          headers but Renderer.h and CutsceneMgr.h, with zones.h and the maths headers, in the order of streaming.obj's head run
          of copies (406c90-407410), made and used as EMPTY_PCH_HEADER is (#4475, standing approval (2)): a precompiled inline's
-         copy comes out where the unit's own IL passes the inline's offset in the .pch (docs/symptoms/2026-11-25-1428-*), so
+         copy comes out where the unit's own IL passes the inline's offset in the .pch (the symptom of 2026-11-25-1428 (docs/symptoms/README.md) *), so
          the headers' order and the IL between them interleave the precompiled copies (math.h's, CMaths', CVector's, CTimer's,
          CAnimManager's, CFileMgr's, CStreamingInfo's, CTheZones') with the ones of the headers the unit parses itself, as the
          original's run does. Streaming.h stays precompiled, which streaming.cpp's .bss needs (pch2, #3258). .bss the same. The

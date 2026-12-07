@@ -1242,7 +1242,7 @@ void CHud::DrawMissionTimers()
 //   registers free and was kept off ebx by the zero's range, which had only ebx. The temporary is a byte that lives
 //   across calls, so it has only ebx free itself and, coloured first, takes it; the zero then comes out as two
 //   ranges, ebx for case ZONE_OFF and ebp from the second switch on, with `mov al, [x]; test al, al` for every flag
-//   (docs/symptoms/2026-11-13-0922-a-named-byte-local-*).
+//   (the symptom of 2026-11-13-0922 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 // - The fade is `200.0f * (m_HelpMessageTimer * 0.001f)`, as DrawFadeState writes its own: without the brackets cl
 //   folds the two constants into one 0.2f, and the original multiplies twice.
 // - Accepted as the original's (PC-only brackets, class B, gtasa-windows-matching#16, maintainer 2026-11-20; was FAKEMATCH sa_modern#1766):
@@ -2247,7 +2247,7 @@ float CHud::DrawFadeState(DRAW_FADE_STATE flag, RwBool change)
 //   the frame, which takes 7 references to each where one zero store gives 6. See the FAKEMATCH notes below.
 // - GetWeaponInfo's argument through GetWeaponType(), as DrawWeaponIcon has it: the getter's result is one more live
 //   range in that block, which lifts the block's weight from 10 to 12 and the model id's priority from 28 to 32, past
-//   the txd index's 28, so the model info takes eax and the index ecx (docs/symptoms/2026-11-13-0922-an-inline-getters-*).
+//   the txd index's 28, so the model info takes eax and the index ecx (the symptom of 2026-11-13-0922 (docs/decompiling.md; listed in docs/symptoms/README.md)*).
 // - The third branch's sizes need no brackets round SCALE_HUD_X/SCALE_HUD_Y.
 // rgn's finding stays: the M16 branch's block is cut into 80-instruction scheduler regions (2026-11-13-0353), and the
 // third CRect's left store only lands after the pushes with six bracket pseudo-instructions ahead of the second Draw.

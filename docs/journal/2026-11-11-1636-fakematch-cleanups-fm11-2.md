@@ -1,6 +1,6 @@
 # FAKEMATCH cleanups, fm11's second batch
 
-Both from docs/symptoms/2026-11-11-1435-a-getter-whose-return-is-in-parentheses-isnt-reassociated.md.
+Both from docs/decompiling.md (symptom 2026-11-11-1435, listed in docs/symptoms/README.md).
 
 ## Done
 

@@ -3,17 +3,17 @@
 **Done:** went through the rules written down since doc11 (sa_modern#3649): datC sa_modern#3645 (open), datU sa_modern#3646, ptr sa_modern#3650, datD
 sa_modern#3651, lev sa_modern#3652 and datE sa_modern#3654. datU, datD and datE wrote journal entries with their sections' details, so
 those are cited, not repeated, and datE's re-check of protCheck.cpp stays in its own edit of
-[11-21-0057](../symptoms/2026-11-21-0057-protchecks-header-constants-come-out-in-the-originals-order-only-without-the-precompiled-header.md).
+[11-21-0057](../symptoms/README.md).
 
 New files:
 
-- data: [an alias row sending a file's own constant elsewhere marks a form PC doesn't have](../symptoms/2026-11-21-0236-an-alias-row-that-sends-a-files-own-constant-to-another-address-marks-a-source-form-pc-doesnt-have.md) (datD),
-  [a 4-byte gap ahead of an 8-aligned array says where its section can start](../symptoms/2026-11-21-0237-a-4-byte-gap-ahead-of-an-8-aligned-array-says-where-its-section-can-start.md) (datE),
-  [a `.data` run's trailing zeros can be the next object's alignment](../symptoms/2026-11-21-0237-a-data-runs-trailing-zeros-can-be-the-next-objects-alignment-padding.md) (datE);
-- tools: [data-map's `readers` owner is a reader, not the definer](../symptoms/2026-11-21-0238-data-maps-readers-owner-is-the-unit-that-reads-an-address-not-the-one-that-defines-it.md) (datU, datD),
-  [a uniform +1 in a case body is the case's indent](../symptoms/2026-11-21-0240-a-uniform-plus-1-before-the-code-in-a-case-body-is-the-originals-deeper-case-indent.md) (ptr),
-  [re-test count levers in pairs and sets](../symptoms/2026-11-21-0242-re-test-a-tags-count-levers-together-as-two-that-each-still-differ-alone-can-match-as-a-pair.md) (lev),
-  [an empty "precompiled header didn't compile" can be another wine's server](../symptoms/2026-11-21-0243-the-precompiled-header-didnt-compile-with-no-output-can-be-another-wines-server-on-the-prefix.md) (ptr).
+- data: [an alias row sending a file's own constant elsewhere marks a form PC doesn't have](../symptoms/README.md) (datD),
+  [a 4-byte gap ahead of an 8-aligned array says where its section can start](../symptoms/README.md) (datE),
+  [a `.data` run's trailing zeros can be the next object's alignment](../symptoms/README.md) (datE);
+- tools: [data-map's `readers` owner is a reader, not the definer](../symptoms/README.md) (datU, datD),
+  [a uniform +1 in a case body is the case's indent](../symptoms/README.md) (ptr),
+  [re-test count levers in pairs and sets](../symptoms/README.md) (lev),
+  [an empty "precompiled header didn't compile" can be another wine's server](../symptoms/README.md) (ptr).
 
 Extended rather than duplicated:
 - 11-20-2142: `.data` is in definition order, not reversed like `.bss` under the precompiled header (datC's text.cpp

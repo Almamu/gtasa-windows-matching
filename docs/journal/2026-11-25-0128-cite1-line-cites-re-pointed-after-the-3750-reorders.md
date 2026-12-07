@@ -33,7 +33,7 @@ link in the 138 changed files resolves; `build.py` ends in `matches` on the bran
 
 **Learned:** a cite that looks unchanged can still be stale. If an earlier pass re-pointed it by a line mapping, the
 number it carries can already be wrong at that pass's commit, and comparing against that commit shows nothing. See
-[the symptom](../symptoms/2026-11-25-0128-check-a-line-cite-against-the-commit-that-first-wrote-it-not-the-last-pass-that-renumbered-it.md).
+[the symptom](../symptoms/README.md).
 
 **Next:** the 210 cites that didn't match the prose at their writing commit could use a second look, one by one.
 Rows and DWARF lines should be marked as libGTASA's in the prose. The kit is in `~/.cache/gtasa-pc/fm/cite1/`

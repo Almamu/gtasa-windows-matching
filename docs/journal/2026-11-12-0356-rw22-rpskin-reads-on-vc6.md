@@ -11,7 +11,7 @@
   return; VC6 switches on eax and reloads it. Notes are on sa_modern#341.
 
 **Learned**
-- docs/symptoms/2026-11-12-0356-vc6-a-cl13-forceinline-helper-inlines-what-the-original-calls-from-it.md
+- docs/decompiling.md (symptom 2026-11-12-0356, listed in docs/symptoms/README.md)
 
 **Left**
 - `RpSkinCreate` (7c75b0) is unchanged, 14 bytes (rwp2c's note).
