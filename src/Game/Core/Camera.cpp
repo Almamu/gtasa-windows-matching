@@ -12844,7 +12844,7 @@ void CCamera::CamControl()
     m_bJustCameOutOfGarage=false;
     m_bTargetJustCameOffTrain=false;
     m_bInATunnelAndABigVehicle=false;
-    m_bLeftFirstPersonByTargeting = false;
+    m_abFirstPersonFlags[CAM_FIRSTPERSON_LEFT_BY_TARGETING] = false;
     JustGoneIntoObbeCamera=false;
 
     if ((Cams[ActiveCam].CamTargetEntity==NULL)&&(pTargetEntity==NULL))
@@ -13318,7 +13318,7 @@ void CCamera::CamControl()
                 // HID-click and touch-pinch ped zoom here (Android's text); PC cycles m_nPedZoom with the camera-mode
                 // buttons alone (rvn2, 2026-11-21)
                 if((CPad::GetPad(0)->CycleCameraModeUpJustDown() || CPad::GetPad(0)->CycleCameraModeDownJustDown())
-                && !(CReplay::Mode == REPLAY_MODE_PLAYBACK) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously && !m_bInFirstPersonOnFoot
+                && !(CReplay::Mode == REPLAY_MODE_PLAYBACK) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously && !m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT]
                 && (m_bLookingAtPlayer==true || WhoIsInControlOfTheCamera==OBBE_CAM_CONTROL) && !CGameLogic::IsCoopGameGoingOn())
                 {
                     if(CPad::GetPad(0)->CycleCameraModeUpJustDown())
@@ -13343,36 +13343,36 @@ void CCamera::CamControl()
                     {
                     }
 
-                    if(m_bInFirstPersonOnFoot)
+                    if(m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT])
                     {
                         if(CPad::GetPad(0)->GetPedWalkLeftRight() || CPad::GetPad(0)->GetPedWalkUpDown()
                         || CPad::GetPad(0)->GetButtonSquare() || CPad::GetPad(0)->GetButtonTriangle()
                         || CPad::GetPad(0)->GetButtonCross() || CPad::GetPad(0)->GetButtonCircle()
                         || CPad::GetPad(0)->GetSelect())
                         {
-                            m_bInFirstPersonOnFoot=false;
+                            m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT]=false;
                         }
                         else
                         {
                             if ((CTimer::GetTimeInMilliseconds()-m_uiFirstPersonCamLastInputTime)>2850.0f)
                             {
-                                m_bInFirstPersonOnFoot=false;
+                                m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT]=false;
                             }
                             else if (CPad::GetPad(0)->TargetJustDown())
                             {
-                                m_bInFirstPersonOnFoot=false;
-                                m_bLeftFirstPersonByTargeting=true;
+                                m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT]=false;
+                                m_abFirstPersonFlags[CAM_FIRSTPERSON_LEFT_BY_TARGETING]=true;
                             }
                         }
                     }
                 }
                 else
-                    m_bInFirstPersonOnFoot=false;
+                    m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT]=false;
 
                 if (FindPlayerPed()->IsPedInControl()==false || FindPlayerPed()->GetPlayerData()->m_moveBlendRatio > 0.0f)
-                    m_bInFirstPersonOnFoot=false;
+                    m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT]=false;
 
-                if (m_bInFirstPersonOnFoot)
+                if (m_abFirstPersonFlags[CAM_FIRSTPERSON_ON_FOOT])
                 {
                     ReqMode=CCam::MODE_1STPERSON;
                     CPad::GetPad(0)->DisableControlsCamera();

@@ -486,9 +486,12 @@ public:
     bool m_bCullZoneChecksOn;  // 0x1e: Init
     // PC-only first-person-on-foot flags (Android has neither): CamControl keeps the ped in MODE_1STPERSON while the
     // first holds and sets the second when he leaves it by targeting, which ProcessPlayerWeapon reads. Real names
-    // unknown: named from those uses (was _pad1f[0], _pad1f[1])
-    bool m_bInFirstPersonOnFoot;  // 0x1f
-    bool m_bLeftFirstPersonByTargeting;  // 0x20
+    // unknown: named from those uses (was _pad1f[0], _pad1f[1]). One declaration for the two, as _pad1f was: one more
+    // in this header moves the count-fragile functions of the units that read it (Stats.cpp's 55a780, PedGroup.cpp's
+    // 5f8180: tools/count-windows.csv), and the index macros are no symbols to cl
+#define CAM_FIRSTPERSON_ON_FOOT 0  // real name unknown
+#define CAM_FIRSTPERSON_LEFT_BY_TARGETING 1  // real name unknown
+    bool m_abFirstPersonFlags[2];  // 0x1f
     bool m_bIdleOn;  // 0x21
     bool m_bInATunnelAndABigVehicle;  // 0x22
     bool m_bInitialNodeFound;  // 0x23: Init
