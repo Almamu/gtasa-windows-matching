@@ -73,12 +73,19 @@ private:
     CAEMP3BankLoader *m_pBankLoader;  // 0xd98
     CAETrackLoader *m_pTrackLoader;  // 0xd9c
 public:
-    IDirectSound8 *field_DA0;  // 0xda0: where Android has OpenAL's device and context
-    DWORD field_DA4;  // 0xda4: GetSpeakerConfig's
+    // real name unknown: named from its use in CAEAudioHardware::Initialise, which makes it with EAXDirectSoundCreate8
+    // for the channels' buffers; where Android has OpenAL's alDevice and alContext (was field_DA0)
+    IDirectSound8 *m_pDirectSound;  // 0xda0
+    // real name unknown: named from its use in CAEAudioHardware::Initialise, GetSpeakerConfig's (was field_DA4)
+    DWORD m_dwSpeakerConfig;  // 0xda4
     UInt8 m_nDA8;  // 0xda8: tested for 1 before anything from IKsPropertySet
     uint8 _padDA9[3];  // 0xda9: not declared yet
-    DSCAPS field_DAC;  // 0xdac: GetCaps's
-    IDirectSound3DListener *field_E0C;  // 0xe0c
+    // real name unknown: named from its use in CAEAudioHardware::Initialise, GetCaps's, whose free hardware 3D buffers
+    // set the hardware channel count (was field_DAC)
+    DSCAPS m_dsCaps;  // 0xdac
+    // real name unknown: named from its use in CAEAudioHardware::InitialisePrimaryBuffer, the primary buffer's 3D
+    // listener, whose settings Service commits (was field_E0C)
+    IDirectSound3DListener *m_pDirectSound3DListener;  // 0xe0c
 private:
     CAEStreamingChannel *m_pStreamingChannel;  // 0xe10
     CAEStreamThread m_streamThread;  // 0xe14
