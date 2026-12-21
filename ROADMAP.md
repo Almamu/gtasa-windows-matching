@@ -136,7 +136,7 @@ generated linker script, and several post-link passes. The goal is a build that 
     thunks.py's thunks and imports.py's tables in it, for its layout's map (build/obj/gta_sa.map), which try-func.py,
     linksymbols.py and link7.py read: reading LINK's own /MAP instead is the next step (#4869).
   - **The script gone (lk10, 2026-12-03, #4869).** The tools read LINK's own map (build/link7/gta_sa.map,
-    linkmap.py), the non-matching link and modernlink.py take link/gta_sa.rsp's order, and `link7.py
+    linkmap.py), the non-matching link takes link/gta_sa.rsp's order, and `link7.py
     --check-response` derives that order from config/ alone: the response file is the order's source of truth, config/
     its check. build.py writes no script or layout map, thunks.py and imports.py write no objects, link7.py's
     measurement mode and the five data tools that placed asm/'s data for the script are gone.
@@ -206,15 +206,11 @@ Anyone should be able to build a matching executable from their IDE (decided 202
   `Matching` and a `NonMatching` configuration. `NonMatching` builds the same source without requiring the bytes to
   match: the game is relocatable (`tools/check-relocation.py` proves it), so code can grow, shrink or change and the
   rest still links and runs. Later, newer IDEs can also offer a non-matching build with their own modern compiler, for
-  native debugging.
-  **First step (2026-11-23, #3741; [ide/README.md](ide/README.md#a-modern-compiler-3741)):** `tools/modern.py`
-  compiles all 467 game and RenderWare files with clang 21 for Windows x86 against deps/'s headers (385 did before the
-  fixes), with nothing VC7's LIBCMT lacks; nothing links them yet.
+  native debugging: the IDE projects' Normal|Win32 is that build ([ide/README.md](ide/README.md)).
 - **Configurations (the user, 2026-11-30):** **Compact**, the SecuROM-matching build (the compact exe, its only
   configuration), and **Normal**, with no SecuROM pass: **NormalMatching** (held to its own sha256, so nothing changes
   it unseen) and **NormalX32** (the non-matching build, which was NonMatching). In VS.NET 2002 the native links are
-  CompactLink7 and NormalMatchingLink7 until `LINK7_BY_DEFAULT`. **Normal x64 is for later**: a 64-bit build with a
-  modern compiler, which has no configuration or code yet (#4421 says what it would take).
+  CompactLink7 and NormalMatchingLink7 until `LINK7_BY_DEFAULT`.
 
 **Ports (elsewhere):** the Linux, macOS and 64-bit builds are [Almamu/sa_modern](https://github.com/Almamu/sa_modern)'s,
 with their documentation (sa_modern#4427); this repository hosts only the matching decompilation.

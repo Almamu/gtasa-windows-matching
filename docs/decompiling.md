@@ -103,13 +103,11 @@ pointer moves just like a real one, and CJ once disappeared with no fault at all
 
 ## Fixes (GTA_FIXES)
 
-A bug that is PC's own, not something a port changes to run elsewhere, is fixed under `GTA_FIXES`, with the original's
-text in the `#else` (the user's ruling, 2026-12-01). `GTA_PORT` stays for port adaptations (architecture, platform). No
+A bug that is PC's own is fixed under `GTA_FIXES`, with the original's
+text in the `#else` (the user's ruling, 2026-12-01). No
 matching build defines `GTA_FIXES`, so the bytes don't change. A non-matching build turns it on: `build.py
---nonmatching --fixes` (and `link7.py --nonmatching --fixes`; `--fixes` without `--nonmatching` is refused),
-`modern.py --fixes`, the ports' CMake option `GTASA_FIXES` (on by default; `-DGTASA_FIXES=OFF` gives PC's
-behaviour, bugs included), and the IDE projects' Normal configuration, which always defines it (ide/README.md, user,
-2026-12-02). `build.py --nonmatching --fixes` (ld or `--link7`) and `link7.py --nonmatching --fixes` compile every file of `src/`
+--nonmatching --fixes` (and `link7.py --nonmatching --fixes`; `--fixes` without `--nonmatching` is refused); the IDE
+projects' Normal configuration doesn't define it (2026-12-21). `build.py --nonmatching --fixes` (ld or `--link7`) and `link7.py --nonmatching --fixes` compile every file of `src/`
 with `GTA_FIXES`, whether or not its functions all match (sa_modern#4851: before, only the files with a draft had it, so the
 fixes in fully matching files, weather.cpp's and World.cpp's among them, were left out of those exes). `NONMATCHING`
 stays where it is without `--fixes`, in the files with something not matching yet: a matching file's `NONMATCHING`
@@ -118,7 +116,7 @@ objects go to `build/src-fixes` and `build/src-nonmatching-fixes`, never `build/
 take the matching build's. In ld's link, a static a fix adds to a function (weather.cpp's `rainFramesDue`) stays the
 object's own, and the function's other statics, which cl then numbers anew (`?CO@` becomes `?CP@`), are placed by
 name. A fix still can't add a function to a fully matching file for ld's link, as it places only the functions
-`config/` has; LINK's link takes it. A fix has to compile with every IDE's compiler (VC8, VC10 and current MSVC), not only clang and gcc.
+`config/` has; LINK's link takes it. A fix has to compile with every IDE's compiler (VC8, VC10 and current MSVC).
 
 **Frame-rate fixes work per time step** (user, 2026-12-04). A fix of something PC does once a frame multiplies a
 value already per time step by `CTimer::GetTimeStep()`, as SilentPatch writes its time-step code, so all the game's
@@ -138,8 +136,7 @@ at 25 fps every fix gives what PC gives:
 
 Each constant is named in the code's conventions, with a comment giving PC's value a frame at its 25 fps.
 
-The wiki's [Fixes](https://github.com/Almamu/gtasa-pc-matching/wiki/Fixes) page lists each fix with its symptom, cause, pull request and how it was checked, and
-[Port fixes](https://github.com/Almamu/gtasa-pc-matching/wiki/Port-fixes) lists the ports' own (`GTA_PORT`). They're the record of the fixes: a pull request adding one adds its entry there, and there's no table of them here, as
+The wiki's [Fixes](https://github.com/Almamu/gtasa-pc-matching/wiki/Fixes) page lists each fix with its symptom, cause, pull request and how it was checked. It's the record of the fixes: a pull request adding one adds its entry there, and there's no table of them here, as
 one every fix PR added a row to made every other open fix PR conflict (user, 2026-12-04). The code's comment at each fix
 says what it fixes and why.
 
@@ -4622,9 +4619,9 @@ layout map (build/obj/gta_sa.map) before: try-func.py's labels (the publics and 
 config/labels/'s by their slot's base for what the script set), the compact and normal exes' symbols files and
 export-symbols.py's check (linksymbols.py: config/'s names first, then LINK's publics but those the script used to
 set, config/aliases/'s uncontested names, config/labels/'s labels and the libraries' labels, and LINK's own
-delay-load names; byte for byte the file it was, 24,926 lines), bss-order.py, and modernlink.py's names
-(`link7.reference_names`). The non-matching link (`link7.py --nonmatching`, `build.py --nonmatching`) and modernlink.py
-take their objects' order from the checked-in response file (`link7.link_nonmatching`, `link7.response_layout`), with
+delay-load names; byte for byte the file it was, 24,926 lines) and bss-order.py.
+The non-matching link (`link7.py --nonmatching`, `build.py --nonmatching`) takes
+its objects' order from the checked-in response file (`link7.link_nonmatching`), with
 the non-matching objects in cl's matching ones' place, RenderWare's archives too. **The response file is the order's
 source of truth**: what LINK links by. `link7.py --check-response` no longer links: it derives the objects' order
 from config/ alone (`config_order`: each object by its first function of its own in config/matched/, cl's objects
@@ -4649,8 +4646,8 @@ ahead of cl's objects), as `--check-response` derives it from their addresses (`
 measurement mode went with the map it measured against (`--emulate-order`, `--emulate-copies`, `--order-file`,
 `--objects`, `--compare` and their helpers; its numbers are above); a build that doesn't match gets `build.moved_rows`
 instead. try-func.py's `--accept` writes only config/matched/: config/aliases/ and config/labels/ rows were the
-script's, and nothing writes them now; they were read only for the names linksymbols.py left out of the symbols files
-and modernlink.py's `/ALTERNATENAME`s, until sa_modern#4873 (below). Retired with the script, as they placed asm/'s data into config/ for it
+script's, and nothing writes them now; they were read only for the names linksymbols.py left out of the symbols files,
+until sa_modern#4873 (below). Retired with the script, as they placed asm/'s data into config/ for it
 and read the readied objects through its map: data-coverage.py, data-map.py, data-rows.py, library-rows.py,
 library-data.py (docs/data-map.md and docs/data-left.md were their last reports, removed in sa_modern#4886). check-relocation.py found its import
 tables' ends and its code ranges from asm/'s files, which had been down to HASP4's two since the data left asm/: that
@@ -4663,13 +4660,10 @@ linksymbols.py no longer leaves out the names build.py's linker script used to s
 symbols files list every public name LINK's map has (still one name per address, config/'s names first, LINK's own
 delay-load names left out), 2,427 lines more than the 24,926 they had, all additions (`c8cfb0 ?padX2@@3MA`,
 `c97b24 RwEngineInstance`, `baa7a0 ?m_HelpMessage@CHud@@2PADA`, `c97c28 _RwD3DDevice`...). That was the last reader of
-config/aliases/ and config/labels/ in the build but modernlink.py's `/ALTERNATENAME`s (`link7.aliases_for`,
-`link7.reference_names`), and those had nothing left to join: `modern.py --link` on main's sources linked with no
-undefined name at its first link (0 names joined). So both folders went (936 files each), with
+config/aliases/ and config/labels/ in the build, so both folders went (936 files each), with
 config/libraries/'s `-references.csv` (read only by `libraries.labels()`, the script's lines for the libraries'
 labels), `libraries.labels`/`label_name`/`section_name`, `build.ALIASES`/`LABELS`, `link7.aliases_for`/
-`reference_names`, and modernlink.py's map check and alternate names: a name lld-link says nothing defines is an error
-that needs defining in src/, as for LINK.
+`reference_names`.
 
 ### A PDB for the compact exe (`build.py --pdb`)
 

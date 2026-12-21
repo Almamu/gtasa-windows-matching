@@ -57,49 +57,18 @@ has the patches, what was taken and the check that it disassembles as Python's c
 |---|---|---|---|
 | capstone 5.0.9 | `thirdparty/capstone-5.0.9` | capstone's GitHub release `capstone-5.0.9.tar.xz` (28 May 2026): the x86 disassembler | BSD-3-Clause, LLVM's for its LLVM parts |
 
-## Headers for the clang-built exe's renderers
-
-Not linked into any matching build: the headers `tools/modern.py --link`'s OpenGL and Vulkan renderers compile
-against (`tools/modernrender.py`, sa_modern#4713), committed so that a Windows machine with only LLVM's installer has them.
-Each folder's `VENDOR.md` gives the upstream commit, the files taken (only the ones the build includes) and their
-sha256; the files are byte for byte upstream's, with their licence headers. `GTASA_RENDER_INCLUDE` overrides them.
-
-| Headers | Folder | Upstream | Licence |
-|---|---|---|---|
-| GL ES 2, EGL, KHR | `thirdparty/khronos` | OpenGL-Registry `6af574a1`, EGL-Registry `aa39a347` | MIT (`gl2.h`, `gl2ext.h`, `khrplatform.h`), Apache-2.0 (`gl2platform.h`, `egl.h`, `eglplatform.h`) |
-| Vulkan 1.4.357 | `thirdparty/vulkan-headers-1.4.357` | Vulkan-Headers `v1.4.357` (`e3b1eec0`) | Apache-2.0 OR MIT |
-
 ## Libraries for the IDE projects' Normal configuration
 
 Not linked into any matching build: the libraries the IDE projects' Normal configuration (`ide/README.md`, sa_modern#4835)
-compiles as static-library projects of its solutions, for Win32 and x64, in place of the Ogg Vorbis 1.0.1 SDK's
+compiles as static-library projects of its solutions, for Win32, in place of the Ogg Vorbis 1.0.1 SDK's
 32-bit `vorbisfile.lib` (the game's `vorbisFile.dll`). Each folder's `VENDOR.md` gives the release's URL, sha256 and
 what was taken; the files are byte for byte upstream's, and `tools/vendor-thirdparty.py` checks them against the
-release's tarball. The Linux port takes its system's libogg and libvorbis instead.
+release's tarball.
 
 | Library | Folder | Upstream | Licence |
 |---|---|---|---|
 | libogg 1.3.6 | `thirdparty/libogg-1.3.6` | Xiph's `libogg-1.3.6.tar.gz` (16 June 2025) | BSD-3-Clause |
 | libvorbis 1.3.7 | `thirdparty/libvorbis-1.3.7` | Xiph's `libvorbis-1.3.7.tar.gz` (4 July 2020): the decoder and `vorbisfile`, no encoder | BSD-3-Clause |
-
-## Open source, prebuilt: kept in deps/
-
-The IDE projects' Normal configuration in vs2025 (sa_modern#4835, the user's choice of 2026-12-02) links two LGPL libraries
-dynamically, from their publishers' Windows builds: `tools/fetch-deps.py` downloads them (each checked against its
-sha256), `extract-deps.sh` keeps what the build needs in `build/` and `package-deps.py` packs that into the deps zip.
-Their DLLs go next to `gta_sa.exe` with their licences. They're not committed: they're binaries, and large.
-
-- **OpenAL Soft 1.25.2** (`deps/openal-soft`, `openal-soft-1.25.2-bin.zip` from openal-soft.org, 18,574,944 bytes,
-  sha256 `67a0c4b8...`, the same file as the GitHub release's, whose sha256 GitHub lists; no signature is published):
-  its `AL/` headers, Win32's and Win64's `OpenAL32.lib` and `soft_oal.dll` (kept as `OpenAL32.dll`), `COPYING`
-  (LGPL-2.1-or-later) and `LICENSE-pffft`. The Linux port's DirectSound on OpenAL (`port/linux/audio/dsound_openal.cpp`)
-  runs on it, with EAX's reverb on EFX, in place of DirectSound and Creative's `EAX.DLL`.
-- **FFmpeg 8.1.4, LGPL shared build for 64-bit Windows** (`deps/ffmpeg-win64`, BtbN's FFmpeg-Builds
-  `ffmpeg-n8.1.4-win64-lgpl-shared-8.1.zip` of the 2026-12-02 autobuild, 81,589,117 bytes, sha256 `0bb240b7...` as the
-  GitHub release lists it): the `libavformat`, `libavcodec`, `libavutil` and `libswresample` headers, import
-  libraries and DLLs, and the build's `LICENSE.txt` (LGPL-3.0-or-later: the build enables version 3). x64's user
-  tracks decoder (`port/linux/audio/usertracks_ffmpeg.cpp`) in place of QuickTime. BtbN keeps an autobuild for a
-  limited time, so the URL may go: the deps zip carries the files.
 
 ## Proprietary: kept in deps/
 
@@ -111,12 +80,6 @@ file `config/libraries.csv` names against its sha256 before taking its members.
   MSOBJ10.DLL that LINK's /DEBUG loads (from the image's COMMON7/IDE, as MSPDB70.DLL is).
 - **The DirectX 9.0b SDK's `d3dx9.lib`** (`deps/dx90bsdk`): D3DX.
 - **The QuickTime 6 SDK's `qtmlClient.lib`** (`deps/qt6sdk`): QuickTime for Windows' glue.
-- **Microsoft's `Microsoft.DXSDK.D3DX` package 9.29.952.8** (`deps/dxsdk-d3dx`, nuget.org's
-  `microsoft.dxsdk.d3dx.9.29.952.8.nupkg`, sha256 `ead0906a...`, signed by Microsoft Corporation and countersigned by
-  nuget.org): the June 2010 DirectX SDK's D3DX9 for the IDE projects' Normal x64 only, which links its x64
-  `d3dx9.lib` (`d3dx9_43.dll`'s import library) and copies `d3dx9_43.dll` next to the exe. DirectX 9.0b has no 64-bit
-  `d3dx9.lib`. Its licence (`build/LICENSE.txt`) lets the DLL be distributed with an application, not the package
-  itself, so it's fetched from nuget.org, not committed.
 - **The DirectX 9.0b SDK's `dinput8.lib`** (`deps/dx90bsdk`): its `c_rgodfDIMouse2` and `c_rgodfDIJoy2` object
   formats (`dilib5.obj`, `dilib4.obj`), which the linker put in `.text` after `DirectInput8Create`'s thunk, and
   their `c_dfDIMouse2` and `c_dfDIJoystick2` data formats in `.rdata` (885660-885a6c).

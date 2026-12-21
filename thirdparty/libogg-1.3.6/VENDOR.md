@@ -1,9 +1,8 @@
 # libogg 1.3.6 (vendored)
 
 The IDE projects' Normal configuration (`ide/README.md`, #4835) links Ogg Vorbis as static libraries of the solution,
-`libogg` and `libvorbis`, for Win32 and x64: the game's own Ogg Vorbis (the 1.0.1 win32 SDK's `vorbisfile.lib`, in
-`deps/`) is a 32-bit import library of `vorbisFile.dll`. Nothing of it is in the matching builds, and the Linux port
-takes its system's libogg instead. See `docs/third-party.md`.
+`libogg` and `libvorbis`: the game's own Ogg Vorbis (the 1.0.1 win32 SDK's `vorbisfile.lib`, in
+`deps/`) is a 32-bit import library of `vorbisFile.dll`. Nothing of it is in the matching builds. See `docs/third-party.md`.
 
 - **Upstream:** <https://downloads.xiph.org/releases/ogg/libogg-1.3.6.tar.gz> (Xiph's release of 16 June 2025, also
   <https://github.com/xiph/ogg/releases/tag/v1.3.6>), sha256
