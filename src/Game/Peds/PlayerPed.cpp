@@ -1473,9 +1473,9 @@ bool LOSBlockedBetweenPeds(CEntity *pPed1, CEntity *pPed2)
 }
 
 // PC-only stub with no name or use in any source (was FAKEMATCH sa_modern#2887; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_409 is written as a free function with IDA's placeholder name: nothing in the exe says
+// EmptyPlayerPedFunction3 is written as a free function with an invented name: nothing in the exe says
 // whose it is, or that it belongs in this file beyond its address.
-void nullsub_409()
+void EmptyPlayerPedFunction3() // real name unknown: an empty function nothing calls (was nullsub_409)
 {
     // FAKEMATCH (gtasa-windows-matching#21): an invented dead call. Its IL holds the function in cl's second pass, after
     // LOSBlockedBetweenPeds, as the original emits it (60b640); C2 deletes it, so the bytes are the same `ret`
@@ -2125,9 +2125,9 @@ void CPlayerPed::CheatWantedLevel(Int32 NewLevel)
 }
 
 // PC-only stub with no name or use in any source (was FAKEMATCH sa_modern#2887; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_224 is written as a free function with its placeholder name: nothing in the exe refers to
+// EmptyPlayerPedFunction2 is written as a free function with an invented name: nothing in the exe refers to
 // it, so its class, name and parameters are unknown, and only its address puts it here.
-void nullsub_224()
+void EmptyPlayerPedFunction2() // real name unknown: an empty function nothing calls (was nullsub_224)
 {
 }
 
