@@ -3,19 +3,24 @@
 
 #include <rwcore.h>
 
-// RsGlobal.ps on PC. Android's has fullScreen and lastMousePos only: PC's has two more members before them, the first
-// the window CMenuManager::CentreMousePointer hands to ClientToScreen
+// RsGlobal.ps on PC. libGTASA's DWARF has fullScreen, lastMousePos and lastRenderTime only (win.h:152-154, the struct
+// at :140): PC's two members ahead of them are the RenderWare skeleton's win.h's, and the four after them PC's
+// DirectInput objects
 typedef struct
 {
-    void *m_field0;  // 0x0: the window (HWND)
-    void *m_field4;  // 0x4
+    void *window;  // 0x0: the HWND; the RenderWare skeleton's name (was m_field0)
+    void *instance;  // 0x4: the HINSTANCE; the RenderWare skeleton's name (was m_field4)
     RwBool fullScreen;  // 0x8
     RwV2d lastMousePos;  // 0xc
-    void *m_field14;  // 0x14
-    void *m_field18;  // 0x18: the IDirectInput8
-    void *m_field1c;  // 0x1c: the mouse's IDirectInputDevice8
-    void *m_field20;  // 0x20: the first pad's
-    void *m_field24;  // 0x24: the second pad's
+    RwUInt32 lastRenderTime;  // 0x14: libGTASA's DWARF's, after lastMousePos; nothing on PC uses it (was m_field14)
+    // real name unknown: named from its use in DInput_InitMouseDevice: the IDirectInput8 (was m_field18)
+    void *dinterface;  // 0x18
+    // real name unknown: named from its use in DInput_InitMouseDevice: the mouse's IDirectInputDevice8 (was m_field1c)
+    void *mouse;  // 0x1c
+    // real name unknown: named from its use in CapturePad: the first pad's IDirectInputDevice8 (was m_field20)
+    void *joy1;  // 0x20
+    // real name unknown: named from its use in CapturePad: the second pad's IDirectInputDevice8 (was m_field24)
+    void *joy2;  // 0x24
 } psGlobalType;
 
 #define PSGLOBAL(var) (((psGlobalType *)(RsGlobal.ps))->var)
