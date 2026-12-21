@@ -27,14 +27,9 @@ Python tools: only the two C programs below, which it builds itself (sa_modern#4
 | `archives.py` | RenderWare's libraries as LIB.EXE archives, for LINK 7.0 |
 | `coff.py` | Reads COFF objects |
 | `vc7.py` | Runs the compilers in `deps/` (natively on Windows, through wine elsewhere) |
-| `modern.py` | Compiles `src/` with a modern clang for Windows, against `deps/`'s headers, and reports what each file gives; `--link` links the clang-built non-matching exe (sa_modern#3741, sa_modern#4684, [ide/README.md](../ide/README.md#a-modern-compiler-3741)) |
-| `modernlink.py` | `modern.py --link`'s link: the non-matching objects in `link/gta_sa.rsp`'s order, the libraries and resources, linked by lld-link (sa_modern#4684) |
-| `modernx64.py` | `modern.py --link --x64`'s build: ide/vs2025's Normal x64 units compiled by clang against MSVC's and the Windows SDK's headers and linked by lld-link with their x64 libraries and the renderers, into `build/modern-x64-link/gta_sa.exe` (sa_modern#4835) |
-| `modernrender.py` | `modernlink.py`'s and `modernx64.py`'s renderers: RWMBR's OpenGL and Vulkan sets compiled for i686 or x86-64 Windows beside PC's D3D9 driver, their shared names prefixed per set and dispatched through a generated table (sa_modern#4688, sa_modern#4724) |
-| `vkspirv.py` | `modernrender.py`'s SPIR-V table for the Vulkan renderer, compiled on the host with glslc for every shader flag set the port can ask for (`reachable()`, sa_modern#4728) and those `port/windows/renderer/vulkan-shaders.txt` adds (`--merge`, `--check` with the port's shader logs, sa_modern#4724), packed |
 | `linkmap.py` | Reads LINK 7.0's own map of a link (`build/link7/gta_sa.map`), whose names and addresses the tools read (sa_modern#4869) |
 | `placed.py` | What the matching link placed from `src/`'s objects: each function's address and slot, each data section's address, from LINK's map, its PDB's section contributions and build.py's objects (sa_modern#4886: it replaced `config/matched/` and `config/data/`) |
-| `linksymbols.py` | Each build's symbols file next to its exe, `address name` lines from its own map or ELF (`build/gta_sa.symbols.txt`, `build/link7/gta_sa_nonmatching.symbols.txt`, `build/modern/gta_sa.symbols.txt`, the Linux port's `gta_sa.symbols.txt`), run by `build.py`, `link7.py --nonmatching`, `modern.py --link` and the port's CMake (sa_modern#4750) |
+| `linksymbols.py` | Each build's symbols file next to its exe, `address name` lines from its own map (`build/gta_sa.symbols.txt`, `build/link7/gta_sa_nonmatching.symbols.txt`), run by `build.py` and `link7.py --nonmatching` (sa_modern#4750) |
 | `export-symbols.py` | Writes the functions' and data's names, by address, for IDA, Ghidra or x64dbg, from the matching build's link (`build/gta_sa.symbols.config.txt`; `--format`, `--demangle`); `linksymbols.py` uses its names and its check for the matching build |
 
 ## Getting the toolchain
@@ -88,6 +83,5 @@ Python tools: only the two C programs below, which it builds itself (sa_modern#4
 | `report.py` | The progress report for decompilati.onl (`--summary`), from `tools/report/functions.csv`: the original's functions, with their sizes and units (config/'s until sa_modern#4886) |
 | `post-report.py` | Sends the report from a maintainer's computer |
 | `build-scm.py` | The game's scripts from source (sa_modern#5055): builds `scm/compiler` (sa_script_compiler's Linux command line) and compiles `scm/sources` (sa_scm_sources) into `build/scm/main.scm` and `script.img`; `--check` holds the base (`scm/base-commit`) to the 1.0 files' sha256 with their string padding zeroed (`scm/originals.sha256`), `--originals` compares it with a 1.0 install's (README's "The scripts", `verify.yml`, `release.yml`) |
-| `release-notes.py` | A release's notes from git's history and `gh`: the fixes, the script fixes (`scm/sources`' commits after its base), the ports' changes, the build's and tools' since the previous tag, each with its pull request, and the decompilation as a count with its progress (`.github/workflows/release.yml`, README's Releases) |
 | `foldsymptoms.py` | Folds `docs/symptoms/` into `docs/decompiling.md` |
 | `bare-literals.py` | Counts the bare numeric literals left in `src/` by gtasa-windows-matching#32's categories, per directory or file (`--per-file`, `--list`), for its named constants |

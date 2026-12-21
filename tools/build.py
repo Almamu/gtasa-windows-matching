@@ -45,7 +45,7 @@ The link is LINK 7.0's (--link7 is still accepted and is the same): tools/link7.
 checked-in response file, link/gta_sa.rsp (link7.link_response, #4816), after compile_placed compiles every unit
 of src/ the canonical projects' Matching has. postlink.py's passes run on LINK's exe and map for the compact exe. LINK's own link
 is the original's layout, with no order taken from anything but the sources (#3750, #4475). The tools read LINK's own
-map of it, build/link7/gta_sa.map (linkmap.py: try-func.py's labels, the symbols files, bss-order.py, modernlink.py's
+map of it, build/link7/gta_sa.map (linkmap.py: try-func.py's labels, the symbols files, bss-order.py
 names, #4869). When the compact exe doesn't match, compare says where the bytes differ, by the function of
 tools/report/functions.csv each is in (config/matched/'s functions and config/data/'s data LINK's map had elsewhere were
 named too until #4886). With --nonmatching, it's link7.py --nonmatching's link of the
@@ -156,7 +156,7 @@ INCLUDE_LINE = re.compile(rb'^\s*#\s*include\s*["<]([^">]+)[">]', re.M)
 # setting's evidence next to it. A file no project has (a scratch copy, a file not added yet) gets the definitions of
 # the project whose units share the longest folder with it (unit_settings)
 TOOLCHAINS = {"vc7": vc7.VC7, "vc6": vc7.VC6}
-# the folder name tools tell RenderWare's files by (try-func.py, modern.py), not a build setting
+# the folder name tools tell RenderWare's files by (try-func.py), not a build setting
 RENDERWARE = "RenderWare"
 # what every cl run is given before a unit's own switches
 BASE_FLAGS = ["/nologo", "/c"]
@@ -333,8 +333,6 @@ LAUNCH_FAILURE = "ShellExecuteEx failed"
 RESOURCE_SCRIPT = os.path.join(ROOT, "src", "Game", "win", "gta_sa.rc")
 RESOURCE_ICON = os.path.join(ROOT, "src", "Game", "win", "gta_sa.ico")
 RESOURCE_FOLDER = os.path.join(BUILD, "rsrc")
-# modernlink.py's (#4686): the script with NONMATCHING defined, whose device selection dialog has the renderer
-RESOURCE_NONMATCHING_FOLDER = os.path.join(BUILD, "rsrc-nonmatching")
 ASSEMBLE_ATTEMPTS = 3
 
 
@@ -454,14 +452,12 @@ def library_slot(address, slots, starts=None):
     return None
 
 
-def compile_resources(nonmatching=False):
+def compile_resources():
     """The resources' .res, which LINK links: the script compiled by rc.exe, with the icon copied next to it first. Done
-    again only when the script or the icon changed. nonmatching: modernlink.py's (NONMATCHING defined for rc.exe: the
-    device selection dialog with the renderer's list, #4686), in a folder of its own, RESOURCE_NONMATCHING_FOLDER.
-    build.py --nonmatching keeps PC's, as its osw.cpp is compiled as the matching build's (every function of it
-    matches, so NONMATCHING isn't defined there). (cvtres.exe made an object of it for build.py's linker script until
+    again only when the script or the icon changed. build.py --nonmatching keeps PC's script, as its osw.cpp is compiled
+    as the matching build's (every function of it matches, so NONMATCHING isn't defined there). (cvtres.exe made an object of it for build.py's linker script until
     #4869.)"""
-    folder = RESOURCE_NONMATCHING_FOLDER if nonmatching else RESOURCE_FOLDER
+    folder = RESOURCE_FOLDER
     resource = os.path.join(folder, "gta_sa.res")
     os.makedirs(folder, exist_ok=True)
     with open(RESOURCE_SCRIPT, "rb") as f:
@@ -478,8 +474,7 @@ def compile_resources(nonmatching=False):
     for path in (stamp, resource):
         if os.path.exists(path):
             os.remove(path)
-    defines = ["/d", "NONMATCHING"] if nonmatching else []
-    result = vc7.run("RC.EXE", [*defines, "/fo", "gta_sa.res", "gta_sa.rc"], folder)
+    result = vc7.run("RC.EXE", ["/fo", "gta_sa.res", "gta_sa.rc"], folder)
     if result.returncode or not os.path.exists(resource):
         sys.exit(f"rc.exe failed on {os.path.relpath(RESOURCE_SCRIPT, ROOT)}: {result.stdout[-1500:]}")
     with open(stamp, "w") as f:

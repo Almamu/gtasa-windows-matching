@@ -115,8 +115,8 @@ FIRST_DISPLAY = 200  # never lower: a desktop's displays and other tools' Xvfbs 
 
 
 def free_display(start=FIRST_DISPLAY):
-    """The first display from START (at least FIRST_DISPLAY) with no lock file, socket file or abstract socket, as
-    port/linux/tools/xvfb-check.py picks one: never -displayfd, which starts at :0."""
+    """The first display from START (at least FIRST_DISPLAY) with no lock file, socket file or abstract socket (never
+    -displayfd, which starts at :0)."""
     try:
         with open("/proc/net/unix") as f:
             abstract = f.read()

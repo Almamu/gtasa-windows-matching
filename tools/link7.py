@@ -60,7 +60,7 @@ and link/lib/'s LIB response files from config/matched/, config/data/, config/li
 from went, and the sha256 already proves the order.
 
 The tools read LINK's own map of the matching link (build/link7/gta_sa.map, linkmap.py) for names and addresses:
-try-func.py, linksymbols.py, export-symbols.py, bss-order.py, build.py's mismatch report, modernlink.py. Until #4869,
+try-func.py, linksymbols.py, export-symbols.py, bss-order.py, build.py's mismatch report. Until #4869,
 build.py also wrote a GNU ld script of the layout and its map (build/obj/gta_sa.map, write_layout), which these read,
 and this had a measurement mode against it (--emulate-order, --emulate-copies, --order-file, --objects, --compare;
 the measurements are in docs/decompiling.md), which went with it once LINK's link matched from the sources' order.
@@ -113,7 +113,7 @@ MSOBJ = os.path.join(vc7.VC7, "BIN", "MSOBJ10.DLL")
 # as d3d9dxttex.obj, which only rpmatfx's effectPipesD3D9.obj asks for, comes after all of those and before DELAYIMP's
 # and LIBCMT's members: LINK searches the libraries in turn, each once, the default libraries (LIBCMT, LIBCPMT) after
 # the command line's, and only then starts again from the first. dxguid's GUIDs don't say where it was: it's put with
-# the project's. modernlink.py orders its libraries by this (library_order)
+# the project's
 LIBRARY_ORDER = ["d3dx9.lib", "WinMM.Lib", "dinput8.lib", "dsound.lib", "ddraw.lib", "vorbisfile.lib", "WS2_32.Lib",
                  "qtmlClient.lib", "eax.lib", "dxguid.lib", "strmiids.lib", "Kernel32.Lib", "User32.Lib", "Gdi32.Lib",
                  "AdvAPI32.Lib", "Ole32.Lib", "Uuid.Lib", "rwcore.lib", "DELAYIMP.LIB"]
@@ -142,24 +142,6 @@ RESPONSE = os.path.join(ROOT, "link", "gta_sa.rsp")
 WEAK_SOURCES = os.path.join(ROOT, "link", "weak")
 # RenderWare's archives' LIB response files (response_objects, #4817), each run from build/link7/
 LIB_RESPONSES = os.path.join(ROOT, "link", "lib")
-
-
-def library_order(ours, others, loose):
-    """The libraries on LINK's command line: RenderWare's archives (link/gta_sa.rsp's order, archives.read), then the others in
-    LIBRARY_ORDER's, any it doesn't name last. An archive whose members all went into one of ours (d3dx9.lib into
-    rpworld.lib, d3d9.lib into rwcore.lib) isn't given itself, but for --objects."""
-    merged = set() if loose else {archives_.whole_path(source) for source in archives_.whole()}
-    others = [path for path in others if path not in merged]
-    by_name = {os.path.basename(path).lower(): path for path in others}
-    for path in [p for p in ours if os.path.basename(p).lower() in {name.lower() for name in LIBRARY_ORDER}]:
-        # one of ours given a second time: LINK searches a library once for each path it's given, and only once for
-        # the same path given twice, so the second is a copy in another folder
-        again = os.path.join(os.path.dirname(path), "again", os.path.basename(path))
-        os.makedirs(os.path.dirname(again), exist_ok=True)
-        shutil.copyfile(path, again)
-        by_name[os.path.basename(path).lower()] = again
-    named = [by_name[name.lower()] for name in LIBRARY_ORDER if name.lower() in by_name]
-    return ours + named + [path for path in others if path not in named]
 
 
 def crt_library():
@@ -407,52 +389,6 @@ def compiled_objects(sources, folder):
         sys.exit(f"no object in {os.path.relpath(folder, ROOT)} for {len(missing)} files ({', '.join(missing[:5])}"
                  f"{', ...' if len(missing) > 5 else ''}): was it compiled? (every file of src/ is a unit of ide/vs2025's projects: tools/gen-ide.py --check)")
     return found
-
-
-def response_layout():
-    """What link/gta_sa.rsp gives LINK, for a link by another linker in its order (modernlink.py's, #4869): the
-    objects as (kind, ...) in the response file's order, each of RenderWare's archives' members where the archive
-    first comes, in link/lib/'s order (archives.read): ("src", stem) for cl's object of a file of src/, ("asm", stem) for a
-    .asm file of src/, ("file", path) for one of build/obj/ (asm/'s), ("res", path) for the resources, ("member",
-    library, member) for a library's member compiled from thirdparty/ (libjpeg's on the command line, libpng's and
-    zlib's in RenderWare's archives); and the libraries of deps/ as paths, in its order (an archive given whole into one
-    of RenderWare's, d3dx9.lib, where that one comes), DELAYIMP's too."""
-    archive_rows = archives_.read()
-    objects, libs, seen = [], [], set()
-
-    def local(line):
-        return os.path.normpath(os.path.join(OUT, *line.strip('"').split("\\")))
-
-    for line in read_response(RESPONSE):
-        if line.startswith("/"):
-            continue
-        path = line.strip('"')
-        parts = path.split("\\")
-        if parts[0] == "archives":
-            archive = parts[-1][:-4]
-            if archive in seen:
-                continue
-            seen.add(archive)
-            for member, source in archive_rows[archive]:
-                if not member:
-                    libs.append(archives_.whole_path(source))
-                elif source.startswith("src/"):
-                    objects.append(("asm" if source.endswith(".asm") else "src", archives_.stem(source)))
-                else:
-                    objects.append(("member", source, member))
-        elif is_library(path):
-            libs.append(local(path))
-        elif parts[:2] == ["..", "src"]:
-            objects.append(("src", parts[2][:-4]))
-        elif parts[:2] == ["..", "rsrc"]:
-            objects.append(("res", local(path)))
-        elif parts[0] == "weak":
-            continue
-        elif len(parts) == 2 and parts[0] in libraries.libraries():
-            objects.append(("member", parts[0], parts[1]))
-        else:
-            objects.append(("file", local(path)))
-    return objects, list(dict.fromkeys(libs))
 
 
 def link_nonmatching():
