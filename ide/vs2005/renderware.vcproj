@@ -13,6 +13,9 @@
 		/>
 	</Platforms>
 	<ToolFiles>
+		<DefaultToolFile
+			FileName="masm.rules"
+		/>
 	</ToolFiles>
 	<Configurations>
 		<Configuration
@@ -46,9 +49,9 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="2"
-				AdditionalIncludeDirectories="$(ProjectDir)..\..\src;$(ProjectDir)..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(ProjectDir)..\..\thirdparty\libogg-1.3.6\include;$(ProjectDir)..\..\thirdparty\libvorbis-1.3.7\include;$(VCInstallDir)include;$(VCInstallDir)PlatformSDK\include;$(ProjectDir)..\..\port\windows\vc8;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include"
+				AdditionalIncludeDirectories="$(ProjectDir)..\..\src;$(ProjectDir)..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(ProjectDir)..\..\thirdparty\libogg-1.3.6\include;$(ProjectDir)..\..\thirdparty\libvorbis-1.3.7\include;$(VCInstallDir)include;$(VCInstallDir)PlatformSDK\include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include"
 				IgnoreStandardIncludePath="true"
-				PreprocessorDefinitions="WIN32;_WINDOWS;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE"
+				PreprocessorDefinitions="WIN32;_WINDOWS;NONMATCHING;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE"
 				RuntimeLibrary="0"
 				UsePrecompiledHeader="0"
 				WarningLevel="1"
@@ -85,14 +88,6 @@
 									Description="ML baprocfp.asm"
 									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\ML.EXE /nologo /c /coff /Cp /Fobuild\link7\asm\src_RenderWare_driver_common_baprocfp.obj src\RenderWare\driver\common\baprocfp.asm&#x0D;&#x0A;if errorlevel 1 exit 1"
 									Outputs="$(ProjectDir)..\..\build\link7\asm\src_RenderWare_driver_common_baprocfp.obj"
-								/>
-							</FileConfiguration>
-							<FileConfiguration
-								Name="Normal|Win32"
-								ExcludedFromBuild="true"
-								>
-								<Tool
-									Name="VCCLCompilerTool"
 								/>
 							</FileConfiguration>
 						</File>
@@ -137,10 +132,6 @@
 							</FileConfiguration>
 						</File>
 						<File
-							RelativePath="..\..\src\RenderWare\driver\common\portcpu.h"
-							>
-						</File>
-						<File
 							RelativePath="..\..\src\RenderWare\driver\common\ssematml.c"
 							>
 							<FileConfiguration
@@ -171,14 +162,6 @@
 									Outputs="$(ProjectDir)..\..\build\link7\asm\src_RenderWare_driver_common_x86matml.obj"
 								/>
 							</FileConfiguration>
-							<FileConfiguration
-								Name="Normal|Win32"
-								ExcludedFromBuild="true"
-								>
-								<Tool
-									Name="VCCLCompilerTool"
-								/>
-							</FileConfiguration>
 						</File>
 						<File
 							RelativePath="..\..\src\RenderWare\driver\common\x86matml.h"
@@ -195,14 +178,6 @@
 									Description="ML x86matvc.asm"
 									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\ML.EXE /nologo /c /coff /Cp /Fobuild\link7\asm\src_RenderWare_driver_common_x86matvc.obj src\RenderWare\driver\common\x86matvc.asm&#x0D;&#x0A;if errorlevel 1 exit 1"
 									Outputs="$(ProjectDir)..\..\build\link7\asm\src_RenderWare_driver_common_x86matvc.obj"
-								/>
-							</FileConfiguration>
-							<FileConfiguration
-								Name="Normal|Win32"
-								ExcludedFromBuild="true"
-								>
-								<Tool
-									Name="VCCLCompilerTool"
 								/>
 							</FileConfiguration>
 						</File>
