@@ -194,7 +194,7 @@ CMouseControllerState CMousePointerStateHelper::GetMouseSetUp()
 {
     CMouseControllerState MouseSetUp;
 
-    if (!PSGLOBAL(mouse))
+    if (!PSGLOBAL(pMouseDevice))
     {
         bool bExclusive = false;
         if (!FrontEndMenuManager.m_bMenuActive && isCurrentModeFullscreen())
@@ -202,11 +202,11 @@ CMouseControllerState CMousePointerStateHelper::GetMouseSetUp()
         DInput_InitMouseDevice(bExclusive);
     }
 
-    if (PSGLOBAL(mouse))
+    if (PSGLOBAL(pMouseDevice))
     {
         DIDEVCAPS devCaps;
         devCaps.dwSize = sizeof(DIDEVCAPS);
-        ((IDirectInputDevice8A *)PSGLOBAL(mouse))->GetCapabilities(&devCaps);
+        ((IDirectInputDevice8A *)PSGLOBAL(pMouseDevice))->GetCapabilities(&devCaps);
 
         switch (devCaps.dwButtons)
         {
@@ -239,13 +239,13 @@ void CPad::UpdateMouse()
     if (!IsForeground())
         return;
 
-    if (!PsGlobal.mouse)
+    if (!PsGlobal.pMouseDevice)
     {
         bool bExclusive = false;
         if (!FrontEndMenuManager.m_bMenuActive && isCurrentModeFullscreen())
             bExclusive = true;
         DInput_InitMouseDevice(bExclusive);
-        if (!PsGlobal.mouse)
+        if (!PsGlobal.pMouseDevice)
             return;
     }
 

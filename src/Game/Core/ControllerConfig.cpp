@@ -174,7 +174,7 @@ void CControllerConfigManager::ReinitControls()
     {
         DIDEVCAPS devCaps;
         devCaps.dwSize = sizeof(DIDEVCAPS);
-        ((IDirectInputDevice8 *)PSGLOBAL(joy1))->GetCapabilities(&devCaps);
+        ((IDirectInputDevice8 *)PSGLOBAL(pJoy1Device))->GetCapabilities(&devCaps);
         ControlsManager.InitDefaultControlConfigJoyPad(devCaps.dwButtons);
     }
 }

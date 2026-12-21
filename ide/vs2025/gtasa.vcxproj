@@ -206,7 +206,7 @@
     <ClCompile Include="..\..\src\Game\Audio\AEStreamThread.cpp" />
     <ClCompile Include="..\..\src\Game\Audio\AEStreamTransformer.cpp" />
     <ClCompile Include="..\..\src\Game\Audio\AETwinLoopSoundManager.cpp" />
-    <!-- precompiled.h's: 1 to 0, CFileMgr::GetCurrentDirectory, with FileMgr.h after CUserTracksStuff::SetScanState -->
+    <!-- precompiled.h's: 1 to 0, CFileMgr::GetCurrentDirectory, with FileMgr.h after CAEUserRadioTrackManager::SetScanState -->
     <ClCompile Include="..\..\src\Game\Audio\AEUserRadioTrackManager.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</ForcedIncludeFiles>

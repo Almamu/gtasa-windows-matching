@@ -58,8 +58,8 @@ bool CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;
 // nothing in the original refers to c0bc14, between playerIdlesAnimBlock and bHasDisplayedPlayerQuitEnterCarHelpText in .bss:
 // a placeholder for what's there. These three are in the reverse of the original's order, as the precompiled
 // header lays out the last defined first
-// real name unknown: nothing refers to it: a placeholder for what the original has there (was unk_c0bc14)
-bool bUnusedC0BC14;
+// real name unknown: nothing refers to it: named after its unit, like MainUnusedBss (was unk_c0bc14)
+bool PlayerPedUnusedBss;
 // only written, in the constructor
 int playerIdlesAnimBlock;
 

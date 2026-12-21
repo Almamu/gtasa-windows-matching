@@ -31,8 +31,8 @@
 
 // nothing in the original refers to c09898-c0989b, after pNastyClump in .bss: a placeholder for what's there, defined
 // first so that it comes last
-// real name unknown: nothing refers to it: a placeholder for what the original has there (was unk_c09898)
-int32 nUnusedC09898;
+// real name unknown: nothing refers to it: named after its unit, like MainUnusedBss (was unk_c09898)
+int32 PedFightUnusedBss;
 RpClump *pNastyClump;
 // The file's .data (8d21f8, 8-aligned as cl aligns an array), ahead of KillPedWithCar's statics. LINK lays out an
 // object's .data in one run, and the original has these between Ped.cpp's and PedGeometryAnalyser.cpp's, around

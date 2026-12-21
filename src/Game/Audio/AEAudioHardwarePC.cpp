@@ -792,7 +792,7 @@ Bool8 CAEAudioHardware::Initialise()
     m_dsCaps.dwSize = sizeof(DSCAPS);
     m_pDirectSound->GetCaps(&m_dsCaps);
 
-    hr = m_pDirectSound->SetCooperativeLevel((HWND)PSGLOBAL(window), DSSCL_PRIORITY);
+    hr = m_pDirectSound->SetCooperativeLevel((HWND)PSGLOBAL(hWnd), DSSCL_PRIORITY);
     if (FAILED(hr))
         return false;
 
