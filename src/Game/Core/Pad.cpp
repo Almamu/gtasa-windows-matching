@@ -197,7 +197,7 @@ CMouseControllerState CMousePointerStateHelper::GetMouseSetUp()
     if (!PSGLOBAL(m_field1c))
     {
         bool bExclusive = false;
-        if (!FrontEndMenuManager.m_field5c && isCurrentModeFullscreen())
+        if (!FrontEndMenuManager.m_bMenuActive && isCurrentModeFullscreen())
             bExclusive = true;
         DInput_InitMouseDevice(bExclusive);
     }
@@ -242,7 +242,7 @@ void CPad::UpdateMouse()
     if (!PsGlobal.m_field1c)
     {
         bool bExclusive = false;
-        if (!FrontEndMenuManager.m_field5c && isCurrentModeFullscreen())
+        if (!FrontEndMenuManager.m_bMenuActive && isCurrentModeFullscreen())
             bExclusive = true;
         DInput_InitMouseDevice(bExclusive);
         if (!PsGlobal.m_field1c)
@@ -255,7 +255,7 @@ void CPad::UpdateMouse()
 
     int32 xSign = 1;
     int32 ySign = 1;
-    if (!FrontEndMenuManager.m_field5c)
+    if (!FrontEndMenuManager.m_bMenuActive)
     {
         if (MousePointerStateHelper.GetUpAndDownInverted())
             ySign = -1;

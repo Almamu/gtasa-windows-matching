@@ -774,7 +774,7 @@ void Render2dStuff()
 
 void drawMenu()
 {
-    if (FrontEndMenuManager.m_field5c)
+    if (FrontEndMenuManager.m_bMenuActive)
         FrontEndMenuManager.DrawFrontEnd();
 }
 
@@ -880,8 +880,8 @@ void FrontendIdle()
     CFont::InitPerFrame();
     CPad::UpdatePads();
 
-    if (FrontEndMenuManager.m_field33)
-        FrontEndMenuManager.m_field5c = true;
+    if (FrontEndMenuManager.m_bWantsToOpenMenu)
+        FrontEndMenuManager.m_bMenuActive = true;
 
     FrontEndMenuManager.Process();
 
@@ -934,7 +934,7 @@ void Idle(void *param)
     if (param == NULL)
         return;
 
-    if (!FrontEndMenuManager.m_field5c && TheCamera.GetScreenFadeStatus() != DARK_SCREEN)
+    if (!FrontEndMenuManager.m_bMenuActive && TheCamera.GetScreenFadeStatus() != DARK_SCREEN)
     {
         RwV2d pos;
         pos.x = RsGlobal.screenWidth * 0.5f;

@@ -217,7 +217,7 @@ void CMenuManager::SaveSettings()
         CFileMgr::Write(fid, (char *)&m_PrefsRadioStation, sizeof(m_PrefsRadioStation));
         CFileMgr::Write(fid, (char *)&m_PrefsAutoRetune, sizeof(m_PrefsAutoRetune));
         CFileMgr::Write(fid, (char *)&m_PrefsUseBass, sizeof(m_PrefsUseBass));
-        CFileMgr::Write(fid, (char *)&m_field3c, sizeof(m_field3c));
+        CFileMgr::Write(fid, (char *)&m_PrefsBrightness, sizeof(m_PrefsBrightness));
         CFileMgr::Write(fid, (char *)&m_PrefsMipMap, sizeof(m_PrefsMipMap));
         CFileMgr::Write(fid, (char *)&m_PrefsAutoMediaScan, sizeof(m_PrefsAutoMediaScan));
         CFileMgr::Write(fid, (char *)&m_PrefsAntiAliasing, sizeof(m_PrefsAntiAliasing));
@@ -234,7 +234,7 @@ void CMenuManager::SaveSettings()
         CFileMgr::Write(fid, (char *)&m_ControlMethod, sizeof(m_ControlMethod));
         CFileMgr::Write(fid, (char *)&m_PrefsLanguage, sizeof(m_PrefsLanguage));
         CFileMgr::Write(fid, (char *)&m_PrefsDisplayHud, sizeof(m_PrefsDisplayHud));
-        CFileMgr::Write(fid, (char *)&m_field24, sizeof(m_field24));
+        CFileMgr::Write(fid, (char *)&m_PrefsRadarMode, sizeof(m_PrefsRadarMode));
         CFileMgr::Write(fid, (char *)&m_PrefsPlayMode, sizeof(m_PrefsPlayMode));
         CFileMgr::Write(fid, (char *)&m_PrefsSavePhotosToGallery, sizeof(m_PrefsSavePhotosToGallery));
         CFileMgr::Write(fid, (char *)&Check2, sizeof(Check2));
@@ -299,7 +299,7 @@ void CMenuManager::LoadSettings()
                 CFileMgr::Read(fid, (char *)&m_PrefsRadioStation, sizeof(m_PrefsRadioStation));
                 CFileMgr::Read(fid, (char *)&m_PrefsAutoRetune, sizeof(m_PrefsAutoRetune));
                 CFileMgr::Read(fid, (char *)&m_PrefsUseBass, sizeof(m_PrefsUseBass));
-                CFileMgr::Read(fid, (char *)&m_field3c, sizeof(m_field3c));
+                CFileMgr::Read(fid, (char *)&m_PrefsBrightness, sizeof(m_PrefsBrightness));
                 CFileMgr::Read(fid, (char *)&m_PrefsMipMap, sizeof(m_PrefsMipMap));
                 CFileMgr::Read(fid, (char *)&m_PrefsAutoMediaScan, sizeof(m_PrefsAutoMediaScan));
                 CFileMgr::Read(fid, (char *)&m_PrefsAntiAliasingDisp, sizeof(m_PrefsAntiAliasingDisp));
@@ -313,7 +313,7 @@ void CMenuManager::LoadSettings()
                 CFileMgr::Read(fid, (char *)&m_ControlMethod, sizeof(m_ControlMethod));
                 CFileMgr::Read(fid, (char *)&m_PrefsLanguage, sizeof(m_PrefsLanguage));
                 CFileMgr::Read(fid, (char *)&m_PrefsDisplayHud, sizeof(m_PrefsDisplayHud));
-                CFileMgr::Read(fid, (char *)&m_field24, sizeof(m_field24));
+                CFileMgr::Read(fid, (char *)&m_PrefsRadarMode, sizeof(m_PrefsRadarMode));
                 CFileMgr::Read(fid, (char *)&m_PrefsPlayMode, sizeof(m_PrefsPlayMode));
                 CFileMgr::Read(fid, (char *)&m_PrefsSavePhotosToGallery, sizeof(m_PrefsSavePhotosToGallery));
                 CFileMgr::Read(fid, (char *)&Check2, sizeof(Check2));
@@ -333,9 +333,9 @@ void CMenuManager::LoadSettings()
                     CCamera::m_bUseMouse3rdPerson = m_ControlMethod == CONTROL_METHOD_MOUSE_KEYBOARD;
                     CRenderer::SetLodDistanceScale(m_PrefsLOD);
                     g_fx.SetFxQuality((FxQuality_e)FxQuality);
-                    gamma.setGamma(m_field3c / BRIGHTNESS_GAMMA_SCALE, true);
+                    gamma.setGamma(m_PrefsBrightness / BRIGHTNESS_GAMMA_SCALE, true);
                     m_PrefsAntiAliasing = m_PrefsAntiAliasingDisp;
-                    m_field1ade = true;
+                    m_bApplyVideoSettings = true;
                     AudioEngine.SetMusicMasterVolume(FrontEndMenuManager.m_PrefsMusicVolume);
                     AudioEngine.SetEffectsMasterVolume(FrontEndMenuManager.m_PrefsSfxVolume);
                     AudioEngine.SetBassEnhanceOnOff(FrontEndMenuManager.m_PrefsUseBass);
@@ -568,7 +568,7 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         SaveSettings();
         break;
     case MENUOPT_RESUME:
-        m_field32 = true;
+        m_bWantsToCloseMenu = true;
         break;
     case MENUOPT_DEFAULT:
         SetDefaultPreferences(aScreens[CurrentScreen].m_aEntries[2].m_nTargetMenu);
@@ -621,9 +621,9 @@ bool8 CMenuManager::ProcessPCMenuOptions(int8 LeftRight, bool8 EnterMenuOption)
         DisplayWarningScreenForUserTrackScanning = true;
         break;
     case MENUOPT_RADAR_MODE:
-        m_field24++;
-        if (m_field24 > RADAR_MODE_OFF)
-            m_field24 = RADAR_MODE_MAP_AND_BLIPS;
+        m_PrefsRadarMode++;
+        if (m_PrefsRadarMode > RADAR_MODE_OFF)
+            m_PrefsRadarMode = RADAR_MODE_MAP_AND_BLIPS;
         SaveSettings();
         break;
     case MENUOPT_LANGUAGE_FRENCH:
@@ -804,7 +804,7 @@ bool8 CMenuManager::CheckMissionPackValidMenu()
 
     CGame::bMissionPackGame = 0;
     FrontEndMenuManager.DoSettingsBeforeStartingAGame();
-    m_field33 = false;
+    m_bWantsToOpenMenu = false;
 
     return false;
 }
@@ -904,7 +904,7 @@ void CMenuManager::DrawContollerScreenExtraText(int StartingYPos)
     // locals aren't in the DWARF
     char *ErrText;
 
-    if (m_field1ae8)
+    if (m_bActionIsCombo)
     {
         ErrText = ControlsManager.GetButtonComboText((e_ControllerAction)CurrentOption);
 
@@ -937,7 +937,7 @@ void CMenuManager::CheckCodesForControls(int WhereInputHasCameFrom)
 
     eControllerType ArrayToEnter;
 
-    m_field1ae8 = false;
+    m_bActionIsCombo = false;
 
     if (WhereInputHasCameFrom == KEYBOARD)
     {
@@ -980,10 +980,10 @@ void CMenuManager::CheckCodesForControls(int WhereInputHasCameFrom)
         ArrayToEnter = JOY_STICK;
 
         if (ControlsManager.GetIsActionAButtonCombo((e_ControllerAction)Action))
-            m_field1ae8 = true;
+            m_bActionIsCombo = true;
     }
 
-    if (!m_field1ae8 && !EscapeKeyPressed && !RestrictedKeyPressed)
+    if (!m_bActionIsCombo && !EscapeKeyPressed && !RestrictedKeyPressed)
     {
         if (m_DeleteAllNextDefine)
         {
@@ -1400,7 +1400,7 @@ bool8 CMenuManager::CheckRedefineControlInput()
         }
     }
 
-    if (m_fieldec || pControlEdit)
+    if (m_pEditTarget || pControlEdit)
         return true;
     return false;
 }
@@ -1833,7 +1833,7 @@ void CMenuManager::DrawControllerBound(uint16 StartingYPos, bool bOppositeScreen
 
 // PC's: the keyboard is read through CPad's key states rather than Android's LIB_KeyboardIsDown, the analogue stick
 // moves the selection too, max_list_items comes from a switch on RedefiningControls, and Return only counts
-// when m_field30 is negative (no CMenuSystem menu)
+// when m_nLegendMenu is negative (no CMenuSystem menu)
 void CMenuManager::RedefineScreenUserInput(bool8 *EnterMenuOption, bool8 *GoBackOneMenu)
 {
     if (m_EditingControlOptions)
@@ -1857,7 +1857,7 @@ void CMenuManager::RedefineScreenUserInput(bool8 *EnterMenuOption, bool8 *GoBack
         }
     }
 
-    if ((CPad::GetPad(0)->GetReturnJustDown() && m_field30 < 0) || CPad::GetPad(0)->ButtonCrossJustDown())
+    if ((CPad::GetPad(0)->GetReturnJustDown() && m_nLegendMenu < 0) || CPad::GetPad(0)->ButtonCrossJustDown())
     {
         DisplayTheMouse = false;
         *EnterMenuOption = true;
@@ -2289,7 +2289,7 @@ void CMenuManager::UserInput()
 
         if (CurrentOption == 0 && CurrentScreen == SCR_PAUSEMENU)
         {
-            if ((CPad::GetPad(0)->GetReturnJustUp() && m_field30 < 0) || CPad::GetPad(0)->ButtonCrossJustUp())
+            if ((CPad::GetPad(0)->GetReturnJustUp() && m_nLegendMenu < 0) || CPad::GetPad(0)->ButtonCrossJustUp())
             {
                 DisplayTheMouse = false;
                 EnterMenuOption = true;
@@ -2297,7 +2297,7 @@ void CMenuManager::UserInput()
         }
         else
         {
-            if ((CPad::GetPad(0)->GetReturnJustDown() && m_field30 < 0) || CPad::GetPad(0)->ButtonCrossJustDown())
+            if ((CPad::GetPad(0)->GetReturnJustDown() && m_nLegendMenu < 0) || CPad::GetPad(0)->ButtonCrossJustDown())
             {
                 DisplayTheMouse = false;
                 EnterMenuOption = true;
