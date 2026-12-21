@@ -73,7 +73,7 @@
 // after its strings, as cl writes a file's data ahead of its functions' COMDATs. <windows.h> comes in ahead of
 // <initguid.h>, or its own headers' GUIDs (IID_IPrintDialogServices, GUID_DEVINTERFACE_*), which the exe doesn't have,
 // would be made too
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
+#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (sa_modern's docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/d3d9.h"

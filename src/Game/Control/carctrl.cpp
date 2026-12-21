@@ -102,7 +102,7 @@
 // first object, Building.cpp, has them at 858438 (LINK keeps the first object's copy). dxguid.lib has the same GUIDs,
 // which LINK would pull and put among the libraries' data. windows.h comes in ahead of <initguid.h>, or its own
 // headers' GUIDs would be made too
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
+#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (sa_modern's docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/dplobby.h"

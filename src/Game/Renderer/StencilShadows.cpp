@@ -7,7 +7,7 @@
 // of the game's headers. windows.h comes in ahead of <initguid.h>, or its own headers' GUIDs would be made too, and its
 // MoveMemory macro would rename CMemoryMgr's (controllerconfig.h's #undef). dxguid.lib has the same GUIDs, which LINK
 // would pull and put among the libraries' data
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
+#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (sa_modern's docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/d3d8.h"

@@ -216,8 +216,8 @@ Anyone should be able to build a matching executable from their IDE (decided 202
   CompactLink7 and NormalMatchingLink7 until `LINK7_BY_DEFAULT`. **Normal x64 is for later**: a 64-bit build with a
   modern compiler, which has no configuration or code yet (#4421 says what it would take).
 
-**Linux port (separate):** a native Linux x32 build with CMake, outside these phases and the IDE solutions; plan and
-status in [docs/linux-port.md](docs/linux-port.md) (#4427).
+**Ports (elsewhere):** the Linux, macOS and 64-bit builds are [Almamu/sa_modern](https://github.com/Almamu/sa_modern)'s,
+with their documentation (sa_modern#4427); this repository hosts only the matching decompilation.
 
 The matching build will always need the original compilers: cl 13.00.9466 (game), VC6 SP5 with the Processor Pack
 (RenderWare) and ML 7 (the SecuROM slots). VC10 is only for checking `dual` functions against the Steam exe, not for

@@ -40,7 +40,7 @@
 // definition order. After the game's headers, as the precompiled header writes the file's data last defined first
 // (gamelogic.cpp's d3d9.h and ddraw.h, sa_modern#3688). <windows.h> comes in ahead of <initguid.h>, or its own headers' GUIDs,
 // which the exe doesn't have, would be made too. Nothing here reads them; the audio files do
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
+#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (sa_modern's docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/dsound.h"

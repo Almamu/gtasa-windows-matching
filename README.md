@@ -172,83 +172,6 @@ holds and why some objects are reordered: [docs/decompiling.md](docs/decompiling
 `tools/check-relocation.py` proves the game can move, and `tools/playtest.py` plays a build with scripted keys. Check what
 it shows: a byte match can't tell whether moved code still works, and a build can look fine with no faults.
 
-## Linux port
-
-`port/linux/` builds the PC game as a native Linux program, `gta_sa`, with CMake: the same `src/`, PC's code and PC's
-visuals, with Android's GL ES 2 renderer (RWMBR) and an OpenAL sound device in place of Direct3D 9 and DirectSound,
-and SDL2 for the window, keys, mouse and pads. It's a non-matching build, separate from the exes above, and nothing in
-it changes them. i386 is the main target; x86-64 builds too. CI builds both on each pull request that touches `port/`
-or `src/` (`.github/workflows/linux-port.yml`).
-
-**What you need:** your own copy of the game (1.0, the Windows install's folder: `models/gta3.img`, `data/gta.dat`,
-`audio/`, `movies/` ...). Nothing of the game is downloaded or committed. To build: clang with multilib, CMake,
-pkg-config, the RenderWare SDK headers from `deps/` (any of the [three ways](#2-the-toolchain-in-deps-one-of-three-ways)
-gives them), and SDL2, GL ES 2 through EGL (Mesa, or your GPU's 32-bit driver), OpenAL Soft, libvorbis and FFmpeg,
-all 32-bit for i386.
-
-**Build**, in the nix shell (it fetches the 32-bit toolchain and libraries; `--arg x64 true` and
-`-DGTASA_PORT_ARCH=x86_64` for x86-64):
-
-```sh
-nix-shell nix/linux-port-shell.nix --run 'cmake -S port/linux -B build/linux && cmake --build build/linux'
-```
-
-or with your distribution's packages, for example on Debian or Ubuntu (Fedora's and Arch's are in
-[docs/linux-port.md#dependencies](docs/linux-port.md#dependencies)):
-
-```sh
-sudo dpkg --add-architecture i386 && sudo apt update
-sudo apt install gcc-multilib g++-multilib clang cmake pkg-config libsdl2-dev:i386 libgles-dev:i386 libegl-dev:i386 \
-  libgl1-mesa-dri:i386 libopenal-dev:i386 libvorbis-dev:i386 libogg-dev:i386 libavcodec-dev:i386 libavformat-dev:i386 \
-  libswscale-dev:i386
-sudo apt install libvulkan-dev:i386 libshaderc-dev:i386 mesa-vulkan-drivers:i386   # the Vulkan renderer (optional)
-export CC=clang CXX=clang++ PKG_CONFIG_LIBDIR=/usr/lib/i386-linux-gnu/pkgconfig:/usr/share/pkgconfig
-cmake -S port/linux -B build/linux && cmake --build build/linux
-```
-
-For x86-64, the same packages without `:i386` (and `g++` for the multilib compilers), no `PKG_CONFIG_LIBDIR`, and
-`-DGTASA_PORT_ARCH=x86_64`; CI builds both ways from a clean Ubuntu 24.04.
-
-clang is the port's compiler (gcc refuses some of the game's templates). The configure step says which window layer,
-renderer, audio, user tracks and movies it found; without one it falls back to a null one (`-DGTASA_PORT_WINDOW=headless`
-builds with no window at all, for tests).
-
-**Run:** `build/linux/gta_sa --data <the game's folder>` (or `GTASA_DATA=<folder>`, or start it in that folder; the
-folder is remembered). Saves, `gta_sa.set`, `User Tracks/`, the gallery and `settings.ini` (the registry's settings) go
-in `$XDG_DATA_HOME/gtasa-pc`, by default `~/.local/share/gtasa-pc` (`GTASA_USER_DIR` to choose another), the Linux
-counterpart of "GTA San Andreas User Files"; PC's saves load as they are. File names are found without case, as on
-Windows.
-
-- The video modes are PC's list, each a full-screen window at the desktop's resolution with the game scaled to it;
-  `GTASA_PORT_WINDOWED=1` gives a window of the mode's size instead (PC has no windowed mode).
-- The menu's frame limiter (Display Setup, Advanced) picks a limit: 25, 30, 60, 90, 120, 140 or 300 fps, or off
-  (uncapped), with every frame evenly spaced. PC's own limiter alternated short and long frames, which made the camera
-  and positional sound jitter (`GTA_FIXES`, sa_modern#4933, sa_modern#4939; see the wiki's
-  [Fixes](https://github.com/Almamu/gtasa-pc-matching/wiki/Fixes) page).
-- Keyboard and mouse are PC's controls. Pads go through PC's DirectInput code: up to two, any SDL game controller laid
-  out as the PlayStation 2 pad PC's defaults are written for, plugged in or out while the game runs.
-
-**Troubleshooting.** A black window, a "renderer could not start" message or a start that ends at once is almost
-always a missing **32-bit graphics driver**: the i386 build loads only 32-bit libraries. Every start prints a
-`diagnostics:` line (the build, SDL's video driver, the renderer and its GPU or why it failed), and
-`build/linux/gta_sa --diagnose` prints a full report of the system's OpenGL, EGL and Vulkan (paste it into an issue).
-A renderer that can't start (Vulkan or OpenGL) says exactly why, in a message box too, and the game ends; the next
-start's selection window shows the reason, so you can pick the other renderer there. The 32-bit
-drivers: Debian/Ubuntu `libgl1-mesa-dri:i386 libegl-mesa0:i386 mesa-vulkan-drivers:i386`; Fedora
-`mesa-dri-drivers.i686 mesa-vulkan-drivers.i686`; Arch `lib32-mesa` and `lib32-vulkan-radeon`, `lib32-vulkan-intel` or
-`lib32-nvidia-utils`; NixOS `hardware.graphics.enable32Bit = true;`. NVIDIA's proprietary driver has its own 32-bit
-package of the same version. The x86-64 build (`-DGTASA_PORT_ARCH=x86_64`) needs none of them.
-[docs/linux-port.md#troubleshooting](docs/linux-port.md#troubleshooting) has the details.
-
-**Known gaps** ([sa_modern#4427](https://github.com/Almamu/gtasa-pc-matching/issues/4427) tracks them): matfx's combined
-bump-and-environment pass needs a third texture stage the renderer doesn't have yet (no PC surface uses it), the 3D
-sound levels haven't been compared with Windows', the game has been played through its intro and free roam but not
-through the missions, and the visuals haven't yet been compared frame by frame with the Windows game. gcc isn't
-supported. 32-bit libraries are shrinking in every distribution, which is why x86-64 builds too.
-
-[docs/linux-port.md](docs/linux-port.md) has the details: the platform layer, the renderer, audio, input, folders, the
-x86-64 and arm64 builds, and the CI.
-
 ## The scripts: main.scm and script.img
 
 The game's own scripts are compiled back from source too, so that their bugs can be fixed there rather than in the
@@ -394,10 +317,6 @@ void ModInit(void)   /* from DllMain's DLL_PROCESS_ATTACH, or an ASI loader's en
     /* limitRadianAngle(7.0f) is 0.716815, *lodDistScale 1.2 */
 }
 ```
-
-On Linux, the same function with the main program's load bias from `dl_iterate_phdr` (its first entry) in place of
-`GetModuleHandleA(NULL)`, and the Itanium name (`_ZN8CGeneral16LimitRadianAngleEf`), in a library given to the game
-with `LD_PRELOAD`: [docs/linux-port.md](docs/linux-port.md#modding-the-symbols-file) has it whole.
 
 **Other tools.** The same file loads into:
 

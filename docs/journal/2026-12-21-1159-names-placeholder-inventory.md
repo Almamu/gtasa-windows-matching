@@ -65,6 +65,6 @@ found in any of them is the original's and isn't one. About 190 were left, in se
 
 ## Next
 
-- docs/decompiling.md and docs/linux-port.md still mention some old names (nullsub_367, nullsub_409, nullsub_449,
+- docs/decompiling.md still mentions some old names (nullsub_367, nullsub_409, nullsub_449,
   InitUnknownRenderingSubsystem, UNK_MACRO_51B850, field_DA0, bUnknown117, CUserTracksStuff) in dated findings; the
   "(was ...)" comments in src/ lead from them to the new names.
