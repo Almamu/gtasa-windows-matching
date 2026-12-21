@@ -53,7 +53,7 @@ CAEAudioHardware::CAEAudioHardware()
     m_fNonStreamFaderScalingFactor = 1.0f;
 
     m_nAvailableChannels = 0;
-    m_nDA8 = 0;
+    m_nEAXState = 0;
 
     m_bEffectsLoadingDisabled = false;
     m_bInitialised = false;
@@ -66,7 +66,7 @@ CAEAudioHardware::CAEAudioHardware()
 // come out in source order, and the GUID's third dword, the one store of the copy whose register isn't reused, ties
 // with them: the original stores it after dwSize, so the GUID is copied right after dwSize. Any order with that and
 // nChannels before wFormatTag matches (56 of 264 tried).
-// PC only, not in Android: makes a 3D buffer and sets EAX's properties through it, which leaves m_nDA8 1 if they
+// PC only, not in Android: makes a 3D buffer and sets EAX's properties through it, which leaves m_nEAXState 1 if they
 // were set and 2 if not
 void CAEAudioHardware::InitialiseEAX()
 {
@@ -112,14 +112,14 @@ void CAEAudioHardware::InitialiseEAX()
                 pPropertySet->Set(EAXPROPERTYID_EAX40_FXSlot0, EAXREVERB_ENVIRONMENT, NULL, 0, &Environment,
                                   sizeof(Environment)) >= 0 &&
                 pPropertySet->Set(EAXPROPERTYID_EAX40_FXSlot0, EAXREVERB_ROOM, NULL, 0, &Room, sizeof(Room)) >= 0)
-                m_nDA8 = 1;
+                m_nEAXState = 1;
 
             if (pPropertySet)
                 pPropertySet->Release();
         }
 
-        if (!m_nDA8)
-            m_nDA8 = 2;
+        if (!m_nEAXState)
+            m_nEAXState = 2;
     }
 
     if (pDirectSound3DBuffer)
@@ -180,7 +180,7 @@ void CAEAudioHardware::Service()
 
     RescaleChannelVolumes();
 
-    if (m_nDA8)
+    if (m_nEAXState)
         UpdateReverbEnvironment();
 
     for (int i = 1; i < m_nNumAudioChannels; i++)
@@ -228,7 +228,7 @@ void CAEAudioHardware::PlaySound(Int16 ClientHandle, UInt16 Channel, UInt16 Soun
                     if (StartOffsetMs > SoundLengthMs)
                         StartOffsetMs = SoundLengthMs;
 
-                    if (m_nDA8)
+                    if (m_nEAXState)
                     {
                         Bool8 bApplyEnvironment = true;
                         if (SoundFlags & AE_CHANNEL_FRONT_END_UNPAUSABLE)
@@ -781,7 +781,7 @@ Bool8 CAEAudioHardware::Initialise()
 
 #if defined(GTASA_PORT_NO_EAX)
     // a build without Creative's EAX.DLL (the IDE projects' Normal|x64: it has no 64-bit build, sa_modern#4835): DirectSound
-    // itself, as on a card without EAX. InitialiseEAX's property sets then fail and leave m_nDA8 2, as they do there
+    // itself, as on a card without EAX. InitialiseEAX's property sets then fail and leave m_nEAXState 2, as they do there
     HRESULT hr = DirectSoundCreate8(NULL, &m_pDirectSound, NULL);
 #else
     HRESULT hr = EAXDirectSoundCreate8(NULL, &m_pDirectSound, NULL);

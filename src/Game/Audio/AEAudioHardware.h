@@ -78,8 +78,9 @@ public:
     IDirectSound8 *m_pDirectSound;  // 0xda0
     // real name unknown: named from its use in CAEAudioHardware::Initialise, GetSpeakerConfig's (was field_DA4)
     DWORD m_dwSpeakerConfig;  // 0xda4
-    UInt8 m_nDA8;  // 0xda8: tested for 1 before anything from IKsPropertySet
-    uint8 _padDA9[3];  // 0xda9: not declared yet
+    // real name unknown: named from its use, after GetEAXState: 0 before InitialiseEAX, 1 once it has set EAX's
+    // properties, 2 when they failed (was m_nEAXState)
+    UInt8 m_nEAXState;  // 0xda8; m_dsCaps's DWORDs put it at 0xdac
     // real name unknown: named from its use in CAEAudioHardware::Initialise, GetCaps's, whose free hardware 3D buffers
     // set the hardware channel count (was field_DAC)
     DSCAPS m_dsCaps;  // 0xdac
@@ -156,8 +157,8 @@ public:
     Bool8 CheckDVD();
     // the copy at 4d7880, which AEAudioChannel.cpp's two EAX checks call; PC only, and nothing names it, so the name
     // follows sa_modern#3299's rule and needs no tag (sa_modern#2977)
-    // real name unknown: named from its use: m_nDA8 is 1 once InitialiseEAX has set the properties (was sub_4D7880)
-    UInt8 GetEAXState() { return m_nDA8; }
+    // real name unknown: named from its use: m_nEAXState is 1 once InitialiseEAX has set the properties (was sub_4D7880)
+    UInt8 GetEAXState() { return m_nEAXState; }
 private:
     // real name unknown: named from what it does: PC only, the primary buffer and the 3D listener (was sub_4d9640)
     Bool8 InitialisePrimaryBuffer(UInt16 nChannels, UInt32 nSamplesPerSec, UInt32 wBitsPerSample);  // sets the primary buffer's format

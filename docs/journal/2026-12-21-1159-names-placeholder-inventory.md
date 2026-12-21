@@ -37,6 +37,7 @@ found in any of them is the original's and isn't one. About 190 were left, in se
 | | CAEStreamThread field_4, CAESmoothFadeThread unk_4 | m_threadID, m_ThreadID | invented |
 | | CUserTracksStuff, userTracksStuff, Func4f2fb0 | CAEUserRadioTrackManager, AEUserRadioTrackManager, Shutdown | invented, after the unit |
 | | bSomething | bApplyEnvironment | invented |
+| | CAEAudioHardware m_nDA8; _padDA9[3] | m_nEAXState; removed (the compiler's alignment before m_dsCaps's DWORDs puts the same 3 bytes there) | invented, after GetEAXState |
 | | AudioFileQT.cpp's pads | CmpSoundHeader's members | QuickTime 6 SDK |
 | Camera | CCam field_6c, _pad78, field_7c | m_fDimensionOfHighestNearCar, m_fMinDistAwayFromCamWhenInterPolating, m_fPedBetweenCameraHeightOffset | libGTASA's DWARF |
 | | CCam field_2c, field_30, field_34, field_48, field_4c, field_50, field_8c | m_fUnusedAngle, m_fUnusedZeroed1-6 | invented: Init only sets them |
@@ -47,6 +48,7 @@ found in any of them is the original's and isn't one. About 190 were left, in se
 | | unk_c09898, bUnusedC0BC14 | PedFightUnusedBss, PlayerPedUnusedBss | invented, as MainUnusedBss |
 | | UNK_MACRO_6354D0, UNK_MACRO_66E710, UNK_MACRO_6DE880 | HAS_PROGRESS_FOR_TASK, COSINE_EASE_DOWN, RANDOM_IN_RANGE | invented |
 | | InitUnknownRenderingSubsystem | InitStencilShadows | invented: ShutdownStencilShadows' counterpart |
+| | ClothesBuilder.cpp's locals txd18, txd10, txd14 (frame offsets; the DWARF's three are legsTxdIndex, faceTxdIndex, feetTxdIndex) | torsoTxdIndex, chainTxdIndexA, chainTxdIndexB | invented |
 | RenderWare | RpWorldClumpExt unk4, rpWorldObjGlobals unk8, sub_80ba30_inline | renderFrame, frustumRenderFrame, StatsSub | invented |
 
 ## Decided
@@ -57,7 +59,11 @@ found in any of them is the original's and isn't one. About 190 were left, in se
   marker (the `Empty*Function` stubs, `fUnusedCam*`, `gRealTimeShadowUnused*`, `MainUnused*`).
 - **Pads that stay.** Every `_padN` left in `src/` is declaration only, nothing reads or writes one: alignment, or bytes no
   code touches and Android has no member for (Frontend.h `_pad28`, AEAudioChannel.h `_pad10`, Camera.h `_pad20`/`_pad3c`,
-  the replay packets' tails). d3d9raster.h's `pad02` is rasterFormat's always-zero low byte, now commented.
+  the replay packets' tails). d3d9raster.h's `pad02` is rasterFormat's always-zero low byte, now commented. A pad the
+  compiler's own alignment would put in the same place goes instead (`_padDA9`).
+- **The first scan missed a shape.** A type prefix with an offset (`m_nDA8`) and locals named after frame offsets
+  (`txd10`) matched none of its patterns; a second scan for any name ending in 2-4 hex digits, less libGTASA's and the
+  SDKs' names, found those two and nothing else.
 - **Only the allowed sources.** Names for psGlobalType's PC members and for CCam's PC-only members were first taken from
   memory of the RenderWare skeleton and of Vice City's CCam. Neither can be checked here and Vice City isn't an allowed
   source (CONTRIBUTING.md), so both were replaced by names from the PC code's own use.
