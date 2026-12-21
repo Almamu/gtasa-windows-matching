@@ -334,7 +334,7 @@ CPed::CPed(uint32 pedType)
     m_nPedFlags.bJustGotOffTrain = false;
     m_nPedFlags.bDeathPickupsPersist = false;
     m_nPedFlags.bTestForShotInVehicle = false;
-    m_nPedFlags.bUnknown117 = false;
+    m_nPedFlags.bCreatedForReplay = false;
 
     m_PedWeaponAudioEntity.Initialise(this);
     m_PedAudioEntity.Initialise(this);
@@ -1680,7 +1680,7 @@ void CPed::ProcessBuoyancy()
     }
 }
 
-// PC returns at once for its own flag (bUnknown117), tests the move speed against a double, has no haptics, and its
+// PC returns at once for its own flag (bCreatedForReplay), tests the move speed against a double, has no haptics, and its
 // Pow and gun flash timers are the PC ones. Its !bIsStanding block clears only bHeadStuckInCollision, through
 // GetIsStanding(): the bit field read straight gives other registers all through. bIsInWater's clear after
 // bFiringWeapon is the only place that gives the original's register for each flag word.
@@ -1722,7 +1722,7 @@ void CPed::ProcessControl()
         }
     }
 
-    if (m_nPedFlags.bUnknown117)
+    if (m_nPedFlags.bCreatedForReplay)
         return;
 
     if (m_nPedFlags.bPartOfAttackWave &&
@@ -4726,10 +4726,10 @@ bool CPed::IsAlive() const
 }
 
 // PC-only stub with no name or use in any source (was FAKEMATCH sa_modern#2920; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_367 keeps its placeholder name: nothing in the exe refers to it. It sits between IsAlive
+// EmptyPedFunction has an invented name: nothing in the exe refers to it. It sits between IsAlive
 // and UpdateStatEnteringVehicle, where Android's Ped.cpp has nothing, so it's taken for a CPed member clang dropped
 // from the DWARF as unused; its name and parameter are unknown
-void CPed::nullsub_367(int32)
+void CPed::EmptyPedFunction(int32) // real name unknown: an empty member nothing calls (was nullsub_367)
 {
 }
 

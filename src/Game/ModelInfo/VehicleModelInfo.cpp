@@ -1835,9 +1835,8 @@ void CVehicleModelInfo::SetCarCustomPlate()
     SetCustomCarPlateText(NULL);
     SetCustomCarPlateDesign(CARPLATE_DESIGN_DEFAULT);
 
-    // Fix from SilentPatch (MIT, by Silent), off under GTA_FIXES: this gave the model's plate one random text, which
-    // every vehicle of the model without a custom plate showed. Each vehicle makes its own now and puts it on the
-    // model's plates while it renders (CVehicle::SetupRender)
+    // PC's bug: this gives the model's plate one random text, which every vehicle of the model without a custom plate
+    // shows
     char plateText[CARPLATE_NUM_CHARS + 1] = "DEFAULT";
     CCustomCarPlateMgr::GeneratePlateText(plateText, CARPLATE_NUM_CHARS);
 

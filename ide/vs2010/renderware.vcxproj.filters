@@ -386,6 +386,17 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <MASM Include="..\..\src\RenderWare\driver\common\baprocfp.asm">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </MASM>
+    <MASM Include="..\..\src\RenderWare\driver\common\x86matml.asm">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </MASM>
+    <MASM Include="..\..\src\RenderWare\driver\common\x86matvc.asm">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="..\..\src\RenderWare\driver\common\baprocfp.h">
       <Filter>src\RenderWare\driver\common</Filter>
     </ClInclude>
@@ -393,9 +404,6 @@
       <Filter>src\RenderWare\driver\common</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\RenderWare\driver\common\cpuext.h">
-      <Filter>src\RenderWare\driver\common</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\src\RenderWare\driver\common\portcpu.h">
       <Filter>src\RenderWare\driver\common</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\RenderWare\driver\common\ssematml.h">

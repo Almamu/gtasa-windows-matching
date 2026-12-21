@@ -14,11 +14,11 @@ Every solution has two configurations (the user's, 2026-12-02):
   cl 13 of its own), and LIB and LINK steps on link/'s response files (vs2005_matching). VS.NET 2002
   builds it itself (#3739, #4821): custom build steps for deps' cl 13 (the game, libjpeg: #4839), VC6, ML and RC, LIB
   and LINK on link/'s response files, then the patcher and the SecuROM pass, all from matching_steps as the targets.
-- **Normal** (Win32 and x64; vs2005 Win32 only, VS2005_PLATFORMS): a native project of the IDE's own compiler (VS2005's VC8, VS2010's VC10, the installed
-  Visual Studio's in vs2025): the game's files, RenderWare's, libpng's, zlib's, libjpeg's and Ogg Vorbis's (libogg and
-  libvorbis from thirdparty/, #4835), compiled and linked by Visual Studio itself with nothing else run, no build
-  events and no custom build steps (NORMAL_*). It defines NONMATCHING (every file's drafts) and GTA_PORT (the ports'
-  forms: no .asm files, the processor queries as intrinsics, the 64-bit fixes), and has the D3D9 renderer only.
+- **Normal** (Win32): a native project of the IDE's own compiler (VS2005's VC8, VS2010's VC10, the installed
+  Visual Studio's in vs2025): the game's files, RenderWare's (its three .asm files by the IDE's MASM), libpng's,
+  zlib's, libjpeg's and Ogg Vorbis's (libogg and libvorbis from thirdparty/, #4835), compiled and linked by Visual
+  Studio itself with nothing else run, no build events and no custom build steps (NORMAL_*). It defines NONMATCHING
+  (every file's drafts) and has the D3D9 renderer only.
   libjpeg is compiled from thirdparty/prepared/jpeg-6b/ (and Matching's libpng from thirdparty/prepared/libpng-1.0.12/,
   PNG_FOLDER), tools/libsource.py's checked-in copies of thirdparty/jpeg-6b with the game's changes applied (#4817),
   which tools/build.py compiles too, as the game passes libjpeg four bytes a pixel and the folder has only the members
@@ -29,8 +29,8 @@ The projects:
 - ide/vs2010/: gtasa.sln, the .vcxproj projects and their .filters, Visual Studio 2010's (solution 11.00, ToolsVersion
   4.0, its own toolset, v100);
 - ide/vs2025/: not written here. It's the canonical projects (#4817), kept by hand, for Visual Studio 2012 and later
-  (solution 12.00, no ToolsVersion, the installed Visual Studio's own toolset; its Normal has the Linux port's OpenAL
-  Soft and FFmpeg audio), which tools/project.py reads and the rest is derived from; --check holds them to src/;
+  (solution 12.00, no ToolsVersion, the installed Visual Studio's own toolset), which tools/project.py reads and the
+  rest is derived from; --check holds them to src/;
 - ide/vs2002/: VS.NET 2002's native solution (#3739), formats 7.00 as its installer's samples and wizards have them:
   Matching only (gtasa.sln, game.vcproj, libjpeg.vcproj, renderware.vcproj, postlink.vcproj, capstone.vcproj,
   securom.vcproj, gtasa.vcproj: see VS2002 below).
@@ -62,7 +62,7 @@ IDE = os.path.join(ROOT, "ide")
 NAME = "gtasa"
 MATCHING, NORMAL = "Matching", "Normal"
 # each configuration's platforms: there's no 64-bit original
-PLATFORMS = {MATCHING: ["Win32"], NORMAL: ["Win32", "x64"]}
+PLATFORMS = {MATCHING: ["Win32"], NORMAL: ["Win32"]}
 CONFIGURATIONS = [(c, p) for c in (MATCHING, NORMAL) for p in PLATFORMS[c]]
 # what Matching's build gives, to debug, relative to the repository: the compact exe (build.py writes
 # build\gta_sa_normal.exe too)
@@ -81,24 +81,17 @@ UP = "..\\..\\"
 VC_PROJECT = "{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}"
 SOURCE = (".c", ".cpp")
 HEADER = (".h", ".inl")
+ASSEMBLY = (".asm",)
 # Normal (#4839): the projects Visual Studio compiles and links itself
 # libjpeg's files as the game's build compiles them (libsource.prepared: upstream's, the game's jconfig.h and its
 # diffs, among them jmorecfg.h's RGB_PIXELSIZE 4 and the options that leave out the members thirdparty/ hasn't got),
 # checked in by libsource.py so that no tool runs at build time; build.py compiles the same files (#4817)
 JPEG_FOLDER = r"thirdparty\prepared\jpeg-6b"
-# every Normal file's defines: the drafts (NONMATCHING), the ports' forms (GTA_PORT: RenderWare's C maths for its
-# three .asm files, cpuid/rdtsc/MXCSR as intrinsics, the 64-bit fixes), the fixes of PC's own bugs (GTA_FIXES, as the
-# Linux and macOS ports have them by default: docs/decompiling.md, "Fixes (GTA_FIXES)"; user, 2026-12-02), no
-# deprecation warnings for the C runtime's and Winsock's old names
-NORMAL_DEFINES = ["NONMATCHING", "GTA_PORT", "GTA_FIXES", "_CRT_SECURE_NO_WARNINGS", "_CRT_NONSTDC_NO_WARNINGS",
-                  "_WINSOCK_DEPRECATED_NO_WARNINGS"]
-# x64's: no x87 inline assembly (RenderWare's headers' NOASM, rwplcore.h's int32fromreal by a C cast), and no 32-bit
-# only SDK (#4835): Creative's EAX.DLL and QuickTime for Windows have no 64-bit build, so DirectSound is created
-# without EAX, as on a card that hasn't got it (AEAudioHardwarePC.cpp), and QuickTime's user tracks are unavailable,
-# as on a PC without QuickTime (AudioFileQT.cpp): Windows Media still plays .wma and .mp3, AEVorbisDecoder .ogg
-X64_DEFINES = ["NOASM", "RWINT32FROMFLOAT", "GTASA_PORT_NO_EAX", "GTASA_PORT_NO_QUICKTIME"]
-PLATFORM_DEFINES = {"Win32": ["WIN32", "_WINDOWS"], "x64": ["_WINDOWS"] + X64_DEFINES}
-# libogg's and libvorbis's, thirdparty/'s (#4835): Normal's static libraries of Ogg Vorbis, for Win32 and x64
+# every Normal file's defines: the drafts (NONMATCHING), no deprecation warnings for the C runtime's and Winsock's old
+# names
+NORMAL_DEFINES = ["NONMATCHING", "_CRT_SECURE_NO_WARNINGS", "_CRT_NONSTDC_NO_WARNINGS", "_WINSOCK_DEPRECATED_NO_WARNINGS"]
+PLATFORM_DEFINES = {"Win32": ["WIN32", "_WINDOWS"]}
+# libogg's and libvorbis's, thirdparty/'s (#4835): Normal's static libraries of Ogg Vorbis
 OGG = r"thirdparty\libogg-1.3.6"
 VORBIS = r"thirdparty\libvorbis-1.3.7"
 OGG_VORBIS_INCLUDES = [OGG + r"\include", VORBIS + r"\include"]
@@ -109,47 +102,30 @@ NORMAL_INCLUDES = [r"deps\rw36\RW36\Graphics\rwsdk\include\d3d9"] + OGG_VORBIS_I
 # IDE's Windows SDK doesn't have) and VS.NET 2002's Platform SDK's (its prerelease/ DirectX 8 headers, which the game
 # includes as <prerelease/dsound.h>). Ahead of the IDE's, DirectX 9.0b's basetsd.h hides the newer one winnt.h needs
 NORMAL_AFTER = [r"deps\dx90bsdk\sdk\Include", r"deps\vc7\PLATFORMSDK\Include"]
-# x64's D3DX (#4835): DirectX 9.0b's d3dx9.lib is 32-bit only, so x64 links the import library of d3dx9_43.dll from
-# Microsoft's Microsoft.DXSDK.D3DX package (deps/dxsdk-d3dx, the June 2010 SDK's D3DX9). The game's files include
-# DirectX 9.0b's d3dx9 headers by their path, and what they call (D3DXAssembleShader and the maths) is declared the same
-# in both. d3dx9_43.dll has to be next to the exe or in the game's folder (ide/README.md)
-D3DX43 = r"deps\dxsdk-d3dx\build\native"
-# the game's: char unsigned (build.py's /J), precompiled.h's text as a forced include (C++ files only: no precompiled
-# header, each file compiles alone), libjpeg's own jpeglib.h (jpeg/jpeglib.h's i386 layout is the original's, x64's
-# differs), with INT32 from the Windows SDK's basetsd.h, which jmorecfg.h leaves alone with XMD_H
-GAME_DEFINES = ["GTASA_PORT_IJG_JPEGLIB", "XMD_H"]
+# the game's (besides char unsigned, build.py's /J, and precompiled.h's text as a forced include, C++ files only: no
+# precompiled header, each file compiles alone): none of its own
+GAME_DEFINES = []
 # the libraries the game links, besides the solution's (Ogg Vorbis among them). Win32's: DirectX 9.0b's d3dx9.lib (a
 # static library: no newer SDK has one), EAX's and QuickTime's from deps/, the rest the Windows SDK's (or DirectX
 # 9.0b's, found first); MSVC 2015 and later's C runtime keeps the old printf family in legacy_stdio_definitions.lib,
-# which d3dx9.lib and qtmlClient.lib call. x64's: the D3DX package's d3dx9.lib
+# which d3dx9.lib and qtmlClient.lib call
 NORMAL_LIBRARIES = ["d3d9.lib", "dinput8.lib", "dsound.lib", "ddraw.lib", "dxguid.lib", "strmiids.lib", "winmm.lib",
                     "ws2_32.lib"]
 WIN32_LIBRARIES = ["d3dx9.lib", "eax.lib", "qtmlClient.lib"]
 WIN32_LIBRARY_FOLDERS = [r"deps\dx90bsdk\sdk\Lib", r"deps\eax-unified\lib",
                          r"deps\qt6sdk\QT6 SDK (Win)\Interfaces & Libraries\QTDevWin\Libraries"]
-PLATFORM_LIBRARIES = {"Win32": WIN32_LIBRARIES, "x64": ["d3dx9.lib"]}
-PLATFORM_LIBRARY_FOLDERS = {"Win32": WIN32_LIBRARY_FOLDERS, "x64": [D3DX43 + r"\release\lib\x64"]}
-# vs2010's x64 (#4900): Windows SDK 7.0A and 7.1, VS2010's, have no x64 dxguid.lib, which the DirectX SDK (June 2010)
-# has in its Lib\x64. DXSDK_DIR is the folder its setup names in the environment variable of that name (with a final
-# backslash), here defaulting to where setup puts it; after the IDE's LibraryPath, so that only what the Windows SDK
-# hasn't got comes from it. vs2025's Windows 10/11 SDK has both
-DXSDK_DIR_DEFAULT = "$(ProgramFiles)\\Microsoft DirectX SDK (June 2010)\\"
-VS2010_X64_LIBRARY_PATH = "$(LibraryPath);$(DXSDK_DIR)Lib\\x64"
-# x64's files left out
-X64_EXCLUDED = []
+PLATFORM_LIBRARIES = {"Win32": WIN32_LIBRARIES}
+PLATFORM_LIBRARY_FOLDERS = {"Win32": WIN32_LIBRARY_FOLDERS}
 # loaded when first called, as the original has them (link7.py's /DELAYLOAD)
 DELAY_LOADED = ["d3d9.dll", "dinput8.dll", "dsound.dll", "ddraw.dll"]
-# x64 links no ddraw.lib (#4900): Windows SDK 7.0A/7.1 and the DirectX SDK have no x64 one, and the ports' osw.cpp gets
-# DirectDrawCreateEx from DDRAW.DLL at run time, as GetDirectXVersion does
-X64_LEFT_OUT = ["ddraw.lib", "ddraw.dll"]
 
 
 def libraries_of(platform):
-    return [n for n in NORMAL_LIBRARIES + PLATFORM_LIBRARIES[platform] if platform != "x64" or n not in X64_LEFT_OUT]
+    return NORMAL_LIBRARIES + PLATFORM_LIBRARIES[platform]
 
 
 def delay_loaded(platform):
-    return [n for n in DELAY_LOADED if platform != "x64" or n not in X64_LEFT_OUT]
+    return list(DELAY_LOADED)
 
 
 def guid(name):
@@ -221,8 +197,9 @@ def normal_files(name):
 
 
 def normal_projects(paths):
-    """Normal's projects, gtasa last: the canonical projects' files (vs2025's port audio files aren't theirs)."""
-    rw_sources = [p for p in paths if p.startswith("src\\RenderWare\\") and p.lower().endswith(".c")]
+    """Normal's projects, gtasa last: the canonical projects' files. RenderWare's three .asm files are assembled by the
+    IDE's MASM, as Matching's ML assembles them."""
+    rw_sources = [p for p in paths if p.startswith("src\\RenderWare\\") and p.lower().endswith((".c",) + ASSEMBLY)]
     rw_headers = [p for p in paths if p.startswith("src\\RenderWare\\") and p.lower().endswith(HEADER)]
     game_sources = [p for p in paths if p.startswith("src\\Game\\") and p.lower().endswith(SOURCE + (".rc",))]
     game_headers = [p for p in paths if p.startswith("src\\Game\\") and p.lower().endswith(HEADER)]
@@ -244,8 +221,6 @@ def normal_projects(paths):
     projects.append(Project("libjpeg", "StaticLibrary", *normal_files("libjpeg"), [JPEG_FOLDER], [],
                             settings={"CompileAs": "CompileAsCpp", "DefaultCharIsUnsigned": True}))
     game_per_file = {p: {"ForcedIncludeFiles": ""} for p in game_sources if p.lower().endswith(".c")}
-    for p in X64_EXCLUDED:
-        game_per_file.setdefault(p, {})["ExcludedFromBuild|x64"] = "true"
     projects.append(Project(NAME, "Application", game_sources, game_headers, ["src"] + NORMAL_INCLUDES + [JPEG_FOLDER],
                             GAME_DEFINES, per_file=game_per_file,
                             settings={"DefaultCharIsUnsigned": True, "ForcedIncludeFiles": FORCED_INCLUDE},
@@ -283,6 +258,8 @@ def item_kind(path):
         return "ClInclude"
     if lower.endswith(".rc"):
         return "ResourceCompile"
+    if lower.endswith(ASSEMBLY):
+        return "MASM"
     return "None"
 
 
@@ -311,11 +288,12 @@ def vcxproj(project, folder_name):
         if c == NORMAL:
             out.append("    <CharacterSet>NotSet</CharacterSet>")
         out.append("  </PropertyGroup>")
-    out += ['  <Import Project="$(VCTargetsPath)\\Microsoft.Cpp.props" />', '  <ImportGroup Label="ExtensionSettings">',
-            "  </ImportGroup>", '  <PropertyGroup Label="UserMacros" />']
-    if project.kind == "Application":
-        out += ["  <PropertyGroup>", f"    <DXSDK_DIR Condition=\"'$(DXSDK_DIR)'==''\">{escape(DXSDK_DIR_DEFAULT)}</DXSDK_DIR>",
-                "  </PropertyGroup>"]
+    # MASM's build customisation, for a project with .asm files (RenderWare's): Visual Studio 2010's and later's own
+    masm = any(item_kind(path) == "MASM" for path in project.sources)
+    out += ['  <Import Project="$(VCTargetsPath)\\Microsoft.Cpp.props" />', '  <ImportGroup Label="ExtensionSettings">']
+    if masm:
+        out.append('    <Import Project="$(VCTargetsPath)\\BuildCustomizations\\masm.props" />')
+    out += ["  </ImportGroup>", '  <PropertyGroup Label="UserMacros" />']
     for c, p in configurations:
         out.append(f"  <PropertyGroup {condition(c, p)}>")
         if c == MATCHING:
@@ -345,8 +323,6 @@ def vcxproj(project, folder_name):
             ]
             if project.kind == "Application":
                 properties += [("TargetName", "gta_sa"), ("LinkIncremental", "false")]
-                if p == "x64":
-                    properties.append(("LibraryPath", VS2010_X64_LIBRARY_PATH))
         if project.kind == "Application":
             properties += [("LocalDebuggerWorkingDirectory", from_project(GAME)),
                            ("DebuggerFlavor", "WindowsLocalDebugger")]
@@ -383,9 +359,8 @@ def vcxproj(project, folder_name):
                     ("AdditionalLibraryDirectories",
                      ";".join(from_project(path) for path in folders) + ";%(AdditionalLibraryDirectories)"),
                     ("DelayLoadDLLs", ";".join(delay_loaded(p)) + ";%(DelayLoadDLLs)")]
-            if p == "Win32":
-                # DirectX 9.0b's, EAX's and QuickTime's libraries have no safe exception handler tables
-                link.append(("ImageHasSafeExceptionHandlers", "false"))
+            # DirectX 9.0b's, EAX's and QuickTime's libraries have no safe exception handler tables
+            link.append(("ImageHasSafeExceptionHandlers", "false"))
             out += ["    <Link>"] + [f"      <{key}>{escape(value)}</{key}>" for key, value in link] + ["    </Link>",
                     "    <ResourceCompile>",
                     # the device selection dialog of the non-matching builds (#4686)
@@ -395,7 +370,7 @@ def vcxproj(project, folder_name):
     by_kind = collections.OrderedDict()
     for path in project.sources + project.headers:
         by_kind.setdefault(item_kind(path), []).append(path)
-    for kind in ("ClCompile", "ResourceCompile", "ClInclude", "None"):
+    for kind in ("ClCompile", "ResourceCompile", "MASM", "ClInclude", "None"):
         if kind not in by_kind:
             continue
         out.append("  <ItemGroup>")
@@ -428,7 +403,10 @@ def vcxproj(project, folder_name):
         # Matching's Build, Rebuild and Clean: the original's tools run by MSBuild itself (TARGETS, #4821), after the C++
         # targets so that they replace the Makefile project's; one file for vs2010's and vs2025's, as MSBuild 4.0 runs it
         out.append(f'  <Import Project="..\\{TARGETS}" Condition="\'$(Configuration)\'==\'{MATCHING}\'" />')
-    out += ['  <ImportGroup Label="ExtensionTargets">', "  </ImportGroup>", "</Project>", ""]
+    out.append('  <ImportGroup Label="ExtensionTargets">')
+    if masm:
+        out.append('    <Import Project="$(VCTargetsPath)\\BuildCustomizations\\masm.targets" />')
+    out += ["  </ImportGroup>", "</Project>", ""]
     # MSBuild always has its reserved property, where $(ProjectDir) is one of the C++ targets'
     return "\r\n".join(out).replace(PROJECT_DIR, MSBUILD_PROJECT_DIR), project_guid
 
@@ -450,7 +428,7 @@ def filters(project, folder_name):
     by_kind = collections.OrderedDict()
     for path in paths:
         by_kind.setdefault(item_kind(path), []).append(path)
-    for kind in ("ClCompile", "ResourceCompile", "ClInclude", "None"):
+    for kind in ("ClCompile", "ResourceCompile", "MASM", "ClInclude", "None"):
         if kind in by_kind:
             out.append("  <ItemGroup>")
             for path in by_kind[kind]:
@@ -504,10 +482,6 @@ VS2005_CONFIGURATIONS = [(c, p) for c, p in CONFIGURATIONS if p in VS2005_PLATFO
 # VS2005's own headers: with /X (IgnoreStandardIncludePath) the folders are all named, so that NORMAL_AFTER's come after
 # them as an IncludePath puts them in the .vcxproj projects
 VS2005_SYSTEM_INCLUDES = [r"$(VCInstallDir)include", r"$(VCInstallDir)PlatformSDK\include"]
-# what VC8 hasn't got of the C99 headers the sources include (<stdint.h>), after VC8's own (#4839)
-VS2005_PORT_INCLUDES = [r"port\windows\vc8"]
-# and of the language (C++11's static_assert), forced in ahead of the game's own forced include
-VS2005_PORT_FORCED = [r"port\windows\vc8\vc8.h"]
 # VC8's own spellings of NORMAL_DEFINES' _CRT_SECURE_NO_WARNINGS and _CRT_NONSTDC_NO_WARNINGS, which only VS2005 SP1's
 # headers and later read: without them VC8 warns C4996 at every strcpy, sprintf and stricmp
 VS2005_DEFINES = ["_CRT_SECURE_NO_DEPRECATE", "_CRT_NONSTDC_NO_DEPRECATE"]
@@ -525,7 +499,11 @@ def vcproj(project, folder_name="vs2005"):
            f'\tRootNamespace="{project.name}"', f'\tKeyword="{keyword}"', "\t>", "\t<Platforms>"]
     for p in VS2005_PLATFORMS:
         out += ["\t\t<Platform", f'\t\t\tName="{p}"', "\t\t/>"]
-    out += ["\t</Platforms>", "\t<ToolFiles>", "\t</ToolFiles>", "\t<Configurations>"]
+    # MASM's custom build rule, for a project with .asm files (RenderWare's): VS2005's own, VCProjectDefaults' masm.rules
+    out += ["\t</Platforms>", "\t<ToolFiles>"]
+    if any(item_kind(path) == "MASM" for path in project.sources):
+        out += ["\t\t<DefaultToolFile", '\t\t\tFileName="masm.rules"', "\t\t/>"]
+    out += ["\t</ToolFiles>", "\t<Configurations>"]
 
     def tool(name, settings, depth=3):
         tabs = "\t" * depth
@@ -555,7 +533,7 @@ def vcproj(project, folder_name="vs2005"):
                       ("IntermediateDirectory", output + project.name),
                       ("ConfigurationType", VS2005_KINDS[project.kind]), ("CharacterSet", "0")]
             includes = ([from_project(path) for path in project.includes] + VS2005_SYSTEM_INCLUDES
-                        + [from_project(path) for path in VS2005_PORT_INCLUDES + NORMAL_AFTER])
+                        + [from_project(path) for path in NORMAL_AFTER])
             compiler = [
                 ("Optimization", "2"),
                 ("AdditionalIncludeDirectories", ";".join(includes)),
@@ -572,8 +550,7 @@ def vcproj(project, folder_name="vs2005"):
             if project.settings.get("CompileAs"):
                 compiler.append(("CompileAs", "2"))
             if project.settings.get("ForcedIncludeFiles"):
-                forced = VS2005_PORT_FORCED + [project.settings["ForcedIncludeFiles"]]
-                compiler.append(("ForcedIncludeFiles", ";".join(from_project(path) for path in forced)))
+                compiler.append(("ForcedIncludeFiles", from_project(project.settings["ForcedIncludeFiles"])))
             tools = tool("VCCLCompilerTool", compiler)
             if project.kind == "Application":
                 # the solution's libraries by name from $(OutDir), where they're built: VCBuild 8 doesn't link a
@@ -674,8 +651,7 @@ VS2002_OUTPUTS = {MATCHING: r"build\ide\vs2002\Matching"}
 # event. No Python: no link7.py, ide.py, build.py or securom.py. The link isn't
 # a VCLinkerTool: VS.NET 2002 gives LINK its options in a response file of its own, LINK 7.0 reads no response file
 # named in another (LNK1181), and the paths of link/gta_sa.rsp are from build\link7, not the project's folder. VS.NET
-# 2002 has no Normal: its cl 13 can't compile the ports' forms (no <intrin.h>), and without them RenderWare's three .asm
-# files want ML as a custom build step
+# 2002 has no Normal
 VS2002_CONFIGURATIONS = [MATCHING]
 # its projects, in the solution's order: gtasa (the link) depends on the others, securom on capstone
 VS2002_PROJECTS = ("gtasa", "game", "libjpeg", "renderware", "postlink", "capstone", "securom")

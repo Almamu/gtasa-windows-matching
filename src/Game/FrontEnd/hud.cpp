@@ -506,9 +506,9 @@ void CHud::PrintBreathForPlayer(Int32 player, Int32 x, Int32 y)
 }
 
 // PC-only stubs with no name or use in any source (was FAKEMATCH sa_modern#2917; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_344 and nullsub_345 are written as free functions with their placeholder names: nothing in the exe refers to
+// EmptyHudFunction1 and EmptyHudFunction2 are written as free functions with invented names: nothing in the exe refers to
 // either, so their class, names and parameters are unknown, and only their addresses put them here.
-void nullsub_344()
+void EmptyHudFunction1() // real name unknown: an empty function nothing calls (was nullsub_344)
 {
 }
 
@@ -739,7 +739,7 @@ void CHud::DrawRadar()
         return;
 
     // the menu's radar mode
-    if (FrontEndMenuManager.m_field24 == RADAR_MODE_OFF)
+    if (FrontEndMenuManager.m_PrefsRadarMode == RADAR_MODE_OFF)
         return;
 
     // flashing
@@ -751,7 +751,7 @@ void CHud::DrawRadar()
 
     CRadar::DrawMap();
 
-    if (FrontEndMenuManager.m_field24 != RADAR_MODE_BLIPS_ONLY)
+    if (FrontEndMenuManager.m_PrefsRadarMode != RADAR_MODE_BLIPS_ONLY)
     {
         // a square round the radar, turned with the plane's roll (not the Vortex, 539)
         if (FindPlayerVehicle() && FindPlayerVehicle()->GetVehicleType() == VEHICLE_TYPE_PLANE &&
@@ -843,7 +843,7 @@ void CHud::DrawRadar()
     CRadar::DrawBlips();
 }
 
-void nullsub_345()
+void EmptyHudFunction2() // real name unknown: an empty function nothing calls (was nullsub_345)
 {
 }
 
@@ -1707,7 +1707,7 @@ void CHud::DrawBustedWastedMessage()
 
 void CHud::Draw()
 {
-    if (CReplay::Mode == REPLAY_MODE_PLAYBACK || CWeapon::ms_bTakePhoto || FrontEndMenuManager.m_field33 ||
+    if (CReplay::Mode == REPLAY_MODE_PLAYBACK || CWeapon::ms_bTakePhoto || FrontEndMenuManager.m_bWantsToOpenMenu ||
         gbCineyCamProcessedOnFrame == CTimer::m_FrameCounter)
         return;
 
@@ -1989,7 +1989,7 @@ void CHud::DrawAfterFade()
 
     if ((!FindPlayerVehicle() || (FindPlayerVehicle()->GetVehicleType() != VEHICLE_TYPE_PLANE &&
                                            FindPlayerVehicle()->GetVehicleType() != VEHICLE_TYPE_HELI)) &&
-        !CCutsceneMgr::IsCutsceneProcessing() && !FrontEndMenuManager.m_field5c && !TheCamera.m_WideScreenOn &&
+        !CCutsceneMgr::IsCutsceneProcessing() && !FrontEndMenuManager.m_bMenuActive && !TheCamera.m_WideScreenOn &&
         !bScriptDontDisplayAreaName)
         DrawAreaName();
 

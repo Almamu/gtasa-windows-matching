@@ -31,8 +31,9 @@
 #include "../win/osw.h"
 
 // nothing in the original refers to b70178-b7017b, ahead of the header constants: a placeholder for what's there
-// real name unknown: nothing refers to it: a placeholder for what the original has there (was unk_b70178)
-int32 nUnusedB70178;
+// real name unknown: nothing refers to it, and Android has nothing there; named from its unit,
+// as MainUnusedBss is (was unk_b70178, then nUnusedB70178)
+int32 ControllerConfigUnusedBss;
 CControllerConfigManager ControlsManager;
 
 // The numbers left bare in this file (gtasa-windows-matching#32) are Android's literals too, or PC's own as Frontend_PC.cpp has them:
@@ -173,7 +174,7 @@ void CControllerConfigManager::ReinitControls()
     {
         DIDEVCAPS devCaps;
         devCaps.dwSize = sizeof(DIDEVCAPS);
-        ((IDirectInputDevice8 *)PSGLOBAL(m_field20))->GetCapabilities(&devCaps);
+        ((IDirectInputDevice8 *)PSGLOBAL(pJoy1Device))->GetCapabilities(&devCaps);
         ControlsManager.InitDefaultControlConfigJoyPad(devCaps.dwButtons);
     }
 }
@@ -1326,7 +1327,7 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonUp(RwInt32 ButtonPr
 
         if (pPad0)
         {
-            if (!FrontEndMenuManager.IsField5cSet())
+            if (!FrontEndMenuManager.IsMenuActive())
                 AffectControllerStateOn_ButtonUp_All_Player_States(ButtonPress, ControllerType, *ControllerToUpdate);
         }
     }
@@ -1359,7 +1360,7 @@ void CControllerConfigManager::AffectPadFromKeyBoard()
 
     if (!CPad::GetMapPadOneToPadTwo())
     {
-        if (!FrontEndMenuManager.IsField5cSet())
+        if (!FrontEndMenuManager.IsMenuActive())
             ProcessKeyDown = true;
     }
 
@@ -1388,7 +1389,7 @@ void CControllerConfigManager::AffectPadFromMouse()
 
     if (!CPad::GetMapPadOneToPadTwo())
     {
-        if (!FrontEndMenuManager.IsField5cSet())
+        if (!FrontEndMenuManager.IsMenuActive())
             ProcessMouseDown = true;
     }
 

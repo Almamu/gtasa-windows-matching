@@ -7,12 +7,10 @@
 // of the game's headers. windows.h comes in ahead of <initguid.h>, or its own headers' GUIDs would be made too, and its
 // MoveMemory macro would rename CMemoryMgr's (controllerconfig.h's #undef). dxguid.lib has the same GUIDs, which LINK
 // would pull and put among the libraries' data
-#ifndef PLATFORM_LINUX // the Linux port defines no DirectX GUIDs (docs/linux-port.md)
 #include <windows.h>
 #include <initguid.h>
 #include "../../../deps/dx90bsdk/sdk/Include/d3d8.h"
 #undef MoveMemory
-#endif
 #include <rwcore.h>
 #include <rpworld.h>
 
@@ -166,12 +164,12 @@ void *__fastcall StencilShadowsReturnThis(void *p)
 }
 
 // PC-only stub with no name or use in any source (was FAKEMATCH sa_modern#2925; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_449 is written as a free function with its placeholder name:
+// EmptyStencilShadowsFunction is written as a free function with an invented name:
 // nothing in the exe refers to it, so its class, name and parameters are unknown, and only its address puts it here.
 // It's defined ahead of AreStencilShadowsEnabled, as cl writes a function where its body is parsed: the original has
 // that inline's copy (70f9b0) after it (definition order fitted to the original's layout, untagged: maintainer's ruling
 // 2026-11-28 12:43Z, sa_modern#3750; sa_modern#3751 wp5)
-void nullsub_449()
+void EmptyStencilShadowsFunction() // real name unknown: an empty function nothing calls (was nullsub_449)
 {
 }
 
@@ -185,13 +183,10 @@ inline bool AreStencilShadowsEnabled()
         bEnabled = true;
     return bEnabled;
 }
-#if defined(__clang__)
-// the other units' calls (Shadows.cpp, specialfx.cpp) take cl's out-of-line copy of the inline (70f9b0); clang and gcc
-// emit one only where a use isn't inlined, so the port (and modern.py's clang link at -O2, sa_modern#4714) takes its address
-static bool (*const portAreStencilShadowsEnabled)() __attribute__((used)) = AreStencilShadowsEnabled;
-#endif
 
-bool InitUnknownRenderingSubsystem()
+// real name unknown: named from what it does (PC only): clears the stencil and puts every stencil shadow object on
+// the free list, ShutdownStencilShadows' counterpart (was InitUnknownRenderingSubsystem)
+bool InitStencilShadows()
 {
     RwD3D9SetStencilClear(0);
     pFreeStencilShadowObjects = aStencilShadowObjects;

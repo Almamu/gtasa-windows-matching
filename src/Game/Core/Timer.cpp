@@ -9,7 +9,7 @@
 #include "../skeleton/skeleton.h"
 
 // The numbers left bare in this file (gtasa-windows-matching#32) are the milliseconds a second (the performance counter's ticks a
-// millisecond, the frame rate, GTA_FIXES' elapsed milliseconds), as Android has them
+// millisecond, the frame rate), as Android has them
 
 struct TimerDefinition
 {

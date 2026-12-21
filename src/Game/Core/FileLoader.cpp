@@ -468,8 +468,7 @@ static uint32 GetNumOfShadTriangleVerts(const CCollisionData &cCol)
     return nCompressedEntries;
 }
 
-// a pointer in a col file's model structure (CColModelFile): PC's 32-bit offset from the record's start. The ports
-// (sa_modern#4421) read it as the 32-bit value it is, as Android's arm64 build does
+// a pointer in a col file's model structure (CColModelFile): PC's 32-bit offset from the record's start
 #define COLFILE_PTR(T) T *
 
 void CFileLoader::LoadCollisionModelVer4(uint8 *pData, uint32 size, CColModel &colModel, const char *pColModelName)

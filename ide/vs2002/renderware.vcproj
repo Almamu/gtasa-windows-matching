@@ -73,9 +73,6 @@
 					</FileConfiguration>
 				</File>
 				<File
-					RelativePath="..\..\src\RenderWare\driver\common\portcpu.h">
-				</File>
-				<File
 					RelativePath="..\..\src\RenderWare\driver\common\ssematml.c">
 					<FileConfiguration
 						Name="Matching|Win32">

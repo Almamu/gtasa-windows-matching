@@ -201,8 +201,8 @@ void CGame::FinalShutdown()
 
 void CGame::InitAfterLostFocus()
 {
-    if (!FrontEndMenuManager.m_MainMenu && !FrontEndMenuManager.m_field5c)
-        FrontEndMenuManager.m_field33 = true;
+    if (!FrontEndMenuManager.m_MainMenu && !FrontEndMenuManager.m_bMenuActive)
+        FrontEndMenuManager.m_bWantsToOpenMenu = true;
 }
 
 bool CGame::Initialise(const char *pDatFile)
@@ -218,7 +218,7 @@ bool CGame::Initialise(const char *pDatFile)
 
     Init2(pDatFile);
 
-    InitUnknownRenderingSubsystem();
+    InitStencilShadows();
 
     LoadingScreen("Loading the Game", "Start script", NULL);
 

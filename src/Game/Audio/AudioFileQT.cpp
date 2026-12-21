@@ -11,8 +11,8 @@
 
 // The numbers left bare in this file (gtasa-windows-matching#32), PC's own (Android has no QuickTime decoder): the sound converter's output
 // format (16-bit samples at 44100 Hz, as a 16.16 fixed point rate, and 44.1 samples a millisecond), the 64 KB source
-// buffer (0x10000), FSSpec's 256-byte Pascal string name (the SDK's Str255), and the padding up to the sound track
-// description's fields by their offsets
+// buffer (0x10000), FSSpec's 256-byte Pascal string name (the SDK's Str255), and CmpSoundHeader's extended80 and
+// sampleArea sizes
 
 // the rest of QuickTime 6's, as far as the decoder goes: QTML's functions are C ones
 enum
@@ -115,82 +115,34 @@ extern "C" OSErr SoundConverterFillBuffer(SoundConverter sc, SoundConverterFillB
                                           unsigned long outputBufferByteSize, unsigned long *bytesWritten,
                                           unsigned long *framesWritten, unsigned long *outputFlags);
 
-// what the sound track's description gives, where the decoder reads it
+// what the sound track's description gives, where the decoder reads it: the layout and member names are Sound.h's
+// CmpSoundHeader (deps/qt6sdk's CIncludes), mac68k-aligned as QTML's headers have it (pack 2), with the decoder's
+// types for the members it reads (was _pad0, _padC, _pad2C, _pad3A and _pad40)
+#pragma pack(push, 2)
 struct tQTSoundInfo
 {
-    long _pad0;
+    Ptr samplePtr;  // 0x00
     long numChannels;  // 0x04
     UnsignedFixed sampleRate;  // 0x08
-    unsigned char _padC[0x28 - 0xc];
+    unsigned long loopStart;  // 0x0c
+    unsigned long loopEnd;  // 0x10
+    unsigned char encode;  // 0x14
+    unsigned char baseFrequency;  // 0x15
+    unsigned long numFrames;  // 0x16
+    unsigned char AIFFSampleRate[10];  // 0x1a: MacTypes.h's extended80
+    Ptr markerChunk;  // 0x24
     OSType format;  // 0x28
-    unsigned char _pad2C[0x38 - 0x2c];
+    unsigned long futureUse2;  // 0x2c
+    void *stateVars;  // 0x30: Sound.h's StateBlockPtr
+    void *leftOverSamples;  // 0x34: Sound.h's LeftOverBlockPtr
     short compressionID;  // 0x38
-    unsigned char _pad3A[0x3e - 0x3a];
+    unsigned short packetSize;  // 0x3a
+    unsigned short snthID;  // 0x3c
     short sampleSize;  // 0x3e
-    long _pad40;
+    unsigned char sampleArea[1];  // 0x40
 };
+#pragma pack(pop)
 
-#if defined(GTASA_PORT_NO_QUICKTIME)
-// A build without QuickTime for Windows to link (the IDE projects' Normal|x64: QuickTime has no 64-bit build, sa_modern#4835),
-// as on a PC without QuickTime: loadQuickTime is false, so InitializeUtrax leaves the QuickTime decoder unavailable,
-// .mp3 goes to Windows Media and CreateDecoder makes no CAudioFileQT (.aac, .m4a and .mov aren't played). The class is
-// here for the CreateDecoder that names it, with what PC's members return when Initialise has failed
-CAudioFileQT::CAudioFileQT(char *pPath, int TrackID) : CAEStreamingDecoder(NULL)
-{
-    m_pPath = pPath;
-    m_bInitialised = false;
-    m_nTrackID = TrackID;
-}
-
-int CAudioFileQT::GetStreamID()
-{
-    return m_nTrackID;
-}
-
-CAudioFileQT::~CAudioFileQT()
-{
-    if (m_pPath)
-        delete m_pPath;
-}
-
-bool loadQuickTime()
-{
-    return false;
-}
-
-void unloadQuickTime()
-{
-}
-
-bool CAudioFileQT::Initialise()
-{
-    return false;
-}
-
-long CAudioFileQT::FillBuffer(void *, unsigned long)
-{
-    return -1;
-}
-
-long CAudioFileQT::GetSampleRate()
-{
-    return -1;
-}
-
-void CAudioFileQT::SetCursor(unsigned long)
-{
-}
-
-long CAudioFileQT::GetStreamLengthMs()
-{
-    return -1;
-}
-
-long CAudioFileQT::GetStreamPlayTimeMs()
-{
-    return -1;
-}
-#else
 bool g_quickTimeLoaded;
 
 CAudioFileQT::CAudioFileQT(char *pPath, int TrackID) : CAEStreamingDecoder(NULL)
@@ -506,4 +458,3 @@ Boolean FillBufferDataProc(SoundComponentData **outData, void *inRefCon)
     *outData = &pFillData->compData.desc;
     return pFillData->isThereMoreSource;
 }
-#endif

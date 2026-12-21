@@ -48,24 +48,11 @@ class CVehicle;
 #define NUM_PEDINTELLIGENCES NUM_PEDS  // real name unknown: one per ped
 #define NUM_PEDATTRACTORS 64  // real name unknown
 
-// The slots sized by hand, in bytes: each is its pool's largest class's size (Pools.cpp checks them under GTA_PORT).
+// The slots sized by hand, in bytes: each is its pool's largest class's size.
 // Real names unknown: libGTASA's DWARF has only the char arrays
-#if !defined(__aarch64__) && !defined(_WIN64) && !defined(__LP64__)
 #define TASK_POOL_SLOT_SIZE 128  // real name unknown
 #define EVENT_POOL_SLOT_SIZE 68  // real name unknown
-#else
-#define TASK_POOL_SLOT_SIZE 168  // real name unknown
-#define EVENT_POOL_SLOT_SIZE 88  // real name unknown
-#endif
-#if !defined(_WIN64) && !defined(__LP64__)
 #define PEDATTRACTOR_POOL_SLOT_SIZE 196  // real name unknown
-#else
-// the 64-bit port's (sa_modern#4421): CPedScriptedAttractor and CPedTriggerScriptAttractor, the largest, are 256 bytes on x86-64
-// (Android has 236 on both its builds, for its own CPedAttractor)
-#define PEDATTRACTOR_POOL_SLOT_SIZE 256  // real name unknown
-#endif
-// the 64-bit port's vehicle slot (sa_modern#4421): CPlane's size on x86-64
-#define VEHICLE_POOL_SLOT_SIZE_64 3136  // real name unknown
 
 typedef class CPool<CPtrNodeSingleLink, CPtrNodeSingleLink> CPtrNodeSingleLinkPool;
 
@@ -75,17 +62,9 @@ typedef class CPool<CEntryInfoNode, CEntryInfoNode> CEntryInfoNodePool;
 
 typedef class CPool<CPed, CCopPed> CPedPool;
 
-// Each pool's second argument is its largest class, which the arm64 build's 8-byte pointers change. The original has
-// these typedefs on the same lines in both builds (57, 91 and 92), so it chose them elsewhere, by a macro or an
-// earlier conditional; which one, and the macro it tested, is unconfirmed (here __aarch64__). The 64-bit port's
-// (sa_modern#4421) take arm64's sizes, which x86-64's largest classes fit as well (Pools.cpp checks it under GTA_PORT), but the
-// vehicle pool's slot is sized by hand: CPlane as its argument would need CPlane.h in every unit that reads the pool,
-// where PC's units include Heli.h. CPlane is 3,136 bytes on x86-64
-#if !defined(__aarch64__) && !defined(_WIN64) && !defined(__LP64__)
+// Each pool's second argument is its largest class (Android's arm64 build, whose 8-byte pointers change which, has these
+// typedefs on the same lines, 57, 91 and 92)
 typedef class CPool<CVehicle, CHeli> CVehiclePool;
-#else
-typedef class CPool<CVehicle, CPlane> CVehiclePool;
-#endif
 
 typedef class CPool<CBuilding, CBuilding> CBuildingPool;
 

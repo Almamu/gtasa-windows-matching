@@ -5,18 +5,16 @@ its own code and data are, for a modding framework, a debugger or a disassembler
 
 usage: linksymbols.py <exe> [--map <map>] [--no-demangle] [-o <file>]
 
-The output is <exe without .exe>.symbols.txt (build/gta_sa.symbols.txt, build/linux/gta_sa.symbols.txt...), in
+The output is <exe without .exe>.symbols.txt (build/gta_sa.symbols.txt...), in
 tools/export-symbols.py's plain format: one line a symbol, sorted by address, `address name`, then, after a tab, the
-readable form where the name is decorated (llvm-undname for cl's and clang's MSVC names, llvm-cxxfilt for Itanium
-ones; left out with a note when neither is on the PATH or in the devenv, or with --no-demangle). Its first line is a
+readable form where the name is decorated (llvm-undname for cl's MSVC names, llvm-cxxfilt for Itanium ones; left out with a note when neither is on the PATH or in the devenv, or with --no-demangle). Its first line is a
 comment that says which build it is:
 
     # gta_sa.exe i386 PE, base 0x400000, fixed, sha256 23343eaa...
 
 `fixed` means the image is always loaded at that base (no relocations: the matching exes, LINK's non-matching link); a
-`relocatable` one (the clang exe, /DYNAMICBASE) or a `PIE` one (the Linux port, its base 0) is listed at the base its
-link placed it at, so at run time each address moves by (actual base - that base): a mod adds the module's real base
-(GetModuleHandle(NULL), dl_iterate_phdr / getauxval(AT_PHDR)) to (address - base).
+`relocatable` one is listed at the base its link placed it at, so at run time each address moves by (actual base - that
+base): a mod adds the module's real base (GetModuleHandle(NULL)) to (address - base).
 
 Where the addresses come from, the exe's kind deciding:
 
@@ -26,17 +24,14 @@ Where the addresses come from, the exe's kind deciding:
   export-symbols.py's names first (src/'s functions and data sections as the link placed them, tools/placed.py, then
   tools/libraries/'s and tools/report/functions.csv's), checked against the map as export-symbols.py checks them, then the
   map's other public names but LINK's own (#4869, #4873, #4886);
-- **a PE exe with an MSVC-style map**, LINK 7.0's (link7.py --nonmatching, build/link7/gta_sa_nonmatching.map) or
-  lld-link's (modern.py --link, build/modern*/gta_sa.map): its public and static symbols, Rva+Base;
-- **an ELF executable** (the Linux port's, i386 or x86-64): its own symbol table, every FUNC and OBJECT symbol
-  defined in a section. No map needed.
+- **a PE exe with an MSVC-style map**, LINK 7.0's (link7.py --nonmatching, build/link7/gta_sa_nonmatching.map): its
+  public and static symbols, Rva+Base.
 
 The map given is the exe's own: --map defaults to <exe without .exe>.map, and build/link7/gta_sa.map for build/'s two.
 
-Names are the linker's, as export-symbols.py writes them: cl's and clang's decorated C++ names as they are, a C name
+Names are the linker's, as export-symbols.py writes them: cl's decorated C++ names as they are, a C name
 without the underscore its COFF symbol has (`_RwEngineInit` is `RwEngineInit`, `_Foo@8` is `Foo@8`), the asm's
-Itanium names with their leading underscore (`_ZN6CGangs14SetGangWeaponsEsiii`), and the Linux port's Itanium and C
-names as its ELF has them. Left out, as export-symbols.py leaves them out: IDA's placeholders (`sub_`, `unk_`...),
+Itanium names with their leading underscore (`_ZN6CGangs14SetGangWeaponsEsiii`). Left out, as export-symbols.py leaves them out: IDA's placeholders (`sub_`, `unk_`...),
 names with a `$`, cl's string and float constants (`??_C@`, `__real@`), and the linker's own: the import tables
 (`__imp_`, `_IMPORT_DESCRIPTOR_`, `_NULL_THUNK_DATA`) and absolute or linker-defined symbols.
 
@@ -64,7 +59,7 @@ LINKER = re.compile(r"^(_?_imp_|_?__IMPORT_DESCRIPTOR_|_?__NULL_IMPORT_DESCRIPTO
 # what LINK writes for /DELAYLOAD besides the import tables LINKER has: its helper's tail merges, the DLLs' names, the
 # descriptors' end and the delay-load tables' ends (\177 as LINK's map spells the byte)
 LINK_OWN = re.compile(r"^(__tailMerge_|__sz_|__NULL_DELAY_IMPORT_DESCRIPTOR$|\\177)|_NULL_THUNK_DATA_DL[ABN]$")
-# LINK's and lld-link's: section:offset, name, Rva+Base, flags, object
+# LINK's: section:offset, name, Rva+Base, flags, object
 MSVC_LINE = re.compile(r"^ ([0-9a-f]{4}):([0-9a-f]{8})\s+(\S+)\s+([0-9a-f]{8,16})(?: f)?(?: i)?\s+(\S.*)$")
 
 
@@ -139,7 +134,7 @@ def matching_map_symbols(path):
 
 
 def msvc_map_symbols(path):
-    """{address: [names]} from LINK's or lld-link's map: its publics and statics, at Rva+Base."""
+    """{address: [names]} from LINK's map: its publics and statics, at Rva+Base."""
     found = {}
     with open(path, errors="replace") as f:
         for line in f:
@@ -152,54 +147,6 @@ def msvc_map_symbols(path):
     return found
 
 
-def elf_symbols(data):
-    """(arch, base, is PIE, {address: [names]}) from an ELF executable's own symbol table."""
-    bits = {1: 32, 2: 64}.get(data[4])
-    if data[:4] != b"\x7fELF" or not bits or data[5] != 1:
-        raise Failure("not a little-endian ELF file")
-    wide = bits == 64
-    header = "<HHIQQQIHHHHHH" if wide else "<HHIIIIIHHHHHH"
-    (kind, machine, _, _, phoff, shoff, _, _, phentsize, phnum, shentsize, shnum, _) = \
-        struct.unpack_from(header, data, 16)
-    arch = {3: "i386", 62: "x86-64", 183: "arm64"}.get(machine, f"machine {machine}")
-    loads = []
-    for i in range(phnum):
-        at = phoff + i * phentsize
-        if wide:
-            p_type, _, _, vaddr = struct.unpack_from("<IIQQ", data, at)
-        else:
-            p_type, _, vaddr = struct.unpack_from("<III", data, at)
-        if p_type == 1:
-            loads.append(vaddr)
-    base = min(loads) if loads else 0
-    sections = []
-    for i in range(shnum):
-        at = shoff + i * shentsize
-        if wide:
-            _, sh_type, _, _, offset, size, link, _, _, entsize = struct.unpack_from("<IIQQQQIIQQ", data, at)
-        else:
-            _, sh_type, _, _, offset, size, link, _, _, entsize = struct.unpack_from("<IIIIIIIIII", data, at)
-        sections.append((sh_type, offset, size, link, entsize))
-    found = {}
-    tables = [s for s in sections if s[0] == 2]
-    if not tables:
-        raise Failure("the ELF has no symbol table (stripped?)")
-    for _, offset, size, link, entsize in tables:
-        strings = sections[link][1]
-        for at in range(offset + entsize, offset + size, entsize):
-            if wide:
-                name, info, _, shndx, value, _ = struct.unpack_from("<IBBHQQ", data, at)
-            else:
-                name, value, _, info, _, shndx = struct.unpack_from("<IIIBBH", data, at)
-            # a FUNC, OBJECT or IFUNC defined in a section of its own (not undefined, absolute or common)
-            if info & 0xf not in (1, 2, 10) or shndx == 0 or shndx >= 0xff00:
-                continue
-            end = data.index(b"\0", strings + name)
-            symbol = data[strings + name:end].decode("latin-1")
-            if wanted(symbol):
-                add(found, value, symbol)
-    return arch, base, kind == 3, found
-
 
 def write(exe, map_path=None, output=None, demangle=True, quiet=False):
     """Writes exe's symbols file; returns its path. Raises Failure with the reason when it can't."""
@@ -210,25 +157,21 @@ def write(exe, map_path=None, output=None, demangle=True, quiet=False):
     digest = hashlib.sha256(data).hexdigest()
     stem = exe[:-4] if exe.lower().endswith(".exe") else exe
     output = output or stem + ".symbols.txt"
-    if data[:4] == b"\x7fELF":
-        arch, base, pie, found = elf_symbols(data)
-        kind, placement = "ELF", "PIE" if pie else "fixed"
+    arch, base, moves = pe_identity(data)
+    kind, placement = "PE", "relocatable" if moves else "fixed"
+    if not map_path:
+        own = stem + ".map"
+        map_path = own if os.path.exists(own) else MATCHING_MAP
+    if not os.path.exists(map_path):
+        raise Failure(f"no {map_path}, the link's map, to read the symbols from")
+    with open(map_path, errors="replace") as f:
+        head = f.read(4096)
+    if "Preferred load address" not in head:
+        raise Failure(f"{map_path} isn't a map of LINK's")
+    if os.path.abspath(map_path) == MATCHING_MAP:
+        found = matching_map_symbols(map_path)
     else:
-        arch, base, moves = pe_identity(data)
-        kind, placement = "PE", "relocatable" if moves else "fixed"
-        if not map_path:
-            own = stem + ".map"
-            map_path = own if os.path.exists(own) else MATCHING_MAP
-        if not os.path.exists(map_path):
-            raise Failure(f"no {map_path}, the link's map, to read the symbols from")
-        with open(map_path, errors="replace") as f:
-            head = f.read(4096)
-        if "Preferred load address" not in head:
-            raise Failure(f"{map_path} isn't a map of LINK's or lld-link's")
-        if os.path.abspath(map_path) == MATCHING_MAP:
-            found = matching_map_symbols(map_path)
-        else:
-            found = msvc_map_symbols(map_path)
+        found = msvc_map_symbols(map_path)
     if not found:
         raise Failure(f"no symbols found for {exe}")
     readable = {}

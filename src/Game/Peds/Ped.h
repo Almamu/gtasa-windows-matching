@@ -106,9 +106,9 @@ enum ePedState
 // a ped's weapon slots, WEAPONSLOT_TYPE_UNARMED to WEAPONSLOP_TYPE_DETONATOR (m_WeaponSlots). Real name unknown: the
 // DWARF's eWeaponSlot has no count and Android has the literal
 #define NUM_WEAPON_SLOTS 13  // real name unknown
-// CPed::ProcessControl: a fading ped's alpha steps out by PED_FADE_OUT_STEP and in by PED_FADE_IN_STEP a frame (a 40 ms
-// step with GTA_FIXES), a bleeding ped's drops are drawn within the camera's 50 (squared here), and a drugged ped talks
-// once in this many frames (40 ms steps with GTA_FIXES). PositionPedOutOfCollision leaves this much room between a ped
+// CPed::ProcessControl: a fading ped's alpha steps out by PED_FADE_OUT_STEP and in by PED_FADE_IN_STEP a frame, a
+// bleeding ped's drops are drawn within the camera's 50 (squared here), and a drugged ped talks once in this many
+// frames. PositionPedOutOfCollision leaves this much room between a ped
 // and the car's bounding box, at its sides and ends. Real names unknown: Android has the literals
 #define PED_FADE_OUT_STEP 8  // real name unknown
 #define PED_FADE_IN_STEP 16  // real name unknown
@@ -261,7 +261,10 @@ public:
     unsigned int bJustGotOffTrain : 1;
     unsigned int bDeathPickupsPersist : 1;
     unsigned int bTestForShotInVehicle : 1;
-    unsigned int bUnknown117 : 1;  // PC only: ~CPlayerPed keeps the group when it's set
+    // PC only: Android's CPedFlags ends at bTestForShotInVehicle. real name unknown: named from its use in
+    // CReplay::DealWithNewPedPacket and CPlayerPed's constructor (its bForReplay), which set it for the peds a replay
+    // creates; RestoreStuffFromMem deletes them, ~CPlayerPed keeps the group when it's set (was bUnknown117)
+    unsigned int bCreatedForReplay : 1;
 };
 
 // CantBeKnockedOffBike values: the DWARF's anonymous enum of Ped.h
@@ -565,7 +568,7 @@ public:
                              eWeaponType nWeaponType);
     void DettachPedFromEntity();
     void Undress(char *ModelFilename);
-    void nullsub_367(int32);
+    void EmptyPedFunction(int32);  // real name unknown: an empty member nothing calls (was nullsub_367)
     void Dress();
     void UpdateStatEnteringVehicle();
     void UpdateStatLeavingVehicle();

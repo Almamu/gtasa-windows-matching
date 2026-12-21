@@ -30,7 +30,7 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/comm
 #define CPUIDLEAFEXTFEATURES 0x80000001 /* real name unknown */
 #define CPUIDLEAFBRAND 0x80000002 /* real name unknown */
 
-/* The ports' _rwPortCPUID fills regs with eax, ebx, ecx and edx (portcpu.h) */
+/* cpuid's registers, in the order regs holds them */
 #define CPUIDNUMREGS 4 /* real name unknown */
 #define CPUIDREGEAX 0 /* real name unknown */
 #define CPUIDREGEBX 1 /* real name unknown */
