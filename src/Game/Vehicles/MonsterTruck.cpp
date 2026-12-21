@@ -19,7 +19,7 @@ float fWheelExtensionRate = 0.1f;
 
 // The numbers left bare in this file (gtasa-windows-matching#32) are Android's literals too: the tyres' disks at 0.6f of the wheel's
 // radius, the ride height's 4.0f (Automobile.cpp's form), the 0.35f ground normal a wheel springs off, and the wheel's
-// push on a vehicle under it, a quarter of it sideways; the GTA_FIXES block's 40 is a 25 fps frame in ms. Named since:
+// push on a vehicle under it, a quarter of it sideways. Named since:
 // the transmissions' wheels (DamageMgr.h's eWheels, as Automobile.cpp has them)
 
 CMonsterTruck::CMonsterTruck(int nModelIndex, UInt8 CreatedBy)

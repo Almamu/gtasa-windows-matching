@@ -13,8 +13,7 @@
 #include "../Effects/fxManager.h"
 
 // The numbers left bare in this file (gtasa-windows-matching#32) are Android's literals too: the dirt textures' white (255) and alpha
-// byte (+ 3), and RemapDirt's 16 materials (PC's loop; Android has 64) next to the GTA_FIXES block's 32 (all of
-// m_aDirtMaterials), left as the block has it
+// byte (+ 3), and RemapDirt's 16 materials (PC's loop; Android has 64)
 
 RwTexture *CCarFXRenderer::ms_aDirtTextures[NUM_DIRT_TEXTURES];
 

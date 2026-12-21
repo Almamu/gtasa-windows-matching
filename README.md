@@ -162,31 +162,6 @@ holds and why some objects are reordered: [docs/decompiling.md](docs/decompiling
 `tools/check-relocation.py` proves the game can move, and `tools/playtest.py` plays a build with scripted keys. Check what
 it shows: a byte match can't tell whether moved code still works, and a build can look fine with no faults.
 
-## The scripts: main.scm and script.img
-
-The game's own scripts are compiled back from source too, so that their bugs can be fixed there rather than in the
-game's code (sa_modern#5055). Two submodules hold what it takes, both pinned:
-
-- `scm/sources`: [sa_scm_sources](https://github.com/Almamu/sa_scm_sources), the PC 1.0 scripts as `.sc` source (from
-  Sergeanur's UndefinifiedGrove), with the data folder the compiler reads, so no game install is needed. Its base is
-  the 1.0 source; **each fix is one commit on top of it**, and its readme lists them. `scm/base-commit` names the base.
-- `scm/compiler`: [sa_script_compiler](https://github.com/Almamu/sa_script_compiler), the decompiled `sc.exe`, built
-  from source with its Linux command line.
-
-```sh
-git submodule update --init scm/compiler scm/sources
-python3 tools/build-scm.py            # the fixed scripts: build/scm/main.scm and build/scm/script.img
-python3 tools/build-scm.py --check    # the base against the 1.0 files' sha256 (scm/originals.sha256)
-python3 tools/build-scm.py --originals <game>/data/script   # the base against your own 1.0 files
-```
-
-It needs a C++17 compiler, bash, git and Python 3, on Linux or macOS. **The base compiles to the 1.0 files** except
-for the bytes after the end of fixed-size string arguments (6,539 of `main.scm`'s 3,079,599 bytes, 6,278 of
-`script.img`'s, in its 8-byte text labels and debug strings): Rockstar's 2004 compiler left its stack's contents
-there, and this one writes zeros; the game never reads them. `scm/originals.sha256` has the 1.0 files' sha256 and their
-sha256 with those bytes zeroed, which the base has to give: `verify.yml` checks it on each pull request. To add a fix:
-a commit on sa_scm_sources' `master` (with its readme's list), then move `scm/sources` to it here.
-
 ## Modding: the symbols file
 
 Every build writes a symbols file next to its exe, from that link's own output, so each build (and each later

@@ -3,7 +3,7 @@
 from the checked-in response file link/gta_sa.rsp.
 
 usage: link7.py --matching [--compact]
-       link7.py --nonmatching [--fixes]
+       link7.py --nonmatching
 
 What LINK is given is what the original's linker was given, as far as the tree has it, all in link/gta_sa.rsp, each
 path from build/link7/, where LINK runs:
@@ -457,8 +457,6 @@ def main():
         sys.exit("run tools/build.py first: this links its objects, and it has to match")
     if "--check" in sys.argv:
         sys.exit("--check went with GNU ld's link (#4478)")
-    # --fixes: GTA_FIXES in the non-matching build's compiles (build.py's FIXES)
-    build.fixes_requested(sys.argv)
     if "--compiled" in sys.argv or "--only-link" in sys.argv or "--only-passes" in sys.argv:
         sys.exit("--compiled, --only-link and --only-passes went with VS.NET 2002's old link step: ide/vs2002/ runs LIB "
                  "and LINK on link/'s response files itself (#4821)")

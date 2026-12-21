@@ -82,6 +82,5 @@ Python tools: only the two C programs below, which it builds itself (sa_modern#4
 |---|---|
 | `report.py` | The progress report for decompilati.onl (`--summary`), from `tools/report/functions.csv`: the original's functions, with their sizes and units (config/'s until sa_modern#4886) |
 | `post-report.py` | Sends the report from a maintainer's computer |
-| `build-scm.py` | The game's scripts from source (sa_modern#5055): builds `scm/compiler` (sa_script_compiler's Linux command line) and compiles `scm/sources` (sa_scm_sources) into `build/scm/main.scm` and `script.img`; `--check` holds the base (`scm/base-commit`) to the 1.0 files' sha256 with their string padding zeroed (`scm/originals.sha256`), `--originals` compares it with a 1.0 install's (README's "The scripts", `verify.yml`, `release.yml`) |
 | `foldsymptoms.py` | Folds `docs/symptoms/` into `docs/decompiling.md` |
 | `bare-literals.py` | Counts the bare numeric literals left in `src/` by gtasa-windows-matching#32's categories, per directory or file (`--per-file`, `--list`), for its named constants |

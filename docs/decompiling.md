@@ -101,45 +101,6 @@ Moving code has broken things that a byte comparison can't see, so play a draft 
 pointer moves just like a real one, and CJ once disappeared with no fault at all. `tools/gen-asm.py`, which wrote
 `asm/` once, listed the values it refused to take for pointers in `build/false-pointers.txt` (it went in sa_modern#4886).
 
-## Fixes (GTA_FIXES)
-
-A bug that is PC's own is fixed under `GTA_FIXES`, with the original's
-text in the `#else` (the user's ruling, 2026-12-01). No
-matching build defines `GTA_FIXES`, so the bytes don't change. A non-matching build turns it on: `build.py
---nonmatching --fixes` (and `link7.py --nonmatching --fixes`; `--fixes` without `--nonmatching` is refused); the IDE
-projects' Normal configuration doesn't define it (2026-12-21). `build.py --nonmatching --fixes` (ld or `--link7`) and `link7.py --nonmatching --fixes` compile every file of `src/`
-with `GTA_FIXES`, whether or not its functions all match (sa_modern#4851: before, only the files with a draft had it, so the
-fixes in fully matching files, weather.cpp's and World.cpp's among them, were left out of those exes). `NONMATCHING`
-stays where it is without `--fixes`, in the files with something not matching yet: a matching file's `NONMATCHING`
-code (osw.cpp's selection dialog and its static helpers) has no rows in `config/`, which ld's link places by. Their
-objects go to `build/src-fixes` and `build/src-nonmatching-fixes`, never `build/src`, where LINK and the SecuROM pass
-take the matching build's. In ld's link, a static a fix adds to a function (weather.cpp's `rainFramesDue`) stays the
-object's own, and the function's other statics, which cl then numbers anew (`?CO@` becomes `?CP@`), are placed by
-name. A fix still can't add a function to a fully matching file for ld's link, as it places only the functions
-`config/` has; LINK's link takes it. A fix has to compile with every IDE's compiler (VC8, VC10 and current MSVC).
-
-**Frame-rate fixes work per time step** (user, 2026-12-04). A fix of something PC does once a frame multiplies a
-value already per time step by `CTimer::GetTimeStep()`, as SilentPatch writes its time-step code, so all the game's
-timing reads the same way. The reference is PC's default 25 fps, a frame of 2.0 of time step (a 50th of a second), so
-at 25 fps every fix gives what PC gives:
-
-- an amount PC adds once a frame, `x`, is `x / 2` a time step: a new literal (0.07 a frame: `0.035f * CTimer::GetTimeStep()`),
-  a factor folded into one already there (`m_fMass * 0.0005f * PHYSICAL_GRAVITY * CTimer::GetTimeStep()`), or a named
-  share of 0.5 for a computed amount (`fDriveDeceleration *= CTimer::GetTimeStep() * ROLLING_FRICTION_PER_TIME_STEP`);
-- a factor PC multiplies by once a frame (a damping), `f`, is `CMaths::Pow(sqrt(f), CTimer::GetTimeStep())`, the
-  square root precomputed (0.99 a frame: `TURN_SPEED_DAMP_PER_TIME_STEP 0.9949874f`);
-- a floor or threshold worth one frame is its value a time step times 2.0, as a named constant
-  (`USE_GUN_MOVE_MIN_RAMP 0.14f`: 0.07 a time step), and a formula
-  that needs a frame's time step names its 2.0 (`SWIM_STROKE_TIME_STEP 2.0f`);
-- an action PC does once a frame is done on a frame that starts a new 40 ms of the game clock, the 40 named at the
-  site (`AREA_WEAPON_SHOT_INTERVAL_MS 40`).
-
-Each constant is named in the code's conventions, with a comment giving PC's value a frame at its 25 fps.
-
-The wiki's [Fixes](https://github.com/Almamu/gtasa-pc-matching/wiki/Fixes) page lists each fix with its symptom, cause, pull request and how it was checked. It's the record of the fixes: a pull request adding one adds its entry there, and there's no table of them here, as
-one every fix PR added a row to made every other open fix PR conflict (user, 2026-12-04). The code's comment at each fix
-says what it fixes and why.
-
 ## Hand-written assembly
 
 A few functions were assembly in the original, and no compiler gives them: RenderWare's nine in `_rwcseg`

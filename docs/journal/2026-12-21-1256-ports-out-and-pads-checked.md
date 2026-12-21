@@ -46,5 +46,8 @@ Checked: the matching build (`matches`), `gen-ide.py --check` and `check-build-t
 
 - Build Normal|Win32 in Visual Studio 2022 or 2026, vs2010 and vs2005 (MASM's settings for the three `.asm` files are
   the IDE's defaults).
-- `build.py --nonmatching --fixes` still defines `GTA_FIXES`, whose code is already gone from src/: a fixes leftover,
-  not a port's, left for the user to decide.
+- ~~`build.py --nonmatching --fixes`~~: done the same day, at the user's word that only the matching build matters
+  here. `--fixes` goes from build.py and link7.py, with decompiling.md's Fixes section and third-party.md's SilentPatch
+  section, `thirdparty/silentpatch`, src/'s `GTA_FIXES` comments (the SilentPatch ones keep the bug they describe as
+  "PC's bug"), and `tools/build-scm.py` with README's scripts section (the fixed scripts, whose `scm/` submodules this
+  repository no longer has).

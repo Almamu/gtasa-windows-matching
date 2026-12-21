@@ -16,13 +16,6 @@
 #define TIMER_LEAST_TIME_STEP 0.00001f  // real name unknown
 // The numbers left bare in this header (gtasa-windows-matching#32) are the milliseconds a second, as Android has them
 
-// GTA_FIXES' frame-rate fixes take PC's default frame limiter's 25 fps as their reference (the user's choice,
-// 2026-12-04): a 25 fps frame is 2.0 of time step, so at 25 fps every fix gives what PC gives. A fix of something PC
-// does once a frame multiplies a value per time step by CTimer::GetTimeStep(): an amount x a frame is x / 2 a time
-// step, a factor f a frame (a damping) is Pow(sqrt(f), time step), a floor or threshold worth one frame is twice its
-// value per time step, and an action once a frame is done once every 40 ms of the game clock. Each site names its
-// constant, with PC's value a frame in its comment (docs/decompiling.md's Fixes section)
-
 class CTimer
 {
 public:

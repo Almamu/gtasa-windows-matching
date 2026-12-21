@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the game and compares it against the original.
 
-usage: build.py [--link-only] [--compact] [--nonmatching [--fixes]] [--no-pch]
+usage: build.py [--link-only] [--compact] [--nonmatching] [--no-pch]
        build.py --pdb       the compact exe again with a PDB of types, line numbers and locals (pdb_build), in build/pdb
 
 Every function and datum is cl's code of src/ but HASP4's code and data (asm/text/00401000_MD5Init.asm,
@@ -54,8 +54,7 @@ link is, with the matching build's objects of asm/, so a matching build has to h
 
 --nonmatching links everything in src/, matching or not, with NONMATCHING defined, wherever it ends up, so what moves
 things around has to work: the import tables are LINK's, the header is the linker's own, and there's nothing
-to compare against. --fixes (only with --nonmatching) also defines GTA_FIXES: the fixes of PC's own bugs, which no
-matching build has (docs/decompiling.md, "Fixes (GTA_FIXES)").
+to compare against.
 
 What's compiled, and how, is the canonical projects' (#4817, the user's decision of 2026-12-03: projects as the
 source): ide/vs2025/*.vcxproj, which Visual Studio 2022 and 2026 open, read here by tools/project.py. Their Matching
@@ -634,38 +633,14 @@ def inputs_digest(source, extra=()):
     return digest.digest()
 
 
-# GTA_FIXES: the fixes of PC's own bugs (the user's ruling, 2026-12-01), defined in a non-matching build only, on request:
-# build.py --nonmatching --fixes or link7.py --nonmatching --fixes set it (fixes_requested). Never in a matching build,
-# so never for a draft compiled into one
-FIXES = False
-
-
 # a function's static's scope in its decorated name: ?name@?<scope>??function..., the scope a digit or letters ending
 # in @ (?1??, ?CO@??)
 STATIC_SCOPE = re.compile(r"@\?(?:[0-9]|[A-P]+@)(?=\?\?)")
 
 
 def compile_defines(nonmatching):
-    """What a compile of src/ defines: NONMATCHING for a NONMATCHING compile (a draft's file), and GTA_FIXES in every
-    compile when --fixes asked for it, a file whose functions all match too, as its fixes are part of the build (#4851:
-    they were left out of such files when only NONMATCHING compiles had it). Those files stay without NONMATCHING, as in
-    the build without --fixes: its own code there (osw.cpp's selection dialog, its static helpers) isn't in a link
-    that places only the matching functions."""
-    return (["/DNONMATCHING"] if nonmatching else []) + (["/DGTA_FIXES"] if FIXES else [])
-
-
-def fixes_requested(argv):
-    """Sets FIXES for --fixes, which needs --nonmatching (exits without it), in this module and in the one tools import
-    as build (they're two when build.py is the script)."""
-    global FIXES
-    if "--fixes" not in argv:
-        return False
-    if "--nonmatching" not in argv:
-        sys.exit("--fixes is for the non-matching build only: GTA_FIXES is never defined in a matching one")
-    import build as imported
-
-    FIXES = imported.FIXES = True
-    return True
+    """What a compile of src/ defines: NONMATCHING for a NONMATCHING compile (a draft's file)."""
+    return ["/DNONMATCHING"] if nonmatching else []
 
 
 def compile_key(source, nonmatching=False, extra=()):
@@ -1041,9 +1016,7 @@ def compile_creator(flags, stem, cached, output, cache, pch):
 
 def compile_folder(kind):
     """Where a compile of this kind goes: build/<kind> for build.py's own link, a folder of this process's own for
-    anything else (private_folder). With --fixes, build/<kind>-fixes: its objects of a matching file aren't the
-    matching build's, which LINK and the SecuROM pass take from build/src (#4851)."""
-    kind += "-fixes" if FIXES else ""
+    anything else (private_folder)."""
     return os.path.join(PDB_FOLDER if PDB_BUILD else BUILD, kind) if SHARED else private_folder(kind)
 
 
@@ -1113,9 +1086,8 @@ def keyed_object(source, path, nonmatching=False, extra=()):
     (coff.Object.keyless), from the file compiled again at /Od."""
     obj = coff.Object(path)
     if obj.keyless():
-        # --fixes' in folders of its own (compile_folder), as its objects aren't the matching build's
         kind = "src-od-nonmatching" if nonmatching else "src-od"
-        output = compile_folder(kind) if FIXES else UNOPTIMISED_OBJ if SHARED else private_folder(kind)
+        output = UNOPTIMISED_OBJ if SHARED else private_folder(kind)
         unoptimised = compile_source(source, nonmatching, list(extra) + ["/Od"], output)
         if unoptimised:
             obj.borrow_keys(coff.Object(unoptimised))
@@ -1290,7 +1262,6 @@ def main():
         sys.exit("\n".join(problems + ["the toolchain isn't all there: README.md's \"Getting started\" says where "
                                         "each piece comes from"]))
     nonmatching = "--nonmatching" in sys.argv
-    fixes_requested(sys.argv)
     if "--pdb" in sys.argv:
         if nonmatching or "--no-pch" in sys.argv:
             sys.exit("--pdb is the matching build with debug information: no --nonmatching, no --no-pch")
