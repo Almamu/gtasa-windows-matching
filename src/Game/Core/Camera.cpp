@@ -907,7 +907,7 @@ void CCam::Init()
     AlphaSpeed = 0.0f;
 
     m_fCameraHeightMultiplier = 0.75f;
-    f_max_role_angle = 2.0f * PI / 180.0f;
+    m_fUnusedAngle = 2.0f * PI / 180.0f;
     Distance = 30.0f;
     DistanceSpeed = 0.0f;
     m_pLastCarEntered = NULL;
@@ -928,17 +928,17 @@ void CCam::Init()
     m_fRadiusForDead = 1.5f;
     DirectionWasLooking = LOOKING_FORWARD;
     LookBehindCamWasInFront = false;
-    f_Roll = 0.0f;
-    f_rollSpeed = 0.0f;
+    m_fUnusedZeroed1 = 0.0f;
+    m_fUnusedZeroed2 = 0.0f;
     m_fCloseInPedHeightOffset = 0.0f;
     m_fCloseInPedHeightOffsetSpeed = 0.0f;
     m_fCloseInCarHeightOffset = 0.0f;
     m_fCloseInCarHeightOffsetSpeed = 0.0f;
     m_fPedBetweenCameraHeightOffset = 0.0f;
-    m_fTargetBeta = 0.0f;
-    m_fBufferedTargetBeta = 0.0f;
-    m_fBufferedTargetOrientation = 0.0f;
-    m_fBufferedTargetOrientationSpeed = 0.0f;
+    m_fUnusedZeroed6 = 0.0f;
+    m_fUnusedZeroed3 = 0.0f;
+    m_fUnusedZeroed4 = 0.0f;
+    m_fUnusedZeroed5 = 0.0f;
     m_fDimensionOfHighestNearCar = 0.0f;
 
     Beta_Targeting = 0.0f;
@@ -12844,7 +12844,7 @@ void CCamera::CamControl()
     m_bJustCameOutOfGarage=false;
     m_bTargetJustCameOffTrain=false;
     m_bInATunnelAndABigVehicle=false;
-    m_bJustJumpedOutOf1stPersonBecauseOfTarget = false;
+    m_bLeftFirstPersonByTargeting = false;
     JustGoneIntoObbeCamera=false;
 
     if ((Cams[ActiveCam].CamTargetEntity==NULL)&&(pTargetEntity==NULL))
@@ -13318,7 +13318,7 @@ void CCamera::CamControl()
                 // HID-click and touch-pinch ped zoom here (Android's text); PC cycles m_nPedZoom with the camera-mode
                 // buttons alone (rvn2, 2026-11-21)
                 if((CPad::GetPad(0)->CycleCameraModeUpJustDown() || CPad::GetPad(0)->CycleCameraModeDownJustDown())
-                && !(CReplay::Mode == REPLAY_MODE_PLAYBACK) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously && !m_bFirstPersonBeingUsed
+                && !(CReplay::Mode == REPLAY_MODE_PLAYBACK) && !m_WideScreenOn && !m_bFailedCullZoneTestPreviously && !m_bInFirstPersonOnFoot
                 && (m_bLookingAtPlayer==true || WhoIsInControlOfTheCamera==OBBE_CAM_CONTROL) && !CGameLogic::IsCoopGameGoingOn())
                 {
                     if(CPad::GetPad(0)->CycleCameraModeUpJustDown())
@@ -13343,36 +13343,36 @@ void CCamera::CamControl()
                     {
                     }
 
-                    if(m_bFirstPersonBeingUsed)
+                    if(m_bInFirstPersonOnFoot)
                     {
                         if(CPad::GetPad(0)->GetPedWalkLeftRight() || CPad::GetPad(0)->GetPedWalkUpDown()
                         || CPad::GetPad(0)->GetButtonSquare() || CPad::GetPad(0)->GetButtonTriangle()
                         || CPad::GetPad(0)->GetButtonCross() || CPad::GetPad(0)->GetButtonCircle()
                         || CPad::GetPad(0)->GetSelect())
                         {
-                            m_bFirstPersonBeingUsed=false;
+                            m_bInFirstPersonOnFoot=false;
                         }
                         else
                         {
                             if ((CTimer::GetTimeInMilliseconds()-m_uiFirstPersonCamLastInputTime)>2850.0f)
                             {
-                                m_bFirstPersonBeingUsed=false;
+                                m_bInFirstPersonOnFoot=false;
                             }
                             else if (CPad::GetPad(0)->TargetJustDown())
                             {
-                                m_bFirstPersonBeingUsed=false;
-                                m_bJustJumpedOutOf1stPersonBecauseOfTarget=true;
+                                m_bInFirstPersonOnFoot=false;
+                                m_bLeftFirstPersonByTargeting=true;
                             }
                         }
                     }
                 }
                 else
-                    m_bFirstPersonBeingUsed=false;
+                    m_bInFirstPersonOnFoot=false;
 
                 if (FindPlayerPed()->IsPedInControl()==false || FindPlayerPed()->GetPlayerData()->m_moveBlendRatio > 0.0f)
-                    m_bFirstPersonBeingUsed=false;
+                    m_bInFirstPersonOnFoot=false;
 
-                if (m_bFirstPersonBeingUsed)
+                if (m_bInFirstPersonOnFoot)
                 {
                     ReqMode=CCam::MODE_1STPERSON;
                     CPad::GetPad(0)->DisableControlsCamera();

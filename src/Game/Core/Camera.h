@@ -218,24 +218,20 @@ public:
     int m_iDoCollisionChecksOnFrameNum;  // 0x14
     int m_iDoCollisionCheckEveryNumOfFrames;  // 0x18
     int m_iFrameNumWereAt;  // 0x1c
-    // m_iFrameNumWereAt to m_fTimeElapsedFloat hold ten more than Android's DWARF. The ten are named after GTA Vice City's
-    // CCam, whose members here (from m_iRunningVectorArrayPos to m_fTargetBeta) sit in the same order around the ones
-    // Android shares, and whose Init sets f_max_role_angle to a few degrees and zeroes the roll, the buffered targets and
-    // m_fTargetBeta, as PC's does.
-    // Vice City isn't SA, so for SA each of the ten is "real name unknown".
-    Int32 m_iRunningVectorArrayPos;  // 0x20: real name unknown: named after Vice City's CCam (was _pad20[0..3])
-    Int32 m_iRunningVectorCounter;  // 0x24: real name unknown: named after Vice City's CCam (was _pad20[4..7])
+    // m_iFrameNumWereAt to m_fTimeElapsedFloat hold ten more than Android's DWARF, PC-only. Nothing on PC reads any of
+    // them: Init sets the one at 0x2c to 2 degrees and zeroes the others it touches, and 0x20-0x27 and 0x3c nothing touches
+    uint8 _pad20[0x28 - 0x20];  // 0x20: nothing on PC reads or writes it, and Android has nothing there
     Int32 DirectionWasLooking;  // 0x28
-    float f_max_role_angle;  // 0x2c: Init sets it to 2 degrees; real name unknown: named after Vice City's CCam (was field_2c)
-    float f_Roll;  // 0x30: real name unknown: named after Vice City's CCam (was field_30)
-    float f_rollSpeed;  // 0x34: real name unknown: named after Vice City's CCam (was field_34)
+    float m_fUnusedAngle;  // 0x2c: real name unknown: named from its use in Init, which sets it to 2 degrees (was field_2c)
+    float m_fUnusedZeroed1;  // 0x30: real name unknown: named from its use in Init, which only zeroes it (was field_30)
+    float m_fUnusedZeroed2;  // 0x34: real name unknown: as m_fUnusedZeroed1 (was field_34)
     float m_fSyphonModeTargetZOffSet;  // 0x38
-    float m_fAmountFractionObscured;  // 0x3c: real name unknown: named after Vice City's CCam (was _pad3c)
+    uint8 _pad3c[0x40 - 0x3c];  // 0x3c: nothing on PC reads or writes it, and Android has nothing there
     float m_fAlphaSpeedOverOneFrame;  // 0x40: KeepTrackOfTheSpeed
     float m_fBetaSpeedOverOneFrame;  // 0x44
-    float m_fBufferedTargetBeta;  // 0x48: real name unknown: named after Vice City's CCam (was field_48)
-    float m_fBufferedTargetOrientation;  // 0x4c: real name unknown: named after Vice City's CCam (was field_4c)
-    float m_fBufferedTargetOrientationSpeed;  // 0x50: real name unknown: named after Vice City's CCam (was field_50)
+    float m_fUnusedZeroed3;  // 0x48: real name unknown: as m_fUnusedZeroed1 (was field_48)
+    float m_fUnusedZeroed4;  // 0x4c: real name unknown: as m_fUnusedZeroed1 (was field_4c)
+    float m_fUnusedZeroed5;  // 0x50: real name unknown: as m_fUnusedZeroed1 (was field_50)
     float m_fCamBufferedHeight;  // 0x54: CCamera::Init
     float m_fCamBufferedHeightSpeed;  // 0x58
     float m_fCloseInPedHeightOffset;  // 0x5c
@@ -250,7 +246,7 @@ public:
     float m_fPlayerInFrontSyphonAngleOffSet;  // 0x80
     float m_fRadiusForDead;  // 0x84
     float m_fRealGroundDist;  // 0x88
-    float m_fTargetBeta;  // 0x8c: real name unknown: named after Vice City's CCam (was field_8c)
+    float m_fUnusedZeroed6;  // 0x8c: real name unknown: as m_fUnusedZeroed1 (was field_8c)
     float m_fTimeElapsedFloat;  // 0x90
     // from here on, Android's members at Android's places
     float m_fTilt;  // 0x94
@@ -490,9 +486,9 @@ public:
     bool m_bCullZoneChecksOn;  // 0x1e: Init
     // PC-only first-person-on-foot flags (Android has neither): CamControl keeps the ped in MODE_1STPERSON while the
     // first holds and sets the second when he leaves it by targeting, which ProcessPlayerWeapon reads. Real names
-    // unknown: named after GTA Vice City's CCamera, which has the two between the same neighbours (was _pad1f[0], _pad1f[1])
-    bool m_bFirstPersonBeingUsed;  // 0x1f
-    bool m_bJustJumpedOutOf1stPersonBecauseOfTarget;  // 0x20
+    // unknown: named from those uses (was _pad1f[0], _pad1f[1])
+    bool m_bInFirstPersonOnFoot;  // 0x1f
+    bool m_bLeftFirstPersonByTargeting;  // 0x20
     bool m_bIdleOn;  // 0x21
     bool m_bInATunnelAndABigVehicle;  // 0x22
     bool m_bInitialNodeFound;  // 0x23: Init
