@@ -3,7 +3,9 @@
 // names its labels give are used: CReplay's members, CAddressInReplayBuffer, CPacketVehicleUpdate, CPacketNewPed and
 // CPacketPlayerClothes. Their members have no names anywhere, so they're named from their use, marked with the
 // field_<offset> they were; the other packets' classes are named from their use too (sa_modern#3299). Packets are
-// told apart by their first byte.
+// told apart by their first byte. The packets' other _padN members are the
+// gaps the compiler would leave anyway, written out; they stay, as the build needs them: with more than 8 of them gone,
+// the exe no longer matches, whichever they are, even with the line count kept (2026-12-21)
 #pragma once
 
 #include "../Core/dma.h"
@@ -211,7 +213,7 @@ public:
     uint8 m_nType;  // 0x0: the packet type
     uint8 m_nOldWeatherType;  // 0x1
     uint8 m_nNewWeatherType;  // 0x2
-    uint8 _pad3;
+    uint8 _pad3;  // 0x3: needed: every member is a byte, so without it the packet would be 3 bytes, not 4
     float m_fInterpolationValue;  // 0x4
 };
 
@@ -229,7 +231,7 @@ class CPacketBulletTrace
 {
 public:
     uint8 m_nType;  // 0x0: the packet type
-    uint8 _pad1[2];
+    uint8 _pad1[2];  // 0x1: needed: m_nIndex is a byte at 0x3, so nothing else would leave this gap
     uint8 m_nIndex;  // 0x3: the trace's index in CBulletTraces::aTraces
     CVector m_vecStart;  // 0x4
     CVector m_vecEnd;  // 0x10
@@ -275,7 +277,7 @@ public:
     uint8 m_nIndex;  // 0x1: the ped's index in the ped pool. real name unknown: named from its use in RecordThisFrame and DealWithNewPedPacket (was field_1)
     Int16 m_nModelIndex;  // 0x2: the model index (StreamAllNecessaryCarsAndPeds). real name unknown: named from its use in RecordThisFrame and DealWithNewPedPacket (was field_2)
     uint8 m_nPedType;  // 0x4: the ped type, 0 for the player. real name unknown: named from its use in RecordThisFrame and DealWithNewPedPacket (was field_4)
-    uint8 _pad5[0x3];
+    uint8 _pad5[0x3];  // 0x5: needed: the widest member is an Int16, so without it the packet would be 6 bytes, not 8
 };
 
 // 0x78 bytes, type 19: the player's clothes, as StorePlayerClothes fills it from a CPedClothesDesc and RestorePlayerClothes puts it back

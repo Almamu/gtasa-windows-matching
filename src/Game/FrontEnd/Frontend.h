@@ -383,7 +383,7 @@ public:
     bool8 m_PrefsDisplayHud;  // 0x21: saved with the settings
     // real name unknown: named from its use in ProcessMenuOptions (MENUOPT_RADAR_MODE) and SaveSettings (was m_field24)
     int32 m_PrefsRadarMode;  // 0x24: saved with the settings; MENUOPT_RADAR_MODE cycles it through 0-2
-    uint8 _pad28[0x2c - 0x28];  // 0x28: not declared yet
+    uint8 _pad28[0x2c - 0x28];  // 0x28: nothing on PC reads or writes it, and Android has nothing there
     // libGTASA's DWARF name, the member after m_PrefsDisplayHud and before m_DisplayControllerOnFoot as here (Android's
     // gMobileMenu.waypoint_blip too, which its PlaceRedMarker sets as PC's CheckSliderMovement does; was m_field2c)
     int32 waypoint_blip;  // 0x2c: the map's waypoint blip, which DoSettingsBeforeStartingAGame clears

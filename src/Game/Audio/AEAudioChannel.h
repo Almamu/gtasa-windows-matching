@@ -17,7 +17,7 @@ protected:
     IDirectSound *m_pDirectSound;  // 0x04
     IDirectSoundBuffer *m_pDirectSoundBuffer;  // 0x08
     IDirectSound3DBuffer *m_pDirectSound3DBuffer;  // 0x0c
-    uint8 _pad10[0x14];  // 0x10: not worked out yet
+    uint8 _pad10[0x14];  // 0x10: PC only: nothing reads or writes it, and Android has nothing there
     UInt32 m_dwTotalBufferBytes;  // 0x24
     UInt32 m_dwFlags;  // 0x28
     UInt32 m_dwBufSize;  // 0x2c
