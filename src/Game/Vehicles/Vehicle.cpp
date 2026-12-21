@@ -6478,8 +6478,8 @@ void CVehicle::ReactToVehicleDamage(CPed *pInflictor)
     }
 }
 
-// PC's siren toggles on a tap of the horn, read from the pad's horn history (field_111, the frame's slot in
-// field_116): released this frame, held the frame before and not five frames ago. Held for three frames, it's the horn.
+// PC's siren toggles on a tap of the horn, read from the pad's horn history (HornHistory, the frame's slot in
+// HornHistoryIndex): released this frame, held the frame before and not five frames ago. Held for three frames, it's the horn.
 // Android reads the touch interface's horn widget instead
 void CVehicle::ProcessSirenAndHorn(bool bHornAvailable)
 {
@@ -6487,10 +6487,10 @@ void CVehicle::ProcessSirenAndHorn(bool bHornAvailable)
     {
         // ME (gtasa-windows-matching#16): libGTASA's pWidgetHorn is mobile's horn widget, whose tap-hold time switches the siren (Android's
         // text); PC reads pad 0's horn history (rvn2, 2026-11-21)
-        if (!Pads[0].field_111[Pads[0].field_116])
+        if (!Pads[0].HornHistory[Pads[0].HornHistoryIndex])
         {
-            if (Pads[0].field_111[(Pads[0].field_116 + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
-                !Pads[0].field_111[(Pads[0].field_116 + 1) % PAD_HORN_HISTORY_SIZE])
+            if (Pads[0].HornHistory[(Pads[0].HornHistoryIndex + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
+                !Pads[0].HornHistory[(Pads[0].HornHistoryIndex + 1) % PAD_HORN_HISTORY_SIZE])
             {
                 m_cHorn = 0;
                 if (m_nVehicleFlags.bSirenOrAlarm)
@@ -6500,8 +6500,8 @@ void CVehicle::ProcessSirenAndHorn(bool bHornAvailable)
                 return;
             }
         }
-        else if (Pads[0].field_111[(Pads[0].field_116 + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
-                 Pads[0].field_111[(Pads[0].field_116 + PAD_HORN_HISTORY_SIZE - 2) % PAD_HORN_HISTORY_SIZE])
+        else if (Pads[0].HornHistory[(Pads[0].HornHistoryIndex + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
+                 Pads[0].HornHistory[(Pads[0].HornHistoryIndex + PAD_HORN_HISTORY_SIZE - 2) % PAD_HORN_HISTORY_SIZE])
         {
             m_cHorn = 1;
             return;

@@ -20,7 +20,8 @@ typedef struct
     int error;
     HANDLE semaphore;
     HANDLE hImgFile;
-    OVERLAPPED field_1c;  // PC's own: the overlapped read's position and state
+    // real name unknown: PC's own, named from its use in CdStreamRead and CdStreamThread (was field_1c)
+    OVERLAPPED overlapped;  // the overlapped read's position and state
 } CdStreamReadInfo;
 
 // A ring buffer of channel ids waiting for the stream thread; one slot more than the channels, so first == last
@@ -141,7 +142,7 @@ int CdStreamSync(int cid)
     {
         DWORD BytesRead;
 
-        return GetOverlappedResult(pReadInfo->hImgFile, &gpReadInfo[cid].field_1c, &BytesRead, TRUE) == TRUE
+        return GetOverlappedResult(pReadInfo->hImgFile, &gpReadInfo[cid].overlapped, &BytesRead, TRUE) == TRUE
                    ? 0
                    : CDSTREAM_STATUS_READ_ERROR;
     }
@@ -213,12 +214,12 @@ DWORD WINAPI CdStreamThread(LPVOID data)
         {
             if (overlappedIO)
             {
-                pReadInfo->field_1c.Offset = pReadInfo->posn * CDSTREAM_SECTOR_SIZE;
+                pReadInfo->overlapped.Offset = pReadInfo->posn * CDSTREAM_SECTOR_SIZE;
                 if (ReadFile(pReadInfo->hImgFile, pReadInfo->pBuffer, pReadInfo->size * CDSTREAM_SECTOR_SIZE, NULL,
-                             (LPOVERLAPPED)&pReadInfo->field_1c) == TRUE)
+                             (LPOVERLAPPED)&pReadInfo->overlapped) == TRUE)
                     pReadInfo->error = 0;
                 else if (GetLastError() == ERROR_IO_PENDING)
-                    pReadInfo->error = GetOverlappedResult(pReadInfo->hImgFile, (LPOVERLAPPED)&pReadInfo->field_1c,
+                    pReadInfo->error = GetOverlappedResult(pReadInfo->hImgFile, (LPOVERLAPPED)&pReadInfo->overlapped,
                                                            &BytesTransferred, TRUE) == TRUE
                                            ? 0
                                            : CDSTREAM_STATUS_READ_ERROR;
@@ -420,8 +421,8 @@ int CdStreamRead(int cid, void *pBuffer, unsigned int posn, unsigned int size)
 
     if (overlappedIO)
     {
-        gpReadInfo[cid].field_1c.Offset = posn * CDSTREAM_SECTOR_SIZE;
-        if (ReadFile(hFile, pBuffer, size * CDSTREAM_SECTOR_SIZE, NULL, &gpReadInfo[cid].field_1c) ||
+        gpReadInfo[cid].overlapped.Offset = posn * CDSTREAM_SECTOR_SIZE;
+        if (ReadFile(hFile, pBuffer, size * CDSTREAM_SECTOR_SIZE, NULL, &gpReadInfo[cid].overlapped) ||
             GetLastError() == ERROR_IO_PENDING)
             return 1;
         return 0;

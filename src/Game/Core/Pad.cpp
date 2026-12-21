@@ -194,7 +194,7 @@ CMouseControllerState CMousePointerStateHelper::GetMouseSetUp()
 {
     CMouseControllerState MouseSetUp;
 
-    if (!PSGLOBAL(m_field1c))
+    if (!PSGLOBAL(mouse))
     {
         bool bExclusive = false;
         if (!FrontEndMenuManager.m_bMenuActive && isCurrentModeFullscreen())
@@ -202,11 +202,11 @@ CMouseControllerState CMousePointerStateHelper::GetMouseSetUp()
         DInput_InitMouseDevice(bExclusive);
     }
 
-    if (PSGLOBAL(m_field1c))
+    if (PSGLOBAL(mouse))
     {
         DIDEVCAPS devCaps;
         devCaps.dwSize = sizeof(DIDEVCAPS);
-        ((IDirectInputDevice8A *)PSGLOBAL(m_field1c))->GetCapabilities(&devCaps);
+        ((IDirectInputDevice8A *)PSGLOBAL(mouse))->GetCapabilities(&devCaps);
 
         switch (devCaps.dwButtons)
         {
@@ -239,13 +239,13 @@ void CPad::UpdateMouse()
     if (!IsForeground())
         return;
 
-    if (!PsGlobal.m_field1c)
+    if (!PsGlobal.mouse)
     {
         bool bExclusive = false;
         if (!FrontEndMenuManager.m_bMenuActive && isCurrentModeFullscreen())
             bExclusive = true;
         DInput_InitMouseDevice(bExclusive);
-        if (!PsGlobal.m_field1c)
+        if (!PsGlobal.mouse)
             return;
     }
 
@@ -465,14 +465,13 @@ void CPad::StartShake_Train(float X, float Y)
 
 // Was FAKEMATCH sa_modern#2913; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on gtasa-windows-matching#16. fm2
 // named both from libGTASA's Pad.o (53fb40 = CPad::ProcessPCSpecificStuff, 541a60 = static
-// CPad::UpdatePadsTillStable). Pad.h declares ProcessPCSpecificStuff since sa_modern#3795 (a payment); taking the names as CPad
-// members still needs UpdatePadsTillStable's static declaration there (+1 in every unit: crX's cwpredict on main
-// 7d6acca58 has Camera.cpp's 51a740 differ, room -11..+0, and no backed Camera payment fits, blk2) and their
-// config/matched rows renamed, as the decorated names change.
-// nullsub_330 and ReturnTrue are written as free functions with placeholder and invented names: nothing in
-// the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses put them
-// here.
-void nullsub_330()
+// CPad::UpdatePadsTillStable). Pad.h declares ProcessPCSpecificStuff since sa_modern#3795 (a payment), so its body is
+// CPad's here (was nullsub_330); taking ReturnTrue as a CPad member still needs UpdatePadsTillStable's static
+// declaration there (+1 in every unit: crX's cwpredict on main 7d6acca58 has Camera.cpp's 51a740 differ, room -11..+0,
+// and no backed Camera payment fits, blk2).
+// ReturnTrue is written as a free function with an invented name: nothing in the exe refers to it, so its class, name
+// and parameters are unknown, and only its address puts it here.
+void CPad::ProcessPCSpecificStuff()
 {
 }
 
@@ -1904,8 +1903,8 @@ void CPad::Clear(bool bOkToClearTheDisableFlag, bool bReinit)
     bApplyBrakes = false;
 
     for (Int32 C = 0; C < PAD_HORN_HISTORY_SIZE; C++)
-        field_111[C] = 0;
-    field_116 = 0;
+        HornHistory[C] = 0;
+    HornHistoryIndex = 0;
 
     AverageWeapon = 0;
     AverageEntries = 0;
@@ -1933,11 +1932,11 @@ void CPad::Update(Int16 PadNum)
     if (NewState.CheckForInput())
         LastTimeTouched = CTimer::GetTimeInMilliseconds();
 
-    field_116++;
-    if (field_116 >= PAD_HORN_HISTORY_SIZE)
-        field_116 = 0;
+    HornHistoryIndex++;
+    if (HornHistoryIndex >= PAD_HORN_HISTORY_SIZE)
+        HornHistoryIndex = 0;
 
-    field_111[field_116] = GetHorn();
+    HornHistory[HornHistoryIndex] = GetHorn();
 
     for (Int32 C = PAD_DRUNK_BUFFER_SIZE - 1; C > 0; C--)
         SteeringLeftRightBuffer[C] = SteeringLeftRightBuffer[C - 1];
