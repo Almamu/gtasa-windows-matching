@@ -68,8 +68,8 @@
 
 // The numbers left bare in this file (gtasa-windows-matching#32) are Android's literals too, each with a line where it's used: the dots
 // that end a long mission name and where they go, the clock's restart short of the 32-bit wrap, main.scm's jump over
-// the globals, CIplStore's pool of 256 (ColAccel.h's MAX_IPLDEFS, not included here), a new ped's full accuracy and
-// the GTA_PORT checks of the save structures' sizes; CTheScripts::Load's TempBuffer is Android's unused local
+// the globals, CIplStore's pool of 256 (ColAccel.h's MAX_IPLDEFS, not included here) and a new ped's full accuracy;
+// CTheScripts::Load's TempBuffer is Android's unused local
 
 // CStreaming::Save's flags byte for a resource that isn't loaded
 #define SAVED_STREAMING_NOT_LOADED 0xff  // real name unknown
@@ -1347,7 +1347,7 @@ void CTheScripts::Save()
             CGenericGameStorage::SaveDataToWorkBuffer(pCurrActiveScript, sizeof(CRunningScript));
 
             // offsets into ScriptSpace, which PC saves as 32 bits: the casts are to the difference's own type on PC
-            // (ptrdiff_t is int there), so a 64-bit port narrows it on purpose (sa_modern#4468)
+            // (ptrdiff_t is int there)
             StackPointer = (Int32)(pCurrActiveScript->PCPointer - ScriptSpace);
             CGenericGameStorage::SaveDataToWorkBuffer(&StackPointer, sizeof(StackPointer));
             for (loop = 0; loop < MAX_STACK_DEPTH; loop++)

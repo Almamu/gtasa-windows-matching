@@ -50,8 +50,7 @@ const int32 SETTINGS_FILE_VERSION = 6;
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale (the redefine screen's box, titles and back button, its mouse
 // areas), font scales, CRGBA components and full alpha, each used once or twice; Android's Frontend_PC.cpp writes
 // them as literals too, so no name is known for them. Frontend.h names the ones the screens share (REDEFINE_*,
-// HELPER_*, MENU_*). The GTA_FIXES and GTA_PORT blocks' numbers (frame limits, antialiasing levels, registry types)
-// are explained where they are.
+// HELPER_*, MENU_*).
 
 
 

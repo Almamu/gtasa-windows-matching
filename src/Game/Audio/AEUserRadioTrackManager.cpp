@@ -15,8 +15,6 @@
 // among the first objects' data), so dinput.h, which Frontend.h reads through controllerconfig.h, was read before
 // INITGUID. Uuid.lib's shguids.obj has the same GUIDs, which LINK would pull and put among the libraries' data
 #include "../FrontEnd/Frontend.h"
-// the Linux port has no shell links or Windows Media: its decoders are port/linux/audio/usertracks_ffmpeg.cpp's
-#ifndef PLATFORM_LINUX
 #include <initguid.h>
 #include <shlguid.h>
 #include <shlobj.h>
@@ -24,7 +22,6 @@
 // definitions) and drmexternals.h's g_wszWMDRM_* strings at 85f440, after its MAX_HORIZ_MOUSE_ACCEL, and the strings'
 // pointers start its .data (8cbab8)
 #include "../../../deps/wmfsdk9/sdk/include/wmsdk.h"
-#endif
 #include <stdio.h>
 #include <string.h>
 #include <vector>
@@ -70,10 +67,7 @@ void CAEUserRadioTrackManager::SetScanState(Int32 state)
 
 // FileMgr.h isn't in the unit's precompiled header (precompiled_vtimer.h): its line is where the original's run has
 // CFileMgr::GetCurrentDirectory's copy (4f2f70), after this file's first function. Parsed after windows.h, its own
-// #undef of GetCurrentDirectory runs here. A build that reads FileMgr.h before windows.h (tools/modern.py's forced
-// precompiled.h) skips that #undef, and windows.h's macro would make CFileMgr::GetCurrentDirectory GetCurrentDirectoryA,
-// so the file has its own as well (it calls the A functions by name; sa_modern#4459)
-#undef GetCurrentDirectory
+// #undef of GetCurrentDirectory runs here
 #include "../Core/FileMgr.h"
 
 CAEUserRadioTrackManager::CAEUserRadioTrackManager()
@@ -163,11 +157,6 @@ char *CAEUserRadioTrackManager::GetTrackPath(Int32 TrackID)
 // where a shortcut goes, a new[] copy, or NULL
 char *CAEUserRadioTrackManager::RetrievePathFromShortcutFile(const char *pShortcut)
 {
-#if defined(PLATFORM_LINUX)
-    // the Linux port has no shell links: a symbolic link in "User Tracks" stands for a shortcut, and the scan follows
-    // it as a file or folder (the port's FindFirstFileA and GetFileAttributesA see through it)
-    return NULL;
-#else
     IShellLinkA *pShellLink;
     IPersistFile *pPersistFile;
     WIN32_FIND_DATAA FindData;
@@ -194,7 +183,6 @@ char *CAEUserRadioTrackManager::RetrievePathFromShortcutFile(const char *pShortc
     pPersistFile->Release();
     pShellLink->Release();
     return SUCCEEDED(Result) ? pPath : NULL;
-#endif
 }
 
 Int32 CAEUserRadioTrackManager::getAudioFileTypeByName(const char *pName)

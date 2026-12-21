@@ -418,32 +418,6 @@ RwUInt32 psTimer()
 // here, after psTimer, as the original has it (7452b0, ahead of psMouseSetVisibility): cl lists a function's imports
 // after it, so defined here osw.cpp asks for GetWindowRect between MessageBoxA and ShowCursor, the original's IAT
 // order (sa_modern#3736)
-#if defined(GTASA_RENDER_SETS)
-// modern.py --link's renderers (tools/modernrender.py): the one in use
-extern "C" const char *PortRenderSetSelected();
-
-// The clang-built exe's OpenGL (and RWMBR's other renderers, sa_modern#4725): no D3D9 front buffer to read. The camera raster's
-// pixels instead, which RWMBR's camera lock reads back from the frame being drawn (as D3D9's X8R8G8B8, sa_modern#4579), as the
-// Linux port's psGrabScreen (port/linux/platform/osw_linux.cpp) takes them
-static RwImage *GrabCameraRaster(RwCamera *camera)
-{
-    RwRaster *raster = camera ? RwCameraGetRaster(camera) : NULL;
-    RwImage *image;
-
-    if (raster == NULL || RwRasterGetWidth(raster) <= 0 || RwRasterGetHeight(raster) <= 0)
-        return NULL;
-    image = RwImageCreate(RwRasterGetWidth(raster), RwRasterGetHeight(raster), 32);
-    if (image == NULL)
-        return NULL;
-    RwImageAllocatePixels(image);
-    if (!RwImageSetFromRaster(image, raster))
-    {
-        RwImageDestroy(image);
-        return NULL;
-    }
-    return image;
-}
-#endif
 
 RwImage *psGrabScreen(RwCamera *camera)
 {
@@ -454,10 +428,6 @@ RwImage *psGrabScreen(RwCamera *camera)
     RECT rect;
     RwImage *image;
 
-#if defined(GTASA_RENDER_SETS)
-    if (strcmp(PortRenderSetSelected(), "d3d9") != 0)
-        return GrabCameraRaster(camera);
-#endif
 
     device->GetDisplayMode(0, &mode);
     device->CreateOffscreenPlainSurface(mode.Width, mode.Height, D3DFMT_A8R8G8B8, D3DPOOL_SYSTEMMEM, &surface, NULL);
@@ -1033,7 +1003,7 @@ static void DialogCommandOk(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
     }
 }
 
-// INT_PTR, DLGPROC's return type: int on Win32, as BOOL is, so the same code and name; x64's DLGPROC needs it (sa_modern#4421)
+// INT_PTR, DLGPROC's return type: int on Win32, as BOOL is, so the same code and name
 INT_PTR CALLBACK DialogFunc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
     switch (message)
@@ -1585,12 +1555,7 @@ void CheckCodeSum() // real name unknown: named from what it does (PC only) (was
     startLabel:
         push eax
         push ebx
-#if defined(__clang__)
-        // clang leaves `offset label` an undefined __MSASMLABEL_ symbol; lea gives it the same address
-        lea eax, startLabel
-#else
         mov eax, offset startLabel
-#endif
         lea ebx, range[0]
         mov dword ptr [ebx], eax
         pop ebx
@@ -1619,11 +1584,7 @@ void CheckCodeSum() // real name unknown: named from what it does (PC only) (was
     endLabel:
         push eax
         push ebx
-#if defined(__clang__)
-        lea eax, endLabel
-#else
         mov eax, offset endLabel
-#endif
         lea ebx, range[4]
         mov dword ptr [ebx], eax
         pop ebx

@@ -43,7 +43,7 @@ struct AtomicVisibilityPlugin
 
 struct FrameVisibilityPlugin
 {
-    s_native m_hierarchyId;  // a CClumpModelInfo * (sa_modern#4421)
+    s_native m_hierarchyId;  // a CClumpModelInfo *
 };
 
 struct ClumpVisibilityPlugin

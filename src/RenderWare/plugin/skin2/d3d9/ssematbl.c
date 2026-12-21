@@ -9,8 +9,6 @@
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/skin2/win/ssematbl.c#1 $";
 
-/* Not in the ports (sa_modern#4472): they're inline asm, and the ports' skind3d9.c blends with skind3d9generic.c's C in their
-   place */
 /* The skin plugin's Intel SSE vertex blending (the SDK's plugin/skin2/win/ssematbl.obj in rpskin.lib, stamped 48 build
    9044, which has the game's bytes). Android has no x86 code, so these are the asm, as inline assembly, as in
    driver/common/ssematml.c; the names are the SDK object's symbols, and the signatures follow Android's
