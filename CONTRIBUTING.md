@@ -102,9 +102,10 @@ left and why. Use `Refs #N` for part of a chunk and `Closes #N` only when every 
 `tools/check-build-tools.py` keeps from importing or running the others: run it if you add a tool or change what one
 imports or runs.
 
-Only the matching build matters here: fixes of PC's own bugs (`GTA_FIXES`) and the ports (`GTA_PORT`) are
-[Almamu/sa_modern](https://github.com/Almamu/sa_modern)'s, so a pull request here only decompiles, and its code builds into
-the original alone.
+The matching build is what's held to the original; fixes of PC's own bugs (`GTA_FIXES`) and the ports (`GTA_PORT`) are
+[Almamu/sa_modern](https://github.com/Almamu/sa_modern)'s, so a pull request here only decompiles. The non-matching builds
+(`build.py --nonmatching`, the IDE projects' Normal) stay, so that anyone can mod the game as they please (the user,
+2026-12-21).
 
 Anything new you learn goes in a new dated file in [docs/symptoms/](docs/symptoms/README.md), not in `docs/decompiling.md`,
 so that pull requests don't conflict. The files get folded into it from time to time. Each piece of work also adds an entry
