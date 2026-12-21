@@ -218,35 +218,39 @@ public:
     int m_iDoCollisionChecksOnFrameNum;  // 0x14
     int m_iDoCollisionCheckEveryNumOfFrames;  // 0x18
     int m_iFrameNumWereAt;  // 0x1c
-    uint8 _pad20[0x28 - 0x20];  // 0x20: not declared yet (two more than Android's)
+    // m_iFrameNumWereAt to m_fTimeElapsedFloat hold ten more than Android's DWARF. The ten are named after GTA Vice City's
+    // CCam, whose members here (from m_iRunningVectorArrayPos to m_fTargetBeta) sit in the same order around the ones
+    // Android shares, and whose Init sets f_max_role_angle to a few degrees and zeroes the roll, the buffered targets and
+    // m_fTargetBeta, as PC's does.
+    // Vice City isn't SA, so for SA each of the ten is "real name unknown".
+    Int32 m_iRunningVectorArrayPos;  // 0x20: real name unknown: named after Vice City's CCam (was _pad20[0..3])
+    Int32 m_iRunningVectorCounter;  // 0x24: real name unknown: named after Vice City's CCam (was _pad20[4..7])
     Int32 DirectionWasLooking;  // 0x28
-    // PC's floats up to m_fTimeElapsedFloat aren't Android's: eight more, and only those placed by Init are named.
-    // The others are numbered by offset until a function shows which they are.
-    float field_2c;  // 0x2c: Init sets it to 2 degrees
-    float field_30;  // 0x30
-    float field_34;  // 0x34
+    float f_max_role_angle;  // 0x2c: Init sets it to 2 degrees; real name unknown: named after Vice City's CCam (was field_2c)
+    float f_Roll;  // 0x30: real name unknown: named after Vice City's CCam (was field_30)
+    float f_rollSpeed;  // 0x34: real name unknown: named after Vice City's CCam (was field_34)
     float m_fSyphonModeTargetZOffSet;  // 0x38
-    uint8 _pad3c[0x40 - 0x3c];  // 0x3c: not declared yet
+    float m_fAmountFractionObscured;  // 0x3c: real name unknown: named after Vice City's CCam (was _pad3c)
     float m_fAlphaSpeedOverOneFrame;  // 0x40: KeepTrackOfTheSpeed
     float m_fBetaSpeedOverOneFrame;  // 0x44
-    float field_48;  // 0x48
-    float field_4c;  // 0x4c
-    float field_50;  // 0x50
+    float m_fBufferedTargetBeta;  // 0x48: real name unknown: named after Vice City's CCam (was field_48)
+    float m_fBufferedTargetOrientation;  // 0x4c: real name unknown: named after Vice City's CCam (was field_4c)
+    float m_fBufferedTargetOrientationSpeed;  // 0x50: real name unknown: named after Vice City's CCam (was field_50)
     float m_fCamBufferedHeight;  // 0x54: CCamera::Init
     float m_fCamBufferedHeightSpeed;  // 0x58
     float m_fCloseInPedHeightOffset;  // 0x5c
     float m_fCloseInPedHeightOffsetSpeed;  // 0x60
     float m_fCloseInCarHeightOffset;  // 0x64
     float m_fCloseInCarHeightOffsetSpeed;  // 0x68
-    float field_6c;  // 0x6c
+    float m_fDimensionOfHighestNearCar;  // 0x6c: the DWARF's, between the two above and the two below (was field_6c)
     float m_fDistanceBeforeChanges;  // 0x70: Process_Cam_TwoPlayer_InCarAndShooting
     float m_fFovSpeedOverOneFrame;  // 0x74: KeepTrackOfTheSpeed
-    uint8 _pad78[0x7c - 0x78];  // 0x78: not declared yet
-    float field_7c;  // 0x7c
+    float m_fMinDistAwayFromCamWhenInterPolating;  // 0x78: the DWARF's, after m_fFovSpeedOverOneFrame (was _pad78)
+    float m_fPedBetweenCameraHeightOffset;  // 0x7c: the DWARF's, ahead of m_fPlayerInFrontSyphonAngleOffSet (was field_7c)
     float m_fPlayerInFrontSyphonAngleOffSet;  // 0x80
     float m_fRadiusForDead;  // 0x84
     float m_fRealGroundDist;  // 0x88
-    float field_8c;  // 0x8c
+    float m_fTargetBeta;  // 0x8c: real name unknown: named after Vice City's CCam (was field_8c)
     float m_fTimeElapsedFloat;  // 0x90
     // from here on, Android's members at Android's places
     float m_fTilt;  // 0x94
@@ -409,28 +413,29 @@ public:
     bool Process_DW_DogFightCam(bool bCheckValid);
     bool Process_DW_FishCam(bool bCheckValid);
     // Was FAKEMATCH sa_modern#2909; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on gtasa-windows-matching#16.
-    // PC's empty stubs at 50e290-50e3d0, between CCam's members, as CCam members with their
-    // placeholder names and int32 parameters for their pops: nothing in the exe refers to them, so their names and
+    // PC's empty stubs at 50e290-50e3d0, between CCam's members, as CCam members with invented names (EmptyCamFunction1-14, in
+    // address order: real name unknown, an empty function nothing calls; was nullsub_292-301, 303-305 and 307) and
+    // int32 parameters for their pops: nothing in the exe refers to them, so their names and
     // parameters are unknown, and some may be the DWARF members above that nothing defines (Process_Circle,
     // Process_Debug, ...), which would make these declarations a pad of their cost (n + 1 each, 59 in all). 50e3c0, the
     // only `ret 0Ch` stub, is taken for ProcessBetaForCar, the only three-argument one; 50e330 (`ret 8`, three
     // candidates) stays a free function. The count is what holds the count-fragile functions (the full list is crU's,
     // sa_modern#3697: the symptom of 2026-11-21-1049 (docs/symptoms/README.md) *) with nullsub_367 and IsThrowWeapon declared
     // (the symptom of 2026-11-17-0300 (docs/symptoms/README.md) *)
-    void nullsub_292(int32, int32, int32, int32);
-    void nullsub_293(int32, int32, int32, int32);
-    void nullsub_294();
-    void nullsub_295(int32, int32, int32, int32);
-    void nullsub_296(int32);
-    void nullsub_297(int32, int32, int32, int32);
-    void nullsub_298(int32, int32, int32, int32);
-    void nullsub_299(int32, int32, int32, int32);
-    void nullsub_300(int32, int32, int32, int32);
-    void nullsub_301(int32, int32, int32, int32);
-    void nullsub_303(int32, int32, int32, int32);
-    void nullsub_304(int32, int32, int32, int32);
-    void nullsub_305(int32, int32, int32, int32);
-    void nullsub_307();
+    void EmptyCamFunction1(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_292)
+    void EmptyCamFunction2(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_293)
+    void EmptyCamFunction3();  // real name unknown: an empty function nothing calls (was nullsub_294)
+    void EmptyCamFunction4(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_295)
+    void EmptyCamFunction5(int32);  // real name unknown: an empty function nothing calls (was nullsub_296)
+    void EmptyCamFunction6(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_297)
+    void EmptyCamFunction7(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_298)
+    void EmptyCamFunction8(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_299)
+    void EmptyCamFunction9(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_300)
+    void EmptyCamFunction10(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_301)
+    void EmptyCamFunction11(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_303)
+    void EmptyCamFunction12(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_304)
+    void EmptyCamFunction13(int32, int32, int32, int32);  // real name unknown: an empty function nothing calls (was nullsub_305)
+    void EmptyCamFunction14();  // real name unknown: an empty function nothing calls (was nullsub_307)
     bool IsTargetInWater(const CVector &CamPos);
     CVector DoAverageOnVector(const CVector &ThingToAverage);
     bool ProcessArrestCamOne();
@@ -483,7 +488,11 @@ public:
     bool m_bCameraJustRestored;  // 0x1c
     bool m_bcutsceneFinished;  // 0x1d
     bool m_bCullZoneChecksOn;  // 0x1e: Init
-    uint8 _pad1f[0x21 - 0x1f];  // 0x1f: not declared yet
+    // PC-only first-person-on-foot flags (Android has neither): CamControl keeps the ped in MODE_1STPERSON while the
+    // first holds and sets the second when he leaves it by targeting, which ProcessPlayerWeapon reads. Real names
+    // unknown: named after GTA Vice City's CCamera, which has the two between the same neighbours (was _pad1f[0], _pad1f[1])
+    bool m_bFirstPersonBeingUsed;  // 0x1f
+    bool m_bJustJumpedOutOf1stPersonBecauseOfTarget;  // 0x20
     bool m_bIdleOn;  // 0x21
     bool m_bInATunnelAndABigVehicle;  // 0x22
     bool m_bInitialNodeFound;  // 0x23: Init
