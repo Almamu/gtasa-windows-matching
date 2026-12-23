@@ -175,10 +175,10 @@ version of one) says where its own functions and data are: for a modding framewo
 
 The format is one `address name` line a symbol, sorted by address, then, after a tab, the readable name where the
 linker's is decorated (when llvm-undname and llvm-cxxfilt are on the PATH or in the devenv). The first line is a comment
-naming the build:
+naming the build and the source it was built from:
 
 ```
-# gta_sa.exe i386 PE, base 0x400000, fixed, sha256 23343eaae1b8ec1091477333cd21c0f59ffcb25fc0e617403c89406379362419
+# gta_sa.exe i386 PE, base 0x400000, fixed, sha256 23343eaae1b8ec1091477333cd21c0f59ffcb25fc0e617403c89406379362419, revision e5558b3f02d0e18f45559801adb2b0c247f61d76
 00401000 MD5Init
 0053bc80 ?Initialise@CGame@@SA_NPBD@Z	public: static bool __cdecl CGame::Initialise(char const *)
 008cd800 ?ms_lodDistScale@CRenderer@@1MA	protected: static float CRenderer::ms_lodDistScale
@@ -191,6 +191,18 @@ function is still asm in the matching build. The matching build's file is also e
 isn't in its file. Left out, as they aren't names: IDA's placeholders (`sub_`, `unk_`...), names with a `$`, cl's
 string and float constants, and the linker's own (import tables, absolute symbols). Several names at one address
 (a constructor's C1 and C2, a folded function) each get a line. If a build can't write its file, it says so and fails.
+
+`revision` is the commit the build was made from (`git rev-parse HEAD`), with `-dirty` when tracked files had
+uncommitted changes (as `git describe --dirty` marks them), or `unknown` when there was no git (a source tarball). It
+comes last, so a reader that splits the fields before it still reads them.
+
+**Download for retail 1.0.** A player with the retail compact 1.0 exe doesn't have to build anything: every build of
+`main` that matches publishes its `build/gta_sa.symbols.txt` to the `symbols` release, always at the same address:
+
+    https://github.com/Almamu/gtasa-windows-matching/releases/download/symbols/gta_sa.symbols.txt
+
+It holds names and addresses only, no game code or data. Its first line has the retail exe's sha256 and the revision
+it came from; put it next to `gta_sa.exe`.
 
 **Using it from a mod.** A mod reads the file of the build it's loaded into and adds the difference of bases. On
 Windows (an ASI or a DLL injected into gta_sa.exe):
