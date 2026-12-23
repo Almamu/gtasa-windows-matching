@@ -10,7 +10,11 @@ tools/export-symbols.py's plain format: one line a symbol, sorted by address, `a
 readable form where the name is decorated (llvm-undname for cl's MSVC names, llvm-cxxfilt for Itanium ones; left out with a note when neither is on the PATH or in the devenv, or with --no-demangle). Its first line is a
 comment that says which build it is:
 
-    # gta_sa.exe i386 PE, base 0x400000, fixed, sha256 23343eaa...
+    # gta_sa.exe i386 PE, base 0x400000, fixed, sha256 23343eaa..., revision e5558b3f0c1d...
+
+`revision` is the commit the build was made from (`git rev-parse HEAD`), with `-dirty` when tracked files had
+uncommitted changes, as `git describe --dirty` marks them, and `unknown` where there's no git (a source tarball, or no
+git on the PATH). It comes after the sha256, so a reader that splits the fields before it still reads them (#46).
 
 `fixed` means the image is always loaded at that base (no relocations: the matching exes, LINK's non-matching link); a
 `relocatable` one is listed at the base its link placed it at, so at run time each address moves by (actual base - that
@@ -43,6 +47,7 @@ import importlib.util
 import os
 import re
 import struct
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -65,6 +70,22 @@ MSVC_LINE = re.compile(r"^ ([0-9a-f]{4}):([0-9a-f]{8})\s+(\S+)\s+([0-9a-f]{8,16}
 
 class Failure(Exception):
     pass
+
+
+def revision():
+    """The commit the tree is at, `-dirty` when tracked files differ from it, `unknown` with no git."""
+    def git(*args):
+        return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True)
+    try:
+        head = git("rev-parse", "--verify", "HEAD")
+        if head.returncode:
+            return "unknown"
+        # git describe --dirty's check: the index refreshed, then any tracked file that differs from HEAD
+        git("update-index", "-q", "--refresh")
+        dirty = git("diff-index", "--quiet", "HEAD", "--").returncode != 0
+    except OSError:
+        return "unknown"
+    return head.stdout.strip() + ("-dirty" if dirty else "")
 
 
 def wanted(name):
@@ -182,7 +203,8 @@ def write(exe, map_path=None, output=None, demangle=True, quiet=False):
             print(f"{os.path.basename(output)}: no readable third column ({e})")
     width = 16 if base + max(found) > 0xffffffff else 8
     with open(output, "w", newline="\n") as f:
-        f.write(f"# {os.path.basename(exe)} {arch} {kind}, base {base:#x}, {placement}, sha256 {digest}\n")
+        f.write(f"# {os.path.basename(exe)} {arch} {kind}, base {base:#x}, {placement}, sha256 {digest}, "
+                f"revision {revision()}\n")
         for address, names in sorted(found.items()):
             for name in names:
                 f.write(f"{address:0{width}x} {name}" + (f"\t{readable[name]}" if name in readable else "") + "\n")

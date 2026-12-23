@@ -67,6 +67,15 @@ jobs:
           nix-shell nix/ci-shell.nix --run 'python3 tools/build.py' | tee "$RUNNER_TEMP/build.log"
           grep -qx matches "$RUNNER_TEMP/build.log"
 
+      # what the symbols file of this tree is, its first line especially (report.yml publishes main's, #46)
+      - name: Upload the symbols file
+        if: steps.changes.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: symbols
+          path: build/gta_sa.symbols.txt
+          retention-days: 7
+
       # the normal exe is LINK's own link and isn't checked (the user's ruling of 2026-12-02, #4822)
       - name: The compact exe's sha256
         if: steps.changes.outputs.build == 'true'

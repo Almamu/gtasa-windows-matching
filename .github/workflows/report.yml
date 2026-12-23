@@ -5,6 +5,10 @@
 #
 # Runs on a GitHub-hosted runner. It's the only workflow that saves the object cache, which verify.yml's runs then
 # start from.
+#
+# On main it also publishes the matching build's symbols file, build/gta_sa.symbols.txt, to the `symbols` release, so
+# that a retail 1.0 player can download it at a fixed address (README.md's "Modding: the symbols file", #46). That's
+# the `symbols` job's, the only one with write access: the build itself runs read-only.
 name: report
 
 on:
@@ -65,6 +69,14 @@ jobs:
           name: compact_report
           path: build/report.json
 
+      - name: Upload the symbols file
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: symbols
+          path: build/gta_sa.symbols.txt
+          if-no-files-found: error
+
       # objects only go into the cache once a build has matched (build.py), and this step only runs if it did
       - name: Save the object cache
         if: github.ref == 'refs/heads/main' && steps.toolchain.outputs.cache-hit != 'true'
@@ -72,3 +84,53 @@ jobs:
         with:
           path: ${{ env.GTASA_OBJ_CACHE }}
           key: ${{ env.GTASA_OBJ_KEY }}
+
+  # the symbols file of a build that matched, and only of this commit's: its first line has to carry the compact exe's
+  # sha256 (link/gta_sa.sha256) and this commit as its revision, not dirty. The release's asset is replaced, so the
+  # download address never changes; the `symbols` tag is moved to the commit it came from
+  symbols:
+    needs: report
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: symbols-release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: symbols
+          path: symbols
+
+      - name: Check the symbols file
+        run: |
+          first=$(head -1 symbols/gta_sa.symbols.txt)
+          echo "$first"
+          compact=$(cut -c1-64 link/gta_sa.sha256)
+          case "$first" in
+            "# gta_sa.exe i386 PE, base 0x400000, fixed, sha256 $compact, revision $GITHUB_SHA") ;;
+            *) echo "::error::the symbols file isn't the compact exe's of $GITHUB_SHA"; exit 1;;
+          esac
+
+      - name: Publish it to the symbols release
+        env:
+          NOTES: >-
+            The matching build's symbols file, which is exactly the retail compact 1.0 exe's: names and addresses only,
+            no game code or data. Put it next to gta_sa.exe. Its first line has the exe's sha256 and the commit it was
+            built from; every build of main that matches replaces it. See README.md's "Modding: the symbols file".
+        run: |
+          if ! gh release view symbols >/dev/null 2>&1; then
+            gh release create symbols --target "$GITHUB_SHA" --latest=false --title "Symbols file, retail 1.0" \
+              --notes "$NOTES"
+          fi
+          gh release upload symbols symbols/gta_sa.symbols.txt --clobber
+          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/symbols" -f sha="$GITHUB_SHA" -F force=true >/dev/null
