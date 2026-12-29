@@ -253,6 +253,11 @@ void ModInit(void)   /* from DllMain's DLL_PROCESS_ATTACH, or an ASI loader's en
 `tools/export-symbols.py` writes the matching build's names from its link, after `tools/build.py` (to `build/gta_sa.symbols.config.txt`;
 `--demangle` adds the readable column, `--literals` the string and float constants).
 
+`tools/export-enums.py -o <file>` writes every enum and integer `#define` in `src/`'s headers with its value (implicit
+increments and expressions worked out) and whether its name is invented (`// real name unknown`), one per line, with the
+revision. gtasa-android-matching writes the same format from its DWARF, so the two builds can be compared name by name;
+gtasamf builds the game values it gives mods from both.
+
 ## Contributing
 
 The code is split into chunks, each a
