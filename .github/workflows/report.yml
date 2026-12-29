@@ -120,6 +120,9 @@ jobs:
             "# gta_sa.exe i386 PE, base 0x400000, fixed, sha256 $compact, revision $GITHUB_SHA") ;;
             *) echo "::error::the symbols file isn't the compact exe's of $GITHUB_SHA"; exit 1;;
           esac
+          # gtasamf finds symbols by key (tools/symbolkey.py): the file must carry them
+          grep -q $'\tkey:CGame::Initialise(char const\*)$' symbols/gta_sa.symbols.txt \
+            || { echo "::error::the symbols file has no keys (is llvm-undname in nix/ci-shell.nix?)"; exit 1; }
 
       - name: Publish it to the symbols release
         env:

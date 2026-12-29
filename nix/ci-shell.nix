@@ -12,5 +12,7 @@ pkgs.mkShell {
     wineWow64Packages.minimal
     (python3.withPackages (ps: with ps; [ pefile capstone ]))
     unzip
+    # llvm-undname and llvm-cxxfilt: the symbols file's readable column and keys (tools/linksymbols.py, symbolkey.py)
+    llvmPackages.llvm
   ];
 }

@@ -174,14 +174,15 @@ version of one) says where its own functions and data are: for a modding framewo
 | non-matching, LINK 7.0 (`link7.py --nonmatching`) | `build/link7/gta_sa_nonmatching.exe` | `build/link7/gta_sa_nonmatching.symbols.txt` | LINK 7.0's map |
 
 The format is one `address name` line a symbol, sorted by address, then, after a tab, the readable name where the
-linker's is decorated (when llvm-undname and llvm-cxxfilt are on the PATH or in the devenv). The first line is a comment
-naming the build and the source it was built from:
+linker's is decorated, and last, after another tab, `key:` and the symbol's **key** (both when llvm-undname and
+llvm-cxxfilt are on the PATH or in the devenv; CI's shell has them). The first line is a comment naming the build and
+the source it was built from:
 
 ```
 # gta_sa.exe i386 PE, base 0x400000, fixed, sha256 23343eaae1b8ec1091477333cd21c0f59ffcb25fc0e617403c89406379362419, revision e5558b3f02d0e18f45559801adb2b0c247f61d76
 00401000 MD5Init
-0053bc80 ?Initialise@CGame@@SA_NPBD@Z	public: static bool __cdecl CGame::Initialise(char const *)
-008cd800 ?ms_lodDistScale@CRenderer@@1MA	protected: static float CRenderer::ms_lodDistScale
+0053bc80 ?Initialise@CGame@@SA_NPBD@Z	public: static bool __cdecl CGame::Initialise(char const *)	key:CGame::Initialise(char const*)
+008cd800 ?ms_lodDistScale@CRenderer@@1MA	protected: static float CRenderer::ms_lodDistScale	key:CRenderer::ms_lodDistScale
 ```
 
 Addresses are where the link put each symbol at the base on that line. `fixed` (the matching exes and `link7.py --nonmatching`'s: no
@@ -191,6 +192,15 @@ function is still asm in the matching build. The matching build's file is also e
 isn't in its file. Left out, as they aren't names: IDA's placeholders (`sub_`, `unk_`...), names with a `$`, cl's
 string and float constants, and the linker's own (import tables, absolute symbols). Several names at one address
 (a constructor's C1 and C2, a folded function) each get a line. If a build can't write its file, it says so and fails.
+
+**Keys.** A decorated name changes with things that don't change the symbol: cl encodes a member's access (a public
+static datum is `@@2`, a private one `@@0`), so making a member public renames it. The key doesn't: it's the qualified
+name and, for a function, its parameter types and a method's `const` (`CStreaming::LoadCdDirectory(char const*,int)`,
+`CStreaming::ms_files`), with access, `static`, `virtual`, the return type and the calling convention left out, so a
+framework that finds symbols by name (gtasamf) keeps finding them when headers are tidied. The rule is
+`tools/symbolkey.py`'s (gtasamf's symbols-file contract, "Keys"), and gtasa-android-matching follows it too, so a key
+names the same function in every build's file. A C name is its own key; cl's special members (`` `vftable' ``,
+deleting destructors) and a key two addresses would share have none.
 
 `revision` is the commit the build was made from (`git rev-parse HEAD`), with `-dirty` when tracked files had
 uncommitted changes (as `git describe --dirty` marks them), or `unknown` when there was no git (a source tarball). It

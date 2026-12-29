@@ -7,7 +7,12 @@ usage: linksymbols.py <exe> [--map <map>] [--no-demangle] [-o <file>]
 
 The output is <exe without .exe>.symbols.txt (build/gta_sa.symbols.txt...), in
 tools/export-symbols.py's plain format: one line a symbol, sorted by address, `address name`, then, after a tab, the
-readable form where the name is decorated (llvm-undname for cl's MSVC names, llvm-cxxfilt for Itanium ones; left out with a note when neither is on the PATH or in the devenv, or with --no-demangle). Its first line is a
+readable form where the name is decorated (llvm-undname for cl's MSVC names, llvm-cxxfilt for Itanium ones; left out with a note when neither is on the PATH or in the devenv, or with --no-demangle). Last, after
+another tab, `key:` and the symbol's **key**: its name as a stable lookup key that doesn't change when a member's
+access, `static`, `virtual`, return type or calling convention does (`key:CStreaming::LoadCdDirectory(char const*,int)`;
+the rule is tools/symbolkey.py's, gtasamf's symbols-file contract). Keys need the demangler (also with --no-demangle,
+which only leaves the readable column out); a symbol without one (cl's special members, a name the demangler can't
+read, a key two addresses would share) has no key field. Its first line is a
 comment that says which build it is:
 
     # gta_sa.exe i386 PE, base 0x400000, fixed, sha256 23343eaa..., revision e5558b3f0c1d...
@@ -51,6 +56,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import symbolkey  # noqa: E402  (tools/symbolkey.py)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # LINK's map of the matching link, which the compact and normal exes have as theirs (linkmap.py)
 MATCHING_MAP = os.path.join(ROOT, "build", "link7", "gta_sa.map")
@@ -196,18 +202,21 @@ def write(exe, map_path=None, output=None, demangle=True, quiet=False):
     if not found:
         raise Failure(f"no symbols found for {exe}")
     readable = {}
-    if demangle:
-        try:
-            readable = export_symbols.demangled({name for names in found.values() for name in names})
-        except SystemExit as e:
-            print(f"{os.path.basename(output)}: no readable third column ({e})")
+    try:
+        readable = export_symbols.demangled({name for names in found.values() for name in names})
+    except SystemExit as e:
+        print(f"{os.path.basename(output)}: no readable column and no keys for decorated names ({e})")
+    keys = symbolkey.assign([(address, name, readable.get(name)) for address, names in found.items() for name in names])
+    if not demangle:
+        readable = {}
     width = 16 if base + max(found) > 0xffffffff else 8
     with open(output, "w", newline="\n") as f:
         f.write(f"# {os.path.basename(exe)} {arch} {kind}, base {base:#x}, {placement}, sha256 {digest}, "
                 f"revision {revision()}\n")
         for address, names in sorted(found.items()):
             for name in names:
-                f.write(f"{address:0{width}x} {name}" + (f"\t{readable[name]}" if name in readable else "") + "\n")
+                f.write(f"{address:0{width}x} {name}" + (f"\t{readable[name]}" if name in readable else "")
+                        + (f"\tkey:{keys[name]}" if name in keys else "") + "\n")
     if not quiet:
         shown = os.path.relpath(output, ROOT) if os.path.abspath(output).startswith(ROOT + os.sep) else output
         print(f"{shown}: {sum(map(len, found.values()))} symbols of {os.path.basename(exe)} ({arch} {kind}, "
