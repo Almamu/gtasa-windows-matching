@@ -31,6 +31,7 @@ Python tools: only the two C programs below, which it builds itself (sa_modern#4
 | `placed.py` | What the matching link placed from `src/`'s objects: each function's address and slot, each data section's address, from LINK's map, its PDB's section contributions and build.py's objects (sa_modern#4886: it replaced `config/matched/` and `config/data/`) |
 | `linksymbols.py` | Each build's symbols file next to its exe, `address name` lines from its own map (`build/gta_sa.symbols.txt`, `build/link7/gta_sa_nonmatching.symbols.txt`), run by `build.py` and `link7.py --nonmatching` (sa_modern#4750) |
 | `export-symbols.py` | Writes the functions' and data's names, by address, for IDA, Ghidra or x64dbg, from the matching build's link (`build/gta_sa.symbols.config.txt`; `--format`, `--demangle`); `linksymbols.py` uses its names and its check for the matching build |
+| `symbolkey.py` | Each symbol's key, the symbols file's `key:` field: its qualified name and parameters, the same from cl's and Itanium's names whatever the access, `static` or return type (gtasamf's symbols-file contract, "Keys"); `linksymbols.py` uses it |
 
 ## Getting the toolchain
 
