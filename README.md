@@ -204,15 +204,8 @@ deleting destructors) and a key two addresses would share have none.
 
 `revision` is the commit the build was made from (`git rev-parse HEAD`), with `-dirty` when tracked files had
 uncommitted changes (as `git describe --dirty` marks them), or `unknown` when there was no git (a source tarball). It
-comes last, so a reader that splits the fields before it still reads them.
-
-**Download for retail 1.0.** A player with the retail compact 1.0 exe doesn't have to build anything: every build of
-`main` that matches publishes its `build/gta_sa.symbols.txt` to the `symbols` release, always at the same address:
-
-    https://github.com/Almamu/gtasa-windows-matching/releases/download/symbols/gta_sa.symbols.txt
-
-It holds names and addresses only, no game code or data. Its first line has the retail exe's sha256 and the revision
-it came from; put it next to `gta_sa.exe`.
+comes last, so a reader that splits the fields before it still reads them. The `symbols` release publishes the SDK
+game manifest instead of this file (below).
 
 **Using it from a mod.** A mod reads the file of the build it's loaded into and adds the difference of bases. On
 Windows (an ASI or a DLL injected into gta_sa.exe):
@@ -281,6 +274,15 @@ The manifest has `[manifest]`, `[abi]` and `[symbols]` sections and, when the de
 them, so their manifests carry the ABI and every symbol with `layout_complete=false` rather than invented layouts.
 `--pdb`, `-o`, `--source-revision` and `--require-complete` (which fails after writing an incomplete file, for CI)
 adjust the run; `tools/test_game_manifest.py` tests the writer and its readers.
+
+**Download for retail 1.0.** A player with the retail compact 1.0 exe doesn't have to build anything: every build of
+`main` that matches publishes its `build/gta_sa.modding.txt` to the `symbols` release, always at the same address:
+
+    https://github.com/Almamu/gtasa-windows-matching/releases/download/symbols/gta_sa.modding.txt
+
+It holds the exe's identity (its sha256 as `build_id`), its ABI and every linker symbol as an RVA — names and
+addresses only, no game code or data. Its `source_revision` is the commit it was built from; put it next to
+`gta_sa.exe`.
 
 ## Contributing
 
