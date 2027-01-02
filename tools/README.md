@@ -32,6 +32,11 @@ Python tools: only the two C programs below, which it builds itself (sa_modern#4
 | `linksymbols.py` | Each build's symbols file next to its exe, `address name` lines from its own map (`build/gta_sa.symbols.txt`, `build/link7/gta_sa_nonmatching.symbols.txt`), run by `build.py` and `link7.py --nonmatching` (sa_modern#4750) |
 | `export-symbols.py` | Writes the functions' and data's names, by address, for IDA, Ghidra or x64dbg, from the matching build's link (`build/gta_sa.symbols.config.txt`; `--format`, `--demangle`); `linksymbols.py` uses its names and its check for the matching build |
 | `symbolkey.py` | Each symbol's key, the symbols file's `key:` field: its qualified name and parameters, the same from cl's and Itanium's names whatever the access, `static` or return type (gtasamf's symbols-file contract, "Keys"); `linksymbols.py` uses it |
+| `game_manifest.py` | The SDK's proposed v1 game manifest next to each exe (`build/gta_sa.modding.txt`): the exe's identity and ABI, its linker symbols as RVAs and, when a readable PDB is next to the exe, types, functions, vtables and globals; run by `build.py` and `link7.py` after `linksymbols.py`, separate from the symbols file above |
+| `game_manifest_image.py` | The exe's identity (PE, and ELF/Mach-O for the same code in sa_modern) and its unfiltered linker symbols for the manifest, as RVAs from LINK's map with their section names |
+| `game_manifest_debug.py` | The manifest's optional debug backends: LLVM tool discovery, and an honest partial manifest (`layout_complete=false`) when no readable debug information is next to the exe |
+| `game_manifest_pdb.py` | CodeView/PDB types, fields, functions, globals and MSVC vtable records from `llvm-pdbutil` |
+| `game_manifest_dwarf.py` | DWARF types, fields, functions, globals and Itanium vtable records from `llvm-dwarfdump`; no exe this repo builds takes this path (they are all PE) |
 
 ## Getting the toolchain
 
@@ -85,3 +90,4 @@ Python tools: only the two C programs below, which it builds itself (sa_modern#4
 | `post-report.py` | Sends the report from a maintainer's computer |
 | `foldsymptoms.py` | Folds `docs/symptoms/` into `docs/decompiling.md` |
 | `bare-literals.py` | Counts the bare numeric literals left in `src/` by gtasa-windows-matching#32's categories, per directory or file (`--per-file`, `--list`), for its named constants |
+| `test_game_manifest.py` | The game manifest's renderer, parsers and backends (`python3 -m unittest tools.test_game_manifest`) |

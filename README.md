@@ -263,6 +263,25 @@ void ModInit(void)   /* from DllMain's DLL_PROCESS_ATTACH, or an ASI loader's en
 `tools/export-symbols.py` writes the matching build's names from its link, after `tools/build.py` (to `build/gta_sa.symbols.config.txt`;
 `--demangle` adds the readable column, `--literals` the string and float constants).
 
+### The SDK game manifest
+
+The SDK's proposed v1 manifest is written next to each exe as `gta_sa.modding.txt` (`build/gta_sa.modding.txt`,
+`build/gta_sa_normal.modding.txt`, `build/link7/gta_sa_nonmatching.modding.txt`), by the same builds that write the
+symbols file above, which is unchanged: the manifest is a separate file, not a replacement. `tools/game_manifest.py`
+collects the exe's identity (its sha256 as `build_id`, no runtime load base) and ABI, and its unfiltered linker
+symbols from LINK's map as RVAs, and reads a PDB next to the exe for layouts when there is one it can read:
+
+```
+python3 tools/game_manifest.py build/gta_sa.exe --map build/link7/gta_sa.map
+```
+
+The manifest has `[manifest]`, `[abi]` and `[symbols]` sections and, when the debug information gives them, `[type]`,
+`[function]`, `[vtable]` and `[global]` sections. Its records are deterministic and its strings escaped.
+`symbols_complete` and `layout_complete` describe coverage independently: the matching exes have no PDB next to
+them, so their manifests carry the ABI and every symbol with `layout_complete=false` rather than invented layouts.
+`--pdb`, `-o`, `--source-revision` and `--require-complete` (which fails after writing an incomplete file, for CI)
+adjust the run; `tools/test_game_manifest.py` tests the writer and its readers.
+
 ## Contributing
 
 The code is split into chunks, each a

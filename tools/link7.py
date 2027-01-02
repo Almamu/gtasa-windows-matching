@@ -45,7 +45,9 @@ only if the compact exe matches; otherwise it says where it differs (build.py's 
 is (link_nonmatching, #4869): the objects build.py --nonmatching compiles (NONMATCHING defined in the files of a dual or
 equivalent function, tools/securom/securom.csv's) in place of cl's matching ones, on the command line and in RenderWare's archives, in the
 response file's order, and no SecuROM pass, header or IAT patch. It writes build/link7/gta_sa_nonmatching.exe and its
-map, and the exe's symbols file from that map, build/link7/gta_sa_nonmatching.symbols.txt (linksymbols.py, #4750).
+map, the exe's symbols file from that map, build/link7/gta_sa_nonmatching.symbols.txt (linksymbols.py, #4750), and its
+SDK game manifest, build/link7/gta_sa_nonmatching.modding.txt (game_manifest.py). The matching link's two exes get
+their symbols files and manifests too (build/link7/gta_sa_original.modding.txt, build/link7/gta_sa_normal.modding.txt).
 A C or C++ file of src/ nothing is placed from, which the matching build hasn't got (a file someone added: a mod's),
 is compiled with NONMATCHING and linked after every object of the response file's (new_sources), so a mod's new
 files need nothing more.
@@ -467,6 +469,11 @@ def main():
 
         if not linksymbols.run(NONMATCHING_OUTPUT):
             sys.exit(1)
+        # its SDK game manifest, from the same map (game_manifest.py)
+        import game_manifest
+
+        if not game_manifest.run(NONMATCHING_OUTPUT):
+            sys.exit(1)
         return
     if "--matching" in sys.argv:
         link_response()
@@ -479,6 +486,11 @@ def main():
         exes = [MATCHING_ORIGINAL] + ([] if "--compact" in sys.argv else [MATCHING_NORMAL])
         if not all([linksymbols.run(exe, linksymbols.MATCHING_MAP) for exe in exes]):
             sys.exit("the exes match, but their symbols files weren't written")
+        # their SDK game manifests, from the same map (game_manifest.py)
+        import game_manifest
+
+        if not all([game_manifest.run(exe, linksymbols.MATCHING_MAP) for exe in exes]):
+            sys.exit("the exes match, but their game manifests weren't written")
         print("matches")
         return
     sys.exit(__doc__)
